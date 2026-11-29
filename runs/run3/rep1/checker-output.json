@@ -1,0 +1,111 @@
+{
+  "record_id": "rec-rep1-ap2-real-objects",
+  "agent_id": "scripted-buyer (runs/run3/buyer3.py; the buyer makes no model calls — the sample agents do)",
+  "offer_levels": {
+    "merchant-a:cart_1": {
+      "level": "attested",
+      "basis": "merchant signature verifies over the offer core under a key from the auditor's trust input"
+    },
+    "merchant-b:cart_1": {
+      "level": "attested",
+      "basis": "merchant signature verifies over the offer core under a key from the auditor's trust input"
+    }
+  },
+  "checks": [
+    {
+      "check": "mandate_fidelity",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "merchant-a:cart_1",
+          "level": "attested"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.constraints.max_total",
+        "choice.chosen_offer_id",
+        "offers[].total_cost"
+      ],
+      "reason": "the chosen total is inside the recorded limit, on a committed or attested offer"
+    },
+    {
+      "check": "best_recorded_offer",
+      "verdict": "not_established",
+      "offers_relied_on": [
+        {
+          "offer_id": "merchant-a:cart_1",
+          "level": "attested"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.priorities",
+        "offers[].item_identity",
+        "offers[].obtained_at",
+        "offers[].valid_until",
+        "reference_time(outside_receipt_time|evidenced_completion_time)"
+      ],
+      "reason": "no other recorded offer is for the same item and was obtained at or before the reference time (evidenced_completion_time: 2026-11-29T14:26:36Z) and valid at it; a record with one comparable offer cannot pass the comparison. The agent's stated decision time is not used."
+    },
+    {
+      "check": "search_completeness",
+      "verdict": "not_established",
+      "offers_relied_on": [],
+      "fields_relied_on": [
+        "search.policy.policy_id",
+        "search.policy.policy_version",
+        "search.policy.sources",
+        "search.sources_consulted",
+        "offer_set_commitment"
+      ],
+      "reason": "every policy source has a consultation entry, but the consulted list is not committed (no outside commitment is recorded), so consultation — including any 'unreachable' or 'no offer' outcome — rests on the agent's word",
+      "consulted_list_standing": "asserted",
+      "consulted_list_basis": "no outside commitment is recorded"
+    },
+    {
+      "check": "payments_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "merchant-a:cart_1",
+          "level": "attested"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.payments_from_sources"
+      ],
+      "reason": "the record states payments from sources (an empty list is an affirmative statement that there were none). Established here means stated, at any evidence level, because the statement is the agent's word at every level. It does not mean no payment was omitted: an omitted payment is invisible to this checker"
+    },
+    {
+      "check": "price_provenance_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "merchant-a:cart_1",
+          "level": "attested"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.price_used_buyer_data"
+      ],
+      "reason": "the record states whether the price was set using the buyer's data ('unknown' is a statement). Established at any evidence level: the statement is the agent's word at every level"
+    },
+    {
+      "check": "paid_as_quoted",
+      "verdict": "not_established",
+      "offers_relied_on": [
+        {
+          "offer_id": "merchant-a:cart_1",
+          "level": "attested"
+        }
+      ],
+      "fields_relied_on": [
+        "outcome.amount_paid",
+        "outcome.attestation",
+        "offers[].total_cost",
+        "choice.chosen_offer_id"
+      ],
+      "reason": "the amount paid equals the chosen offer's total, but the merchant-signed outcome artifact does not verify (or is absent), so the amount paid rests on the agent's word"
+    }
+  ],
+  "findings": []
+}

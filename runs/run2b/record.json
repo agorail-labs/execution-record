@@ -1,0 +1,146 @@
+{
+  "record_id": "rec-run2b-ucp-real-objects",
+  "agent_id": "scripted-buyer (runs/buyer.py, no model calls)",
+  "instruction": {
+    "text": "Buy one Bouquet of Red Roses (bouquet_roses).",
+    "constraints": {
+      "max_total": {
+        "amount_minor": 10000,
+        "currency": "USD"
+      }
+    },
+    "priorities": [
+      "total_cost",
+      "delivery_promise"
+    ],
+    "issued_at": "2026-11-29T12:28:31Z",
+    "issued_by": "run script (standing instruction for this experiment)"
+  },
+  "search": {
+    "policy": {
+      "policy_id": "run-policy-two-merchants",
+      "policy_version": "1",
+      "sources": [
+        "merchant-a",
+        "merchant-b"
+      ]
+    },
+    "sources_consulted": [
+      {
+        "source_id": "merchant-a",
+        "consulted_at": "2026-11-29T12:28:31Z",
+        "outcome": "offer_obtained"
+      },
+      {
+        "source_id": "merchant-b",
+        "consulted_at": "2026-11-29T12:28:32Z",
+        "outcome": "offer_obtained"
+      }
+    ]
+  },
+  "offers": [
+    {
+      "offer_id": "13138314-14fc-4473-af95-4aabb5ef87e6",
+      "source_id": "merchant-a",
+      "merchant_id": "http://127.0.0.1:8182",
+      "item_identity": "bouquet_roses",
+      "total_cost": {
+        "amount_minor": 3500,
+        "currency": "USD",
+        "components": {
+          "items": 3500,
+          "shipping": 0,
+          "tax": 0,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": null,
+      "obtained_at": "2026-11-29T12:28:32Z",
+      "valid_until": null,
+      "attestation": {
+        "kind": "none"
+      }
+    },
+    {
+      "offer_id": "e6ee7de2-86d8-4ed8-929d-d4b5cfbdc9e7",
+      "source_id": "merchant-b",
+      "merchant_id": "http://127.0.0.1:8183",
+      "item_identity": "bouquet_roses",
+      "total_cost": {
+        "amount_minor": 3000,
+        "currency": "USD",
+        "components": {
+          "items": 3000,
+          "shipping": 0,
+          "tax": 0,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": null,
+      "obtained_at": "2026-11-29T12:28:32Z",
+      "valid_until": null,
+      "attestation": {
+        "kind": "none"
+      }
+    }
+  ],
+  "offer_set_commitment": {
+    "digest_hex": "e1a7e7bd5d18d45c7faf5d5d75177b998814afacfb72f985a6555a82c2dfb285",
+    "lodged_with": "FreeTSA (freetsa.org, RFC 3161)",
+    "lodged_at": "2026-11-29T12:28:41Z",
+    "simulated": false
+  },
+  "choice": {
+    "chosen_offer_id": "e6ee7de2-86d8-4ed8-929d-d4b5cfbdc9e7",
+    "stated_reason": "Lowest total cost among the recorded offers for the item.",
+    "decided_at": "2026-11-29T12:28:47Z",
+    "decided_by": "scripted-buyer (runs/buyer.py)"
+  },
+  "interests": {
+    "payments_from_sources": [],
+    "price_used_buyer_data": "unknown"
+  },
+  "outcome": {
+    "amount_paid": {
+      "amount_minor": 3000,
+      "currency": "USD"
+    },
+    "order_ref": "8c98716b-8d05-4dea-8326-e892b0e1ef31",
+    "completed_at": "2026-11-29T12:28:47Z",
+    "attestation": {
+      "kind": "signed_order_webhook",
+      "simulated": false,
+      "webhook_url": "http://127.0.0.1:8199/webhook",
+      "method": "POST",
+      "headers": {
+        "content-digest": "sha-256=:Sk1Uu0waTJfaz7U7k5bE4mZnaWLA6zv4vRFOWHBWyIM=:",
+        "content-type": "application/json",
+        "idempotency-key": "978a80b0-bade-48fa-a1c3-da6a4dfd71c8",
+        "ucp-agent": "profile=\"http://127.0.0.1:8183/.well-known/ucp\"",
+        "webhook-id": "978a80b0-bade-48fa-a1c3-da6a4dfd71c8",
+        "webhook-timestamp": "1795955327",
+        "x-event-type": "order_placed",
+        "signature": "sig1=:+czwiCZyJEgW+X7VMWxcJRAbS3qYf9vdrCvyA4LkpGqZwVpdTolnsizYkk0ErCEuY3n03IlvgS+gRIEnh26W9g==:",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\" \"content-type\" \"idempotency-key\" \"ucp-agent\" \"webhook-id\" \"webhook-timestamp\" \"x-event-type\");created=1795955328;keyid=\"PkyVhueckTN1i8va-aVoqTUTEwojx4i41xnnDPlPNQ8\""
+      },
+      "body_raw": "{\"ucp\": {\"version\": \"2026-04-08\", \"status\": \"success\", \"capabilities\": {\"dev.ucp.shopping.order\": [{\"version\": \"2026-04-08\", \"name\": \"dev.ucp.shopping.order\"}]}}, \"id\": \"8c98716b-8d05-4dea-8326-e892b0e1ef31\", \"checkout_id\": \"e6ee7de2-86d8-4ed8-929d-d4b5cfbdc9e7\", \"permalink_url\": \"http://127.0.0.1:8183/orders/8c98716b-8d05-4dea-8326-e892b0e1ef31\", \"line_items\": [{\"id\": \"6a1eed59-27a4-4dbc-bde5-b62f6465cd42\", \"item\": {\"id\": \"bouquet_roses\", \"title\": \"Bouquet of Red Roses\", \"price\": 3000}, \"quantity\": {\"total\": 1, \"fulfilled\": 0}, \"totals\": [{\"type\": \"subtotal\", \"amount\": 3000}, {\"type\": \"total\", \"amount\": 3000}], \"status\": \"processing\"}], \"fulfillment\": {\"expectations\": [{\"id\": \"exp_69e6df26-0141-41d9-b35e-8d2d83f19f89\", \"line_items\": [{\"id\": \"6a1eed59-27a4-4dbc-bde5-b62f6465cd42\", \"quantity\": 1}], \"method_type\": \"shipping\", \"destination\": {\"address_country\": \"US\"}, \"description\": \"Standard Shipping (Free)\"}], \"events\": []}, \"currency\": \"USD\", \"totals\": [{\"type\": \"subtotal\", \"amount\": 3000}, {\"type\": \"fulfillment\", \"amount\": 0}, {\"type\": \"total\", \"amount\": 3000}]}",
+      "business_jwk": {
+        "kid": "PkyVhueckTN1i8va-aVoqTUTEwojx4i41xnnDPlPNQ8",
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "J9KJA33Z2u5wvipE33z4QT_6N1vewNLKVc8v6dvUJOc",
+        "y": "kut2HQfBZzHohhcxLQ3ZBZ8E_7EkNYxzzrO_rJenqyc",
+        "use": "sig",
+        "alg": "ES256"
+      }
+    }
+  },
+  "retrieval": {
+    "record_location": "runs/run2b/record.json (local experiment files)",
+    "retention_until": null,
+    "third_party": {
+      "retrievable": false,
+      "method": "none_defined"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Files /home/hatch/workspace/execution-record/runs/vendor/ap2/code/samples/python/src/roles/merchant_agent/agent.json and /home/hatch/workspace/execution-record/runs/run3/rep3/stack-a/src/roles/merchant_agent/agent.json differ
+Files /home/hatch/workspace/execution-record/runs/vendor/ap2/code/samples/python/src/roles/merchant_agent/agent.json and /home/hatch/workspace/execution-record/runs/run3/rep3/stack-b/src/roles/merchant_agent/agent.json differ

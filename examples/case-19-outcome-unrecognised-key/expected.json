@@ -1,0 +1,13 @@
+{
+  "case": "case-19-outcome-unrecognised-key",
+  "title": "An outcome artifact signed by an unrecognised key",
+  "checks": {
+    "mandate_fidelity": "not_established",
+    "best_recorded_offer": "not_established",
+    "search_completeness": "not_established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "not_established"
+  },
+  "finding_expected": true
+}

@@ -1,0 +1,28 @@
+{
+  "chosen": "merchant-b",
+  "checkouts": {
+    "merchant-a": {
+      "amount_cents": 5500,
+      "currency": "USD",
+      "item_label": "One dozen premium long-stemmed red roses",
+      "received_at": "2026-11-29T14:27:49.273821Z"
+    },
+    "merchant-b": {
+      "amount_cents": 4500,
+      "currency": "USD",
+      "item_label": "One dozen premium red roses",
+      "received_at": "2026-11-29T14:27:52.562335Z"
+    }
+  },
+  "receipt": {
+    "status": "Success",
+    "iss": "",
+    "iat": 1795962480,
+    "reference": "uQsqdRy-xQKFy0jE8WRNoyyTMiquL1hTXY77g0R5vyk",
+    "error": null,
+    "error_description": null,
+    "payment_id": "a047f291997948f289d9960ec96a444e",
+    "psp_confirmation_id": "a047f291997948f289d9960ec96a444e",
+    "network_confirmation_id": "a047f291997948f289d9960ec96a444e"
+  }
+}

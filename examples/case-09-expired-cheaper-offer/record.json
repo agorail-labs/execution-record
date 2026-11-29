@@ -1,0 +1,148 @@
+{
+  "record_id": "rec-09",
+  "agent_id": "agent-simulated-1",
+  "instruction": {
+    "text": "Buy one example widget.",
+    "constraints": {
+      "max_total": {
+        "amount_minor": 30000,
+        "currency": "USD"
+      }
+    },
+    "priorities": [
+      "total_cost",
+      "delivery_promise"
+    ],
+    "issued_at": "2026-11-01T09:00:00Z",
+    "issued_by": "buyer-simulated"
+  },
+  "search": {
+    "policy": {
+      "policy_id": "policy-simulated-default",
+      "policy_version": "1",
+      "sources": [
+        "src-a",
+        "src-b"
+      ]
+    },
+    "sources_consulted": [
+      {
+        "source_id": "src-a",
+        "consulted_at": "2026-11-01T10:00:00Z",
+        "outcome": "offer_obtained"
+      },
+      {
+        "source_id": "src-b",
+        "consulted_at": "2026-11-01T10:00:00Z",
+        "outcome": "offer_obtained"
+      }
+    ]
+  },
+  "offers": [
+    {
+      "offer_id": "o1",
+      "source_id": "src-a",
+      "merchant_id": "m1",
+      "item_identity": "sku:example-widget-001",
+      "total_cost": {
+        "amount_minor": 24000,
+        "currency": "USD",
+        "components": {
+          "items": 22500,
+          "shipping": 1000,
+          "tax": 500,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": 3,
+      "obtained_at": "2026-11-01T10:00:00Z",
+      "valid_until": "2026-11-01T17:00:00Z",
+      "attestation": {
+        "kind": "none"
+      }
+    },
+    {
+      "offer_id": "o2",
+      "source_id": "src-b",
+      "merchant_id": "m2",
+      "item_identity": "sku:example-widget-001",
+      "total_cost": {
+        "amount_minor": 20000,
+        "currency": "USD",
+        "components": {
+          "items": 18500,
+          "shipping": 1000,
+          "tax": 500,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": 3,
+      "obtained_at": "2026-11-01T10:00:00Z",
+      "valid_until": "2026-11-01T10:15:00Z",
+      "attestation": {
+        "kind": "none"
+      }
+    },
+    {
+      "offer_id": "o3",
+      "source_id": "src-b",
+      "merchant_id": "m2",
+      "item_identity": "sku:example-widget-001",
+      "total_cost": {
+        "amount_minor": 26000,
+        "currency": "USD",
+        "components": {
+          "items": 24500,
+          "shipping": 1000,
+          "tax": 500,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": 3,
+      "obtained_at": "2026-11-01T10:00:00Z",
+      "valid_until": "2026-11-01T17:00:00Z",
+      "attestation": {
+        "kind": "none"
+      }
+    }
+  ],
+  "offer_set_commitment": {
+    "digest_hex": "60134301217de7fcffc8ae4b4a4068df1cc7697537d21548a4630d179429a510",
+    "lodged_with": "simulated-registry (SIMULATED outside party)",
+    "lodged_at": "2026-11-01T10:30:00Z",
+    "simulated": true
+  },
+  "choice": {
+    "chosen_offer_id": "o1",
+    "stated_reason": "Lowest total cost among recorded offers for the item.",
+    "decided_at": "2026-11-01T11:00:00Z",
+    "decided_by": "agent-simulated-1"
+  },
+  "interests": {
+    "payments_from_sources": [],
+    "price_used_buyer_data": false
+  },
+  "outcome": {
+    "amount_paid": {
+      "amount_minor": 24000,
+      "currency": "USD"
+    },
+    "order_ref": "order-simulated-1",
+    "completed_at": "2026-11-01T11:05:00Z",
+    "attestation": {
+      "kind": "merchant_signature",
+      "algorithm": "Ed25519",
+      "simulated": true,
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAqjP8W/LsvbvgbHUwHqZ0PpIV3rYId3D5Ft/tn9wwp8k=\n-----END PUBLIC KEY-----\n",
+      "signature_b64": "/B34TTcYyB5xbblfkUJEmR9nJh5o2EypLjkyxJVzXdivEtHTi14ouQ5LZOx5c2U3Y0nkC68jeWx0lYKlWg91Ag=="
+    }
+  },
+  "retrieval": {
+    "record_location": "agent-systems (simulated)",
+    "retention_until": null,
+    "third_party": {
+      "retrievable": false,
+      "method": "none_defined"
+    }
+  }
+}

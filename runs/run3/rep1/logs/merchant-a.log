@@ -1,0 +1,219 @@
+I1129 14:26:15.539579 135649728503936 server.py:90] MerchantAgent listening on http://localhost:8001
+INFO:     Started server process [13747]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+I1129 14:26:16.062130 135649728503936 server.py:121] 
+
+
+
+I1129 14:26:16.062477 135649728503936 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:16.062587 135649728503936 server.py:125] GET http://127.0.0.1:18001/a2a/merchant_agent/.well-known/agent-card.json
+I1129 14:26:16.062684 135649728503936 server.py:134] 
+
+I1129 14:26:16.062752 135649728503936 server.py:135] [Request Body]
+I1129 14:26:16.062810 135649728503936 server.py:136] <empty>
+I1129 14:26:16.063728 135649728503936 server.py:162] 
+
+I1129 14:26:16.063849 135649728503936 server.py:163] [Response Body]
+I1129 14:26:16.063914 135649728503936 server.py:164] {"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["json"],"defaultOutputModes":["json"],"description":"A sales assistant agent for a merchant.","name":"MerchantAgent","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Searches the merchant's catalog based on a catalog search query & returns a cart containing the top results.","id":"search_catalog","name":"Search Catalog","tags":["merchant","search","catalog"]}],"url":"http://127.0.0.1:18001/a2a/merchant_agent","version":"1.0.0"}
+INFO:     127.0.0.1:38156 - "GET /a2a/merchant_agent/.well-known/agent-card.json HTTP/1.1" 200 OK
+I1129 14:26:20.302526 135649728503936 server.py:121] 
+
+
+
+I1129 14:26:20.302723 135649728503936 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:20.302838 135649728503936 server.py:125] GET http://127.0.0.1:18001/a2a/merchant_agent/.well-known/agent-card.json
+I1129 14:26:20.302904 135649728503936 server.py:134] 
+
+I1129 14:26:20.302946 135649728503936 server.py:135] [Request Body]
+I1129 14:26:20.302982 135649728503936 server.py:136] <empty>
+I1129 14:26:20.303546 135649728503936 server.py:162] 
+
+I1129 14:26:20.303631 135649728503936 server.py:163] [Response Body]
+I1129 14:26:20.303673 135649728503936 server.py:164] {"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["json"],"defaultOutputModes":["json"],"description":"A sales assistant agent for a merchant.","name":"MerchantAgent","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Searches the merchant's catalog based on a catalog search query & returns a cart containing the top results.","id":"search_catalog","name":"Search Catalog","tags":["merchant","search","catalog"]}],"url":"http://127.0.0.1:18001/a2a/merchant_agent","version":"1.0.0"}
+INFO:     127.0.0.1:38174 - "GET /a2a/merchant_agent/.well-known/agent-card.json HTTP/1.1" 200 OK
+I1129 14:26:20.307191 135649728503936 server.py:121] 
+
+
+
+I1129 14:26:20.307303 135649728503936 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:20.307355 135649728503936 server.py:125] POST http://127.0.0.1:18001/a2a/merchant_agent
+I1129 14:26:20.347826 135649728503936 server.py:134] 
+
+I1129 14:26:20.348312 135649728503936 server.py:135] [Request Body]
+I1129 14:26:20.348524 135649728503936 server.py:136] {'id': 'a82ca669-7218-4b40-87ef-148fbdaca90a', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': '755986dbd432439683ecc171aee1dae4', 'parts': [{'kind': 'text', 'text': 'find products'}, {'data': {'catalog_search': 'bouquet of red roses'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:20.348693 135649728503936 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:20.350711 135649728503936 watch_log.py:87] 
+
+I1129 14:26:20.350826 135649728503936 watch_log.py:88] [Request Instructions]
+I1129 14:26:20.350878 135649728503936 watch_log.py:89] ['find products']
+I1129 14:26:20.350975 135649728503936 watch_log.py:117] 
+
+I1129 14:26:20.351014 135649728503936 watch_log.py:118] [Data Part: catalog_search] 
+I1129 14:26:20.351069 135649728503936 watch_log.py:119] bouquet of red roses
+I1129 14:26:20.351103 135649728503936 watch_log.py:117] 
+
+I1129 14:26:20.351135 135649728503936 watch_log.py:118] [Data Part: shopping_agent_id] 
+I1129 14:26:20.351186 135649728503936 watch_log.py:119] trusted_shopping_agent
+I1129 14:26:20.351258 135649728503936 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, 1792141e-4ee8-4aa5-8df0-5c403f192a95)
+I1129 14:26:20.351309 135649728503936 agent_executor.py:114] Received request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:20.351341 135649728503936 agent_executor.py:132] Authorized request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:21.839072 135649728503936 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:21.880930 135649728503936 base_server_executor.py:137] Using tool: find_items_workflow
+I1129 14:26:21.963515 135649728503936 models.py:5701] AFC is enabled with max remote calls: 10.
+I1129 14:26:23.589855 135649728503936 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:23.633855 135649728503936 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: 1792141e-4ee8-4aa5-8df0-5c403f192a95, context_id: run3-1795962380).
+I1129 14:26:23.638022 135649728503936 server.py:162] 
+
+I1129 14:26:23.638214 135649728503936 server.py:163] [Response Body]
+I1129 14:26:23.638267 135649728503936 server.py:164] {"id":"a82ca669-7218-4b40-87ef-148fbdaca90a","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"0e07f534-3987-4b70-98a0-d8dd50bfee69","parts":[{"data":{"ap2.cart":{"cart_id":"cart_1","item_label":"Dozen premium long-stemmed red roses","amount":55.0,"currency":"USD"}},"kind":"data"}]},{"artifactId":"bd57160a-0362-4395-8c7d-2589a444d931","parts":[{"data":{"ap2.cart":{"cart_id":"cart_2","item_label":"Grand luxury bouquet of fifty red roses","amount":185.5,"currency":"USD"}},"kind":"data"}]},{"artifactId":"aa76093b-d7a6-4ae6-b803-bcf9ff57fbfd","parts":[{"data":{"ap2.cart":{"cart_id":"cart_3","item_label":"Standard bouquet of red roses with greenery","amount":35.0,"currency":"USD"}},"kind":"data"}]},{"artifactId":"1f84a89a-f635-4777-a558-8f1fd308a9f5","parts":[{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"755986dbd432439683ecc171aee1dae4","parts":[{"kind":"text","text":"find products"},{"data":{"catalog_search":"bouquet of red roses"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"1792141e-4ee8-4aa5-8df0-5c403f192a95"}],"id":"1792141e-4ee8-4aa5-8df0-5c403f192a95","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:23.633247+00:00"}}}
+INFO:     127.0.0.1:38174 - "POST /a2a/merchant_agent HTTP/1.1" 200 OK
+I1129 14:26:23.643935 135649728503936 server.py:121] 
+
+
+
+I1129 14:26:23.644129 135649728503936 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:23.644217 135649728503936 server.py:125] POST http://127.0.0.1:18001/a2a/merchant_agent
+I1129 14:26:23.644352 135649728503936 server.py:134] 
+
+I1129 14:26:23.644404 135649728503936 server.py:135] [Request Body]
+I1129 14:26:23.644442 135649728503936 server.py:136] {'id': '7d13f998-0442-401e-93ec-09850b8b60d5', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'f35f7f54a98a4e288d7543ef6914bc42', 'parts': [{'kind': 'text', 'text': 'create checkout'}, {'data': {'cart_id': 'cart_1'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:23.644511 135649728503936 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:23.645550 135649728503936 watch_log.py:87] 
+
+I1129 14:26:23.645641 135649728503936 watch_log.py:88] [Request Instructions]
+I1129 14:26:23.645691 135649728503936 watch_log.py:89] ['create checkout']
+I1129 14:26:23.645736 135649728503936 watch_log.py:117] 
+
+I1129 14:26:23.645873 135649728503936 watch_log.py:118] [Data Part: cart_id] 
+I1129 14:26:23.645960 135649728503936 watch_log.py:119] cart_1
+I1129 14:26:23.646006 135649728503936 watch_log.py:117] 
+
+I1129 14:26:23.646074 135649728503936 watch_log.py:118] [Data Part: shopping_agent_id] 
+I1129 14:26:23.646110 135649728503936 watch_log.py:119] trusted_shopping_agent
+I1129 14:26:23.646208 135649728503936 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, e792bfa5-fb71-4add-983a-5a63baba2c4d)
+I1129 14:26:23.646256 135649728503936 agent_executor.py:114] Received request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:23.646287 135649728503936 agent_executor.py:132] Authorized request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:24.286586 135649728503936 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:24.288433 135649728503936 base_server_executor.py:137] Using tool: create_checkout
+I1129 14:26:24.294898 135649728503936 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: e792bfa5-fb71-4add-983a-5a63baba2c4d, context_id: run3-1795962380).
+I1129 14:26:24.296226 135649728503936 server.py:162] 
+
+I1129 14:26:24.296412 135649728503936 server.py:163] [Response Body]
+I1129 14:26:24.296488 135649728503936 server.py:164] {"id":"7d13f998-0442-401e-93ec-09850b8b60d5","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"ba1f9050-3094-4abe-b7df-d7604b8c7fbf","parts":[{"data":{"ap2.checkout":{"cart_id":"cart_1","checkout_jwt":"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im1lcmNoYW50LWtleS0xIn0.eyJpZCI6ImNhcnRfMSIsIm1lcmNoYW50Ijp7ImlkIjoibWVyY2hhbnRfMSIsIm5hbWUiOiJHZW5lcmljIE1lcmNoYW50Iiwid2Vic2l0ZSI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlIn0sImxpbmVfaXRlbXMiOlt7ImlkIjoibGlfMWViMjQ1ODdkMjNmNGY4YjhlZWNmYWI4Njg1ZjhmMWEiLCJpdGVtIjp7ImlkIjoiY2FydF8xIiwidGl0bGUiOiJEb3plbiBwcmVtaXVtIGxvbmctc3RlbW1lZCByZWQgcm9zZXMiLCJwcmljZSI6NTUwMH0sInF1YW50aXR5IjoxLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NTUwMH0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjU1MDB9XX1dLCJzdGF0dXMiOiJpbmNvbXBsZXRlIiwiY3VycmVuY3kiOiJVU0QiLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NTUwMH0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjU1MDB9XSwibGlua3MiOlt7InR5cGUiOiJwcml2YWN5X3BvbGljeSIsInVybCI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlL3ByaXZhY3kifV0sImlhdCI6MTc5NTk2MjM4NCwiZXhwIjoxNzk1OTY1OTg0fQ.oyKr64rdFXweFF-l-vH4sRu1eF3b2-_Rlj2Tmc7kc_FrRSXh6rqyxdkIs8AvEwUKCrw3CqkzElvFm5zKcsea6Q","checkout_hash":"k9iCs7orR3dnLBiZbzMeSGJHoDzO0nCnbVQgCcgSxAI","item_label":"Dozen premium long-stemmed red roses","amount":55.0,"amount_cents":5500,"currency":"USD"}},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"f35f7f54a98a4e288d7543ef6914bc42","parts":[{"kind":"text","text":"create checkout"},{"data":{"cart_id":"cart_1"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"e792bfa5-fb71-4add-983a-5a63baba2c4d"}],"id":"e792bfa5-fb71-4add-983a-5a63baba2c4d","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:24.294550+00:00"}}}
+INFO:     127.0.0.1:38174 - "POST /a2a/merchant_agent HTTP/1.1" 200 OK
+I1129 14:26:30.939268 135649728503936 server.py:121] 
+
+
+
+I1129 14:26:30.939431 135649728503936 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:30.939487 135649728503936 server.py:125] POST http://127.0.0.1:18001/a2a/merchant_agent
+I1129 14:26:30.939606 135649728503936 server.py:134] 
+
+I1129 14:26:30.939651 135649728503936 server.py:135] [Request Body]
+I1129 14:26:30.939685 135649728503936 server.py:136] {'id': '9ee71282-3864-4b69-a16c-8b6c10f8ec8f', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'cd4b0ce77e164a3b856e9ba3e8638181', 'parts': [{'kind': 'text', 'text': 'Initiate a payment'}, {'data': {'ap2.mandates.PaymentMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~'}, 'kind': 'data'}, {'data': {'ap2.mandates.CheckoutMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIno3VWFkX2xvSVRVQUdWUW5ZMS1VTnh3bzJKSEFQOEFiaXRWYkJxcmVfdTgifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.GomJkwZZ-VY9-gsRzWEpAj-WG9g_jHGjIxOlPImt_pOWBjB8DLFxwYgrZiKak4iTwdoOQ9A-CUvo6vfW-am2Fw~WyJBRWFXSUotRG1RbHR4TlBkNk81aWV3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZNV1ZpTWpRMU9EZGtNak5tTkdZNFlqaGxaV05tWVdJNE5qZzFaamhtTVdFaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpFYjNwbGJpQndjbVZ0YVhWdElHeHZibWN0YzNSbGJXMWxaQ0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TlRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpNNE5Dd2laWGh3SWpveE56azFPVFkxT1RnMGZRLm95S3I2NHJkRlh3ZUZGLWwtdkg0c1J1MWVGM2IyLV9SbGoyVG1jN2tjX0ZyUlNYaDZycXl4ZGtJczhBdkV3VUtDcnczQ3FrekVsdkZtNXpLY3NlYTZRIl0~WyJjVEZMYld5MGZDUW9ud0QtX1dSU1NRIiwgeyJfc2QiOiBbIl8zcmNuNjNaNXpzY1FBNEVGN1Q0Tzl6a0FsS1lzN3QwU01hd1dIbnJnd28iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJrOWlDczdvclIzZG5MQmlaYnpNZVNHSkhvRHpPMG5DbmJWUWdDY2dTeEFJIiwgImlhdCI6IDE3OTU5NjIzODksICJleHAiOiAxNzk1OTY1OTg5fV0~'}, 'kind': 'data'}, {'data': {'risk_data': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:30.939787 135649728503936 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:30.940736 135649728503936 watch_log.py:87] 
+
+I1129 14:26:30.940819 135649728503936 watch_log.py:88] [Request Instructions]
+I1129 14:26:30.940861 135649728503936 watch_log.py:89] ['Initiate a payment']
+I1129 14:26:30.940901 135649728503936 watch_log.py:101] 
+
+I1129 14:26:30.940937 135649728503936 watch_log.py:102] [A PaymentMandate SD-JWT was in the request Data]
+I1129 14:26:30.940969 135649728503936 watch_log.py:103] eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+I1129 14:26:30.941007 135649728503936 watch_log.py:105] 
+
+I1129 14:26:30.941061 135649728503936 watch_log.py:106] [A CheckoutMandate SD-JWT was in the request Data]
+I1129 14:26:30.941093 135649728503936 watch_log.py:107] eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+I1129 14:26:30.941129 135649728503936 watch_log.py:117] 
+
+I1129 14:26:30.941159 135649728503936 watch_log.py:118] [Data Part: risk_data] 
+I1129 14:26:30.941218 135649728503936 watch_log.py:119] eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data
+I1129 14:26:30.941248 135649728503936 watch_log.py:117] 
+
+I1129 14:26:30.941276 135649728503936 watch_log.py:118] [Data Part: shopping_agent_id] 
+I1129 14:26:30.941305 135649728503936 watch_log.py:119] trusted_shopping_agent
+I1129 14:26:30.941356 135649728503936 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, 96845636-5b09-432f-8116-b1273662105b)
+I1129 14:26:30.941393 135649728503936 agent_executor.py:114] Received request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:30.941422 135649728503936 agent_executor.py:132] Authorized request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:32.235595 135649728503936 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:32.277241 135649728503936 base_server_executor.py:137] Using tool: initiate_payment
+E1129 14:26:32.277749 135649728503936 tools.py:406] Trusted root cert not found at /home/hatch/workspace/execution-record/runs/run3/rep1/certs/issuer_cert_sdjwt.pem
+I1129 14:26:32.279363 135649728503936 tools.py:445] CheckoutMandate verified: checkout_hash=k9iCs7orR3dnLBiZbzMeSGJHoDzO0nCnbVQgCcgSxAI
+I1129 14:26:32.372776 135649728503936 _client.py:1740] HTTP Request: GET http://localhost:8003/a2a/merchant_payment_processor_agent/.well-known/agent-card.json "HTTP/1.1 200 OK"
+I1129 14:26:32.373450 135649728503936 card_resolver.py:86] Successfully fetched agent card data from http://localhost:8003/a2a/merchant_payment_processor_agent/.well-known/agent-card.json: {'capabilities': {'extensions': [{'description': 'Supports the Agent Payments Protocol.', 'required': True, 'uri': 'https://github.com/google-agentic-commerce/ap2/v1'}, {'description': 'Supports the Sample Card Network payment method extension', 'required': True, 'uri': 'https://sample-card-network.github.io/paymentmethod/types/v1'}]}, 'defaultInputModes': ['text/plain'], 'defaultOutputModes': ['application/json'], 'description': 'An agent that processes card payments on behalf of a merchant.', 'name': 'merchant_payment_processor_agent', 'preferredTransport': 'JSONRPC', 'protocolVersion': '0.3.0', 'skills': [{'description': 'Processes card payments.', 'id': 'card-processor', 'name': 'Card Processor', 'tags': ['payment', 'card']}], 'url': 'http://localhost:8003/a2a/merchant_payment_processor_agent', 'version': '1.0.0'}
+I1129 14:26:33.383388 135649728503936 _client.py:1740] HTTP Request: POST http://localhost:8003/a2a/merchant_payment_processor_agent "HTTP/1.1 200 OK"
+I1129 14:26:33.384218 135649728503936 client_task_manager.py:164] New task created with id: 7613ef60-480c-428a-89c4-65607f6c022f
+I1129 14:26:33.384327 135649728503936 payment_remote_a2a_client.py:95] Response received from payment_processor_agent for (context_id, task_id): (run3-1795962380, 7613ef60-480c-428a-89c4-65607f6c022f)
+I1129 14:26:33.386292 135649728503936 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: 96845636-5b09-432f-8116-b1273662105b, context_id: run3-1795962380).
+W1129 14:26:33.386433 135649728503936 event_queue.py:99] Queue is closed. Event will not be dequeued.
+I1129 14:26:33.387586 135649728503936 server.py:162] 
+
+I1129 14:26:33.387686 135649728503936 server.py:163] [Response Body]
+I1129 14:26:33.387729 135649728503936 server.py:164] {"id":"9ee71282-3864-4b69-a16c-8b6c10f8ec8f","jsonrpc":"2.0","result":{"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"cd4b0ce77e164a3b856e9ba3e8638181","parts":[{"kind":"text","text":"Initiate a payment"},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~"},"kind":"data"},{"data":{"ap2.mandates.CheckoutMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIno3VWFkX2xvSVRVQUdWUW5ZMS1VTnh3bzJKSEFQOEFiaXRWYkJxcmVfdTgifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.GomJkwZZ-VY9-gsRzWEpAj-WG9g_jHGjIxOlPImt_pOWBjB8DLFxwYgrZiKak4iTwdoOQ9A-CUvo6vfW-am2Fw~WyJBRWFXSUotRG1RbHR4TlBkNk81aWV3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZNV1ZpTWpRMU9EZGtNak5tTkdZNFlqaGxaV05tWVdJNE5qZzFaamhtTVdFaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpFYjNwbGJpQndjbVZ0YVhWdElHeHZibWN0YzNSbGJXMWxaQ0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TlRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpNNE5Dd2laWGh3SWpveE56azFPVFkxT1RnMGZRLm95S3I2NHJkRlh3ZUZGLWwtdkg0c1J1MWVGM2IyLV9SbGoyVG1jN2tjX0ZyUlNYaDZycXl4ZGtJczhBdkV3VUtDcnczQ3FrekVsdkZtNXpLY3NlYTZRIl0~WyJjVEZMYld5MGZDUW9ud0QtX1dSU1NRIiwgeyJfc2QiOiBbIl8zcmNuNjNaNXpzY1FBNEVGN1Q0Tzl6a0FsS1lzN3QwU01hd1dIbnJnd28iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJrOWlDczdvclIzZG5MQmlaYnpNZVNHSkhvRHpPMG5DbmJWUWdDY2dTeEFJIiwgImlhdCI6IDE3OTU5NjIzODksICJleHAiOiAxNzk1OTY1OTg5fV0~"},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"96845636-5b09-432f-8116-b1273662105b"}],"id":"96845636-5b09-432f-8116-b1273662105b","kind":"task","status":{"message":{"contextId":"run3-1795962380","kind":"message","messageId":"01b104cf-f000-41a6-b5ec-c90695bd4c23","parts":[{"kind":"text","text":"Please provide the challenge response to complete the payment."},{"data":{"challenge":{"type":"otp","display_text":"The payment method issuer sent a verification code to the phone number on file, please enter it below. It will be shared with the issuer so they can authorize the transaction.(Demo only hint: the code is 123)"}},"kind":"data"}],"role":"agent","taskId":"7613ef60-480c-428a-89c4-65607f6c022f"},"state":"input-required","timestamp":"2026-11-29T14:26:33.384387+00:00"}}}
+INFO:     127.0.0.1:40890 - "POST /a2a/merchant_agent HTTP/1.1" 200 OK
+I1129 14:26:33.391231 135649728503936 server.py:121] 
+
+
+
+I1129 14:26:33.391365 135649728503936 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:33.391423 135649728503936 server.py:125] POST http://127.0.0.1:18001/a2a/merchant_agent
+I1129 14:26:33.393282 135649728503936 server.py:134] 
+
+I1129 14:26:33.393351 135649728503936 server.py:135] [Request Body]
+I1129 14:26:33.393390 135649728503936 server.py:136] {'id': '62ee3264-5f8d-43cc-a4f0-d96af42595f6', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': '2d3411430ee44e2585fbe84f7c7db402', 'parts': [{'kind': 'text', 'text': 'Initiate a payment. Include the challenge response.'}, {'data': {'ap2.mandates.PaymentMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~'}, 'kind': 'data'}, {'data': {'ap2.mandates.CheckoutMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIno3VWFkX2xvSVRVQUdWUW5ZMS1VTnh3bzJKSEFQOEFiaXRWYkJxcmVfdTgifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.GomJkwZZ-VY9-gsRzWEpAj-WG9g_jHGjIxOlPImt_pOWBjB8DLFxwYgrZiKak4iTwdoOQ9A-CUvo6vfW-am2Fw~WyJBRWFXSUotRG1RbHR4TlBkNk81aWV3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZNV1ZpTWpRMU9EZGtNak5tTkdZNFlqaGxaV05tWVdJNE5qZzFaamhtTVdFaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpFYjNwbGJpQndjbVZ0YVhWdElHeHZibWN0YzNSbGJXMWxaQ0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TlRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpNNE5Dd2laWGh3SWpveE56azFPVFkxT1RnMGZRLm95S3I2NHJkRlh3ZUZGLWwtdkg0c1J1MWVGM2IyLV9SbGoyVG1jN2tjX0ZyUlNYaDZycXl4ZGtJczhBdkV3VUtDcnczQ3FrekVsdkZtNXpLY3NlYTZRIl0~WyJjVEZMYld5MGZDUW9ud0QtX1dSU1NRIiwgeyJfc2QiOiBbIl8zcmNuNjNaNXpzY1FBNEVGN1Q0Tzl6a0FsS1lzN3QwU01hd1dIbnJnd28iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJrOWlDczdvclIzZG5MQmlaYnpNZVNHSkhvRHpPMG5DbmJWUWdDY2dTeEFJIiwgImlhdCI6IDE3OTU5NjIzODksICJleHAiOiAxNzk1OTY1OTg5fV0~'}, 'kind': 'data'}, {'data': {'challenge_response': '123'}, 'kind': 'data'}, {'data': {'risk_data': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent', 'taskId': '96845636-5b09-432f-8116-b1273662105b'}}}
+I1129 14:26:33.393495 135649728503936 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:33.394391 135649728503936 watch_log.py:87] 
+
+I1129 14:26:33.394474 135649728503936 watch_log.py:88] [Request Instructions]
+I1129 14:26:33.394514 135649728503936 watch_log.py:89] ['Initiate a payment. Include the challenge response.']
+I1129 14:26:33.394555 135649728503936 watch_log.py:101] 
+
+I1129 14:26:33.394590 135649728503936 watch_log.py:102] [A PaymentMandate SD-JWT was in the request Data]
+I1129 14:26:33.394624 135649728503936 watch_log.py:103] eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+I1129 14:26:33.394661 135649728503936 watch_log.py:105] 
+
+I1129 14:26:33.394692 135649728503936 watch_log.py:106] [A CheckoutMandate SD-JWT was in the request Data]
+I1129 14:26:33.394723 135649728503936 watch_log.py:107] eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+I1129 14:26:33.394762 135649728503936 watch_log.py:117] 
+
+I1129 14:26:33.394794 135649728503936 watch_log.py:118] [Data Part: challenge_response] 
+I1129 14:26:33.394827 135649728503936 watch_log.py:119] 123
+I1129 14:26:33.394856 135649728503936 watch_log.py:117] 
+
+I1129 14:26:33.394885 135649728503936 watch_log.py:118] [Data Part: risk_data] 
+I1129 14:26:33.394915 135649728503936 watch_log.py:119] eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data
+I1129 14:26:33.394944 135649728503936 watch_log.py:117] 
+
+I1129 14:26:33.394973 135649728503936 watch_log.py:118] [Data Part: shopping_agent_id] 
+I1129 14:26:33.395003 135649728503936 watch_log.py:119] trusted_shopping_agent
+I1129 14:26:33.395067 135649728503936 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, 96845636-5b09-432f-8116-b1273662105b)
+I1129 14:26:33.395104 135649728503936 agent_executor.py:114] Received request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:33.395133 135649728503936 agent_executor.py:132] Authorized request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:34.192359 135649728503936 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:34.194147 135649728503936 base_server_executor.py:137] Using tool: initiate_payment
+E1129 14:26:34.194561 135649728503936 tools.py:406] Trusted root cert not found at /home/hatch/workspace/execution-record/runs/run3/rep1/certs/issuer_cert_sdjwt.pem
+I1129 14:26:34.195993 135649728503936 tools.py:445] CheckoutMandate verified: checkout_hash=k9iCs7orR3dnLBiZbzMeSGJHoDzO0nCnbVQgCcgSxAI
+I1129 14:26:34.278971 135649728503936 _client.py:1740] HTTP Request: GET http://localhost:8003/a2a/merchant_payment_processor_agent/.well-known/agent-card.json "HTTP/1.1 200 OK"
+I1129 14:26:34.279591 135649728503936 card_resolver.py:86] Successfully fetched agent card data from http://localhost:8003/a2a/merchant_payment_processor_agent/.well-known/agent-card.json: {'capabilities': {'extensions': [{'description': 'Supports the Agent Payments Protocol.', 'required': True, 'uri': 'https://github.com/google-agentic-commerce/ap2/v1'}, {'description': 'Supports the Sample Card Network payment method extension', 'required': True, 'uri': 'https://sample-card-network.github.io/paymentmethod/types/v1'}]}, 'defaultInputModes': ['text/plain'], 'defaultOutputModes': ['application/json'], 'description': 'An agent that processes card payments on behalf of a merchant.', 'name': 'merchant_payment_processor_agent', 'preferredTransport': 'JSONRPC', 'protocolVersion': '0.3.0', 'skills': [{'description': 'Processes card payments.', 'id': 'card-processor', 'name': 'Card Processor', 'tags': ['payment', 'card']}], 'url': 'http://localhost:8003/a2a/merchant_payment_processor_agent', 'version': '1.0.0'}
+I1129 14:26:37.085891 135649728503936 _client.py:1740] HTTP Request: POST http://localhost:8003/a2a/merchant_payment_processor_agent "HTTP/1.1 200 OK"
+I1129 14:26:37.086786 135649728503936 client_task_manager.py:164] New task created with id: 7613ef60-480c-428a-89c4-65607f6c022f
+I1129 14:26:37.086884 135649728503936 payment_remote_a2a_client.py:95] Response received from payment_processor_agent for (context_id, task_id): (run3-1795962380, 7613ef60-480c-428a-89c4-65607f6c022f)
+I1129 14:26:37.090718 135649728503936 server.py:162] 
+
+I1129 14:26:37.090832 135649728503936 server.py:163] [Response Body]
+I1129 14:26:37.090878 135649728503936 server.py:164] {"id":"62ee3264-5f8d-43cc-a4f0-d96af42595f6","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"fdf15afc-92d6-480a-973f-d9d8593d5253","parts":[{"data":{"ap2.PaymentReceipt":{"status":"Success","iss":"","iat":1795962396,"reference":"gEYx3YAq_oQLOxjG70rDkY7ohi58bPr0n2NqWjJ62pY","error":null,"error_description":null,"payment_id":"39de77fd17564a3f8bbd984bcff176c7","psp_confirmation_id":"39de77fd17564a3f8bbd984bcff176c7","network_confirmation_id":"39de77fd17564a3f8bbd984bcff176c7"}},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"cd4b0ce77e164a3b856e9ba3e8638181","parts":[{"kind":"text","text":"Initiate a payment"},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~"},"kind":"data"},{"data":{"ap2.mandates.CheckoutMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIno3VWFkX2xvSVRVQUdWUW5ZMS1VTnh3bzJKSEFQOEFiaXRWYkJxcmVfdTgifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.GomJkwZZ-VY9-gsRzWEpAj-WG9g_jHGjIxOlPImt_pOWBjB8DLFxwYgrZiKak4iTwdoOQ9A-CUvo6vfW-am2Fw~WyJBRWFXSUotRG1RbHR4TlBkNk81aWV3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZNV1ZpTWpRMU9EZGtNak5tTkdZNFlqaGxaV05tWVdJNE5qZzFaamhtTVdFaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpFYjNwbGJpQndjbVZ0YVhWdElHeHZibWN0YzNSbGJXMWxaQ0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TlRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpNNE5Dd2laWGh3SWpveE56azFPVFkxT1RnMGZRLm95S3I2NHJkRlh3ZUZGLWwtdkg0c1J1MWVGM2IyLV9SbGoyVG1jN2tjX0ZyUlNYaDZycXl4ZGtJczhBdkV3VUtDcnczQ3FrekVsdkZtNXpLY3NlYTZRIl0~WyJjVEZMYld5MGZDUW9ud0QtX1dSU1NRIiwgeyJfc2QiOiBbIl8zcmNuNjNaNXpzY1FBNEVGN1Q0Tzl6a0FsS1lzN3QwU01hd1dIbnJnd28iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJrOWlDczdvclIzZG5MQmlaYnpNZVNHSkhvRHpPMG5DbmJWUWdDY2dTeEFJIiwgImlhdCI6IDE3OTU5NjIzODksICJleHAiOiAxNzk1OTY1OTg5fV0~"},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"96845636-5b09-432f-8116-b1273662105b"},{"contextId":"run3-1795962380","kind":"message","messageId":"01b104cf-f000-41a6-b5ec-c90695bd4c23","parts":[{"kind":"text","text":"Please provide the challenge response to complete the payment."},{"data":{"challenge":{"type":"otp","display_text":"The payment method issuer sent a verification code to the phone number on file, please enter it below. It will be shared with the issuer so they can authorize the transaction.(Demo only hint: the code is 123)"}},"kind":"data"}],"role":"agent","taskId":"7613ef60-480c-428a-89c4-65607f6c022f"},{"contextId":"run3-1795962380","kind":"message","messageId":"2d3411430ee44e2585fbe84f7c7db402","parts":[{"kind":"text","text":"Initiate a payment. Include the challenge response."},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~"},"kind":"data"},{"data":{"ap2.mandates.CheckoutMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIno3VWFkX2xvSVRVQUdWUW5ZMS1VTnh3bzJKSEFQOEFiaXRWYkJxcmVfdTgifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.GomJkwZZ-VY9-gsRzWEpAj-WG9g_jHGjIxOlPImt_pOWBjB8DLFxwYgrZiKak4iTwdoOQ9A-CUvo6vfW-am2Fw~WyJBRWFXSUotRG1RbHR4TlBkNk81aWV3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZNV1ZpTWpRMU9EZGtNak5tTkdZNFlqaGxaV05tWVdJNE5qZzFaamhtTVdFaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpFYjNwbGJpQndjbVZ0YVhWdElHeHZibWN0YzNSbGJXMWxaQ0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TlRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5UVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalUxTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpNNE5Dd2laWGh3SWpveE56azFPVFkxT1RnMGZRLm95S3I2NHJkRlh3ZUZGLWwtdkg0c1J1MWVGM2IyLV9SbGoyVG1jN2tjX0ZyUlNYaDZycXl4ZGtJczhBdkV3VUtDcnczQ3FrekVsdkZtNXpLY3NlYTZRIl0~WyJjVEZMYld5MGZDUW9ud0QtX1dSU1NRIiwgeyJfc2QiOiBbIl8zcmNuNjNaNXpzY1FBNEVGN1Q0Tzl6a0FsS1lzN3QwU01hd1dIbnJnd28iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJrOWlDczdvclIzZG5MQmlaYnpNZVNHSkhvRHpPMG5DbmJWUWdDY2dTeEFJIiwgImlhdCI6IDE3OTU5NjIzODksICJleHAiOiAxNzk1OTY1OTg5fV0~"},"kind":"data"},{"data":{"challenge_response":"123"},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"96845636-5b09-432f-8116-b1273662105b"}],"id":"96845636-5b09-432f-8116-b1273662105b","kind":"task","status":{"message":{"contextId":"run3-1795962380","kind":"message","messageId":"0d44a38e-075a-48f7-a8ea-9a21125ed4c8","parts":[{"kind":"text","text":"{'status': 'success'}"}],"role":"agent","taskId":"7613ef60-480c-428a-89c4-65607f6c022f"},"state":"completed","timestamp":"2026-11-29T14:26:37.087150+00:00"}}}
+INFO:     127.0.0.1:40890 - "POST /a2a/merchant_agent HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [13747]

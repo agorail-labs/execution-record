@@ -1,0 +1,17 @@
+{
+  "merchants": {
+    "http://127.0.0.1:8183": {
+      "jwks": [
+        {
+          "kid": "xxgReScXJehLaIIX7MqEDUs62OxDGsW_LVFpc53i5gE",
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "CxGQuQsdjd6W0KAyXGOwx0OwEufTzkZWOsC2QCpvbrw",
+          "y": "Hs9Gx9hr-HCfR6fW9BZlF5VpAL_466W4cvNCb6qjRQo",
+          "use": "sig",
+          "alg": "ES256"
+        }
+      ]
+    }
+  }
+}

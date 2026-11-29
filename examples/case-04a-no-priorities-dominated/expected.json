@@ -1,0 +1,13 @@
+{
+  "case": "case-04a-no-priorities-dominated",
+  "title": "No stated priorities, and a recorded offer dominates the chosen one",
+  "checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "contradicted",
+    "search_completeness": "established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "established"
+  },
+  "finding_expected": false
+}

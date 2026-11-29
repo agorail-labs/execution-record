@@ -1,0 +1,13 @@
+{
+  "case": "case-08a-same-purchase-asserted",
+  "title": "The same purchase as case 1, at the asserted level",
+  "checks": {
+    "mandate_fidelity": "not_established",
+    "best_recorded_offer": "not_established",
+    "search_completeness": "not_established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "not_established"
+  },
+  "finding_expected": false
+}

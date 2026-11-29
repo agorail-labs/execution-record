@@ -1,0 +1,11 @@
+{
+  "status": "Success",
+  "iss": "",
+  "iat": 1795962480,
+  "reference": "uQsqdRy-xQKFy0jE8WRNoyyTMiquL1hTXY77g0R5vyk",
+  "error": null,
+  "error_description": null,
+  "payment_id": "a047f291997948f289d9960ec96a444e",
+  "psp_confirmation_id": "a047f291997948f289d9960ec96a444e",
+  "network_confirmation_id": "a047f291997948f289d9960ec96a444e"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "cart_id": "cart_1",
+    "item_label": "One dozen premium red roses",
+    "amount": 45.0,
+    "currency": "USD"
+  },
+  {
+    "cart_id": "cart_2",
+    "item_label": "Luxury bouquet of long-stemmed red roses",
+    "amount": 85.5,
+    "currency": "USD"
+  },
+  {
+    "cart_id": "cart_3",
+    "item_label": "Hand-tied arrangement of seasonal red roses",
+    "amount": 62.0,
+    "currency": "USD"
+  }
+]

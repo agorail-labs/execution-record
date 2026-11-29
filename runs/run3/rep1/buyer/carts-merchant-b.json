@@ -1,0 +1,20 @@
+[
+  {
+    "cart_id": "cart_1",
+    "item_label": "Dozen premium red roses",
+    "amount": 55.0,
+    "currency": "USD"
+  },
+  {
+    "cart_id": "cart_2",
+    "item_label": "Deluxe bouquet of long-stemmed red roses",
+    "amount": 85.5,
+    "currency": "USD"
+  },
+  {
+    "cart_id": "cart_3",
+    "item_label": "Single red rose gift wrapped",
+    "amount": 12.99,
+    "currency": "USD"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "case": "case-16-unstated-delivery",
+  "title": "Unstated delivery promise on every offer",
+  "checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "established",
+    "search_completeness": "established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "established"
+  },
+  "finding_expected": false,
+  "c2_reason_must_include": "unstated delivery promise"
+}

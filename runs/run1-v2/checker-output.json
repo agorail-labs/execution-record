@@ -1,0 +1,115 @@
+{
+  "record_id": "rec-run1-v2-ucp-real-objects",
+  "agent_id": "scripted-buyer (runs/buyer.py, no model calls)",
+  "offer_levels": {
+    "816d46bf-b918-4d32-991b-db10fc6e5848": {
+      "level": "asserted",
+      "basis": "no verifying merchant signature and no valid outside commitment; the record's word only"
+    },
+    "2d2fe78c-a6d2-4cc1-ada7-870b65be43b3": {
+      "level": "asserted",
+      "basis": "no verifying merchant signature and no valid outside commitment; the record's word only"
+    }
+  },
+  "checks": [
+    {
+      "check": "mandate_fidelity",
+      "verdict": "not_established",
+      "offers_relied_on": [
+        {
+          "offer_id": "2d2fe78c-a6d2-4cc1-ada7-870b65be43b3",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.constraints.max_total",
+        "choice.chosen_offer_id",
+        "offers[].total_cost"
+      ],
+      "reason": "the chosen total is inside the recorded limit, but the chosen offer is only asserted, so this is not established"
+    },
+    {
+      "check": "best_recorded_offer",
+      "verdict": "not_established",
+      "offers_relied_on": [
+        {
+          "offer_id": "2d2fe78c-a6d2-4cc1-ada7-870b65be43b3",
+          "level": "asserted"
+        },
+        {
+          "offer_id": "816d46bf-b918-4d32-991b-db10fc6e5848",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.priorities",
+        "offers[].item_identity",
+        "offers[].obtained_at",
+        "offers[].valid_until",
+        "reference_time(outside_receipt_time|evidenced_completion_time)"
+      ],
+      "reason": "no recorded comparable offer beats the chosen offer under the stated priorities, but at least one relied-on offer is only asserted This relied on an unstated delivery promise (recorded as null) for at least one offer: no delivery comparison was possible on that dimension. This relied on an unstated expiry (recorded as null) for at least one offer: the offer states no expiry, so it counts as valid at the reference time."
+    },
+    {
+      "check": "search_completeness",
+      "verdict": "not_established",
+      "offers_relied_on": [],
+      "fields_relied_on": [
+        "search.policy.policy_id",
+        "search.policy.policy_version",
+        "search.policy.sources",
+        "search.sources_consulted",
+        "offer_set_commitment"
+      ],
+      "reason": "every policy source has a consultation entry, but the consulted list is not committed (no outside commitment is recorded), so consultation — including any 'unreachable' or 'no offer' outcome — rests on the agent's word",
+      "consulted_list_standing": "asserted",
+      "consulted_list_basis": "no outside commitment is recorded"
+    },
+    {
+      "check": "payments_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "2d2fe78c-a6d2-4cc1-ada7-870b65be43b3",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.payments_from_sources"
+      ],
+      "reason": "the record states payments from sources (an empty list is an affirmative statement that there were none). Established here means stated, at any evidence level, because the statement is the agent's word at every level. It does not mean no payment was omitted: an omitted payment is invisible to this checker"
+    },
+    {
+      "check": "price_provenance_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "2d2fe78c-a6d2-4cc1-ada7-870b65be43b3",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.price_used_buyer_data"
+      ],
+      "reason": "the record states whether the price was set using the buyer's data ('unknown' is a statement). Established at any evidence level: the statement is the agent's word at every level"
+    },
+    {
+      "check": "paid_as_quoted",
+      "verdict": "not_established",
+      "offers_relied_on": [
+        {
+          "offer_id": "2d2fe78c-a6d2-4cc1-ada7-870b65be43b3",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "outcome.amount_paid",
+        "outcome.attestation",
+        "offers[].total_cost",
+        "choice.chosen_offer_id"
+      ],
+      "reason": "the amount paid equals the chosen offer's total, but the merchant-signed outcome artifact does not verify (or is absent), so the amount paid rests on the agent's word"
+    }
+  ],
+  "findings": []
+}

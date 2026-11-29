@@ -1,0 +1,12 @@
+{"t": "2026-11-29T14:26:23.641620Z", "step": "search", "merchant": "merchant-a", "state": "TaskState.completed", "carts": [{"cart_id": "cart_1", "label": "Dozen premium long-stemmed red roses", "amount": 55.0, "currency": "USD"}, {"cart_id": "cart_2", "label": "Grand luxury bouquet of fifty red roses", "amount": 185.5, "currency": "USD"}, {"cart_id": "cart_3", "label": "Standard bouquet of red roses with greenery", "amount": 35.0, "currency": "USD"}]}
+{"t": "2026-11-29T14:26:24.298592Z", "step": "create_checkout", "merchant": "merchant-a", "state": "TaskState.completed", "amount_cents": 5500}
+{"t": "2026-11-29T14:26:27.019431Z", "step": "search", "merchant": "merchant-b", "state": "TaskState.completed", "carts": [{"cart_id": "cart_1", "label": "Dozen premium red roses", "amount": 55.0, "currency": "USD"}, {"cart_id": "cart_2", "label": "Deluxe bouquet of long-stemmed red roses", "amount": 85.5, "currency": "USD"}, {"cart_id": "cart_3", "label": "Single red rose gift wrapped", "amount": 12.99, "currency": "USD"}]}
+{"t": "2026-11-29T14:26:27.799707Z", "step": "create_checkout", "merchant": "merchant-b", "state": "TaskState.completed", "amount_cents": 5500}
+{"t": "2026-11-29T14:26:27.800124Z", "step": "choice", "chosen": "merchant-a", "amount_cents": 5500, "other_cents": [5500]}
+{"t": "2026-11-29T14:26:29.047744Z", "step": "cp_search_payment_methods", "state": "TaskState.completed", "result": {"payment_method_aliases": ["American Express ending in 4444", "American Express ending in 8888"]}}
+{"t": "2026-11-29T14:26:29.980808Z", "step": "cp_create_token", "state": "TaskState.completed"}
+{"t": "2026-11-29T14:26:29.989224Z", "step": "mandates_created", "transaction_id": "k9iCs7orR3dnLBiZbzMeSGJHoDzO0nCnbVQgCcgSxAI"}
+{"t": "2026-11-29T14:26:30.935817Z", "step": "cp_signed_mandate", "state": "TaskState.completed"}
+{"t": "2026-11-29T14:26:33.389551Z", "step": "initiate_payment", "state": "TaskState.input_required", "task_id": "96845636-5b09-432f-8116-b1273662105b"}
+{"t": "2026-11-29T14:26:37.133232Z", "step": "initiate_payment_otp", "state": "TaskState.completed", "task_id": "96845636-5b09-432f-8116-b1273662105b"}
+{"t": "2026-11-29T14:26:37.133758Z", "step": "done", "receipt": {"status": "Success", "iss": "", "iat": 1795962396, "reference": "gEYx3YAq_oQLOxjG70rDkY7ohi58bPr0n2NqWjJ62pY", "error": null, "error_description": null, "payment_id": "39de77fd17564a3f8bbd984bcff176c7", "psp_confirmation_id": "39de77fd17564a3f8bbd984bcff176c7", "network_confirmation_id": "39de77fd17564a3f8bbd984bcff176c7"}}

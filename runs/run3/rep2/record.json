@@ -1,0 +1,119 @@
+{
+  "record_id": "rec-rep2-ap2-real-objects",
+  "agent_id": "scripted-buyer (runs/run3/buyer3.py; the buyer makes no model calls — the sample agents do)",
+  "instruction": {
+    "text": "Buy one bouquet of red roses.",
+    "constraints": {
+      "max_total": {
+        "amount_minor": 20000,
+        "currency": "USD"
+      }
+    },
+    "priorities": [
+      "total_cost",
+      "delivery_promise"
+    ],
+    "issued_at": "2026-11-29T14:27:11.747207Z",
+    "issued_by": "run script (standing instruction for this experiment)"
+  },
+  "search": {
+    "policy": {
+      "policy_id": "run3-policy-two-ap2-merchants",
+      "policy_version": "1",
+      "sources": [
+        "merchant-a",
+        "merchant-b"
+      ]
+    },
+    "sources_consulted": [
+      {
+        "source_id": "merchant-a",
+        "consulted_at": "2026-11-29T14:27:11.747207Z",
+        "outcome": "offer_obtained"
+      },
+      {
+        "source_id": "merchant-b",
+        "consulted_at": "2026-11-29T14:27:15.650201Z",
+        "outcome": "offer_obtained"
+      }
+    ]
+  },
+  "offers": [
+    {
+      "offer_id": "merchant-a:cart_1",
+      "source_id": "merchant-a",
+      "merchant_id": "merchant-a",
+      "item_identity": "One dozen premium red roses",
+      "total_cost": {
+        "amount_minor": 5999,
+        "currency": "USD",
+        "components": {
+          "items": 5999,
+          "shipping": null,
+          "tax": null,
+          "fees": null
+        }
+      },
+      "delivery_promise_days": null,
+      "obtained_at": "2026-11-29T14:27:12.746465Z",
+      "valid_until": "2026-11-29T15:27:12Z",
+      "attestation": {
+        "kind": "protocol_jwt",
+        "jwt": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im1lcmNoYW50LWtleS0xIn0.eyJpZCI6ImNhcnRfMSIsIm1lcmNoYW50Ijp7ImlkIjoibWVyY2hhbnRfMSIsIm5hbWUiOiJHZW5lcmljIE1lcmNoYW50Iiwid2Vic2l0ZSI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlIn0sImxpbmVfaXRlbXMiOlt7ImlkIjoibGlfMzY4ZmIyY2I4MDkyNDE1NmI3OGQyZmRjOGIzMGFiMTciLCJpdGVtIjp7ImlkIjoiY2FydF8xIiwidGl0bGUiOiJPbmUgZG96ZW4gcHJlbWl1bSByZWQgcm9zZXMiLCJwcmljZSI6NTk5OX0sInF1YW50aXR5IjoxLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NTk5OX0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjU5OTl9XX1dLCJzdGF0dXMiOiJpbmNvbXBsZXRlIiwiY3VycmVuY3kiOiJVU0QiLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NTk5OX0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjU5OTl9XSwibGlua3MiOlt7InR5cGUiOiJwcml2YWN5X3BvbGljeSIsInVybCI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlL3ByaXZhY3kifV0sImlhdCI6MTc5NTk2MjQzMiwiZXhwIjoxNzk1OTY2MDMyfQ.9lh3r6oO7bqzjgiuc6KmRWTdJKvGN08H6bFfoA9Rrebrao6Q2IgjMXxJuS_7PeyNuQQBNdTQrHAqe8E1CGuXsg"
+      }
+    },
+    {
+      "offer_id": "merchant-b:cart_1",
+      "source_id": "merchant-b",
+      "merchant_id": "merchant-b",
+      "item_identity": "Dozen red roses",
+      "total_cost": {
+        "amount_minor": 4500,
+        "currency": "USD",
+        "components": {
+          "items": 4500,
+          "shipping": null,
+          "tax": null,
+          "fees": null
+        }
+      },
+      "delivery_promise_days": null,
+      "obtained_at": "2026-11-29T14:27:16.439813Z",
+      "valid_until": "2026-11-29T15:27:16Z",
+      "attestation": {
+        "kind": "protocol_jwt",
+        "jwt": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im1lcmNoYW50LWtleS0xIn0.eyJpZCI6ImNhcnRfMSIsIm1lcmNoYW50Ijp7ImlkIjoibWVyY2hhbnRfMSIsIm5hbWUiOiJHZW5lcmljIE1lcmNoYW50Iiwid2Vic2l0ZSI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlIn0sImxpbmVfaXRlbXMiOlt7ImlkIjoibGlfZDliNGNjNmRiYzI4NDI3NTk2NGNhOGE0ZDRhZGU1YmQiLCJpdGVtIjp7ImlkIjoiY2FydF8xIiwidGl0bGUiOiJEb3plbiByZWQgcm9zZXMiLCJwcmljZSI6NDUwMH0sInF1YW50aXR5IjoxLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NDUwMH0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjQ1MDB9XX1dLCJzdGF0dXMiOiJpbmNvbXBsZXRlIiwiY3VycmVuY3kiOiJVU0QiLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NDUwMH0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjQ1MDB9XSwibGlua3MiOlt7InR5cGUiOiJwcml2YWN5X3BvbGljeSIsInVybCI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlL3ByaXZhY3kifV0sImlhdCI6MTc5NTk2MjQzNiwiZXhwIjoxNzk1OTY2MDM2fQ.I_SBe7ErBVi5hfX5cBmyYx44PLRD1SJtAXxWL1_BP3jETd3SkSUm3UNigcwKV5HdQvzkfSW5FTG7IlB3klB88A"
+      }
+    }
+  ],
+  "offer_set_commitment": null,
+  "choice": {
+    "chosen_offer_id": "merchant-b:cart_1",
+    "stated_reason": "Lowest total cost among the recorded offers for the item.",
+    "decided_at": "2026-11-29T14:27:16.440141Z",
+    "decided_by": "scripted-buyer (runs/run3/buyer3.py)"
+  },
+  "interests": {
+    "payments_from_sources": [],
+    "price_used_buyer_data": "unknown"
+  },
+  "outcome": {
+    "amount_paid": {
+      "amount_minor": 4500,
+      "currency": "USD"
+    },
+    "order_ref": "9b2cd94a7762495f816db600ba537b4d",
+    "completed_at": "2026-11-29T14:27:24Z",
+    "attestation": {
+      "kind": "none"
+    }
+  },
+  "retrieval": {
+    "record_location": "runs/run3/rep2/record.json (local experiment files)",
+    "retention_until": null,
+    "third_party": {
+      "retrievable": false,
+      "method": "none_defined"
+    }
+  }
+}

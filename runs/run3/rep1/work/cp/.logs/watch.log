@@ -1,0 +1,180 @@
+CredentialsProvider listening on http://localhost:8002
+
+
+
+
+---------- New Agent Request Received---------
+GET http://127.0.0.1:8002/a2a/credentials_provider/.well-known/agent-card.json
+
+
+[Request Body]
+<empty>
+
+
+[Response Body]
+{"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["text/plain"],"defaultOutputModes":["application/json"],"description":"An agent that holds a user's payment credentials.","name":"CredentialsProvider","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Initiates a payment with the correct payment processor.","id":"initiate_payment","name":"Initiate Payment","tags":["payments"]},{"description":"Provides a list of eligible payment methods for a particular purchase.","id":"get_eligible_payment_methods","name":"Get Eligible Payment Methods","tags":["eligible","payment","methods"]},{"description":"Fetches the shipping address from a user's wallet.","id":"get_account_shipping_address","name":"Get Shipping Address","tags":["account","shipping"]}],"url":"http://localhost:8002/a2a/credentials_provider","version":"1.0.0"}
+
+
+
+
+---------- New Agent Request Received---------
+GET http://127.0.0.1:8002/a2a/credentials_provider/.well-known/agent-card.json
+
+
+[Request Body]
+<empty>
+
+
+[Response Body]
+{"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["text/plain"],"defaultOutputModes":["application/json"],"description":"An agent that holds a user's payment credentials.","name":"CredentialsProvider","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Initiates a payment with the correct payment processor.","id":"initiate_payment","name":"Initiate Payment","tags":["payments"]},{"description":"Provides a list of eligible payment methods for a particular purchase.","id":"get_eligible_payment_methods","name":"Get Eligible Payment Methods","tags":["eligible","payment","methods"]},{"description":"Fetches the shipping address from a user's wallet.","id":"get_account_shipping_address","name":"Get Shipping Address","tags":["account","shipping"]}],"url":"http://localhost:8002/a2a/credentials_provider","version":"1.0.0"}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://localhost:8002/a2a/credentials_provider
+
+
+[Request Body]
+{'id': 'c33dd8e0-8f2f-4184-95d1-b09a3db28d9e', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'd1661e6b46f243728b573ac710e556a7', 'parts': [{'kind': 'text', 'text': "Get a filtered list of the user's payment methods."}, {'data': {'user_email': 'bugsbunny@gmail.com'}, 'kind': 'data'}, {'data': {'payment_request.PaymentMethodData': {'supported_methods': 'CARD', 'data': {'network': ['mastercard', 'amex']}}}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+["Get a filtered list of the user's payment methods."]
+
+
+[Data Part: user_email] 
+bugsbunny@gmail.com
+
+
+[Data Part: payment_request.PaymentMethodData] 
+{'supported_methods': 'CARD', 'data': {'network': ['mastercard', 'amex']}}
+
+
+[Response Body]
+{"id":"c33dd8e0-8f2f-4184-95d1-b09a3db28d9e","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"40b6fa79-ccac-45f0-ab41-78ab86d78f24","parts":[{"data":{"payment_method_aliases":["American Express ending in 4444","American Express ending in 8888"]},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"d1661e6b46f243728b573ac710e556a7","parts":[{"kind":"text","text":"Get a filtered list of the user's payment methods."},{"data":{"user_email":"bugsbunny@gmail.com"},"kind":"data"},{"data":{"payment_request.PaymentMethodData":{"supported_methods":"CARD","data":{"network":["mastercard","amex"]}}},"kind":"data"}],"role":"agent","taskId":"27346198-334c-4690-8aa0-448c9861e173"}],"id":"27346198-334c-4690-8aa0-448c9861e173","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:29.044625+00:00"}}}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://localhost:8002/a2a/credentials_provider
+
+
+[Request Body]
+{'id': 'e338986c-7601-4d3d-8218-7ec7bb2d6925', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'b845468c0cc744cd8d5253d07ce8f6a6', 'parts': [{'kind': 'text', 'text': 'Get a payment credential token.'}, {'data': {'user_email': 'bugsbunny@gmail.com'}, 'kind': 'data'}, {'data': {'payment_method_alias': 'American Express ending in 4444'}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['Get a payment credential token.']
+
+
+[Data Part: user_email] 
+bugsbunny@gmail.com
+
+
+[Data Part: payment_method_alias] 
+American Express ending in 4444
+
+
+[Response Body]
+{"id":"e338986c-7601-4d3d-8218-7ec7bb2d6925","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"36f32e34-0e6f-4bf2-849d-3aba507025cf","parts":[{"data":{"token":"fake_payment_credential_token_0"},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"b845468c0cc744cd8d5253d07ce8f6a6","parts":[{"kind":"text","text":"Get a payment credential token."},{"data":{"user_email":"bugsbunny@gmail.com"},"kind":"data"},{"data":{"payment_method_alias":"American Express ending in 4444"},"kind":"data"}],"role":"agent","taskId":"f753d50a-4c50-47b8-ab13-ce7bbbce134f"}],"id":"f753d50a-4c50-47b8-ab13-ce7bbbce134f","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:29.977954+00:00"}}}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://localhost:8002/a2a/credentials_provider
+
+
+[Request Body]
+{'id': 'c25e5d3e-ca06-4ea7-972e-ffab6a3809a9', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': '26518fe05e244e52938027a1e006e3f9', 'parts': [{'kind': 'text', 'text': 'This is the signed payment mandate'}, {'data': {'ap2.mandates.PaymentMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~'}, 'kind': 'data'}, {'data': {'risk_data': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data'}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['This is the signed payment mandate']
+
+
+[A PaymentMandate SD-JWT was in the request Data]
+eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+
+
+[Data Part: risk_data] 
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data
+
+
+[Response Body]
+{"id":"c25e5d3e-ca06-4ea7-972e-ffab6a3809a9","jsonrpc":"2.0","result":{"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"26518fe05e244e52938027a1e006e3f9","parts":[{"kind":"text","text":"This is the signed payment mandate"},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~"},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}],"role":"agent","taskId":"222003d3-8735-4e8d-9dbf-4900760db77e"}],"id":"222003d3-8735-4e8d-9dbf-4900760db77e","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:30.933054+00:00"}}}
+
+
+
+
+---------- New Agent Request Received---------
+GET http://localhost:8002/a2a/credentials_provider/.well-known/agent-card.json
+
+
+[Request Body]
+<empty>
+
+
+[Response Body]
+{"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["text/plain"],"defaultOutputModes":["application/json"],"description":"An agent that holds a user's payment credentials.","name":"CredentialsProvider","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Initiates a payment with the correct payment processor.","id":"initiate_payment","name":"Initiate Payment","tags":["payments"]},{"description":"Provides a list of eligible payment methods for a particular purchase.","id":"get_eligible_payment_methods","name":"Get Eligible Payment Methods","tags":["eligible","payment","methods"]},{"description":"Fetches the shipping address from a user's wallet.","id":"get_account_shipping_address","name":"Get Shipping Address","tags":["account","shipping"]}],"url":"http://localhost:8002/a2a/credentials_provider","version":"1.0.0"}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://localhost:8002/a2a/credentials_provider
+
+
+[Request Body]
+{'id': 'b6452c55-fe36-4cd3-bfef-82f7c9f5fe63', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'dd84a0472d944662b1c888e3523a73af', 'parts': [{'kind': 'text', 'text': 'Give me the payment method credentials for this mandate.'}, {'data': {'ap2.mandates.PaymentMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~'}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['Give me the payment method credentials for this mandate.']
+
+
+[A PaymentMandate SD-JWT was in the request Data]
+eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+
+
+[Response Body]
+{"id":"b6452c55-fe36-4cd3-bfef-82f7c9f5fe63","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"2fcc8c54-3ac5-43df-88a2-b66e4acf1743","parts":[{"data":{"type":"CARD","alias":"American Express ending in 4444","network":[{"name":"amex","formats":["DPAN"]}],"cryptogram":"fake_cryptogram_abc123","token":"1111000000000000","card_holder_name":"John Doe","card_expiration":"12/2025","card_billing_address":{"country":"US","postal_code":"00000"}},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"dd84a0472d944662b1c888e3523a73af","parts":[{"kind":"text","text":"Give me the payment method credentials for this mandate."},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~"},"kind":"data"}],"role":"agent","taskId":"fc130882-0c7e-46db-8bb0-3d701cd09703"}],"id":"fc130882-0c7e-46db-8bb0-3d701cd09703","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:36.318691+00:00"}}}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://localhost:8002/a2a/credentials_provider
+
+
+[Request Body]
+{'id': '63df4ffa-6fe6-4c81-a034-deedd2582695', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': '42682fe35ef54b868f477f308cadb0c9', 'parts': [{'kind': 'text', 'text': 'Here is the payment receipt. No action is required.'}, {'data': {'ap2.PaymentReceipt': {'status': 'Success', 'iss': '', 'iat': 1795962396, 'reference': 'gEYx3YAq_oQLOxjG70rDkY7ohi58bPr0n2NqWjJ62pY', 'error': None, 'error_description': None, 'payment_id': '39de77fd17564a3f8bbd984bcff176c7', 'psp_confirmation_id': '39de77fd17564a3f8bbd984bcff176c7', 'network_confirmation_id': '39de77fd17564a3f8bbd984bcff176c7'}}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['Here is the payment receipt. No action is required.']
+
+
+[Data Part: ap2.PaymentReceipt] 
+{'status': 'Success', 'iss': '', 'iat': 1795962396, 'reference': 'gEYx3YAq_oQLOxjG70rDkY7ohi58bPr0n2NqWjJ62pY', 'error': None, 'error_description': None, 'payment_id': '39de77fd17564a3f8bbd984bcff176c7', 'psp_confirmation_id': '39de77fd17564a3f8bbd984bcff176c7', 'network_confirmation_id': '39de77fd17564a3f8bbd984bcff176c7'}
+
+
+[Response Body]
+{"id":"63df4ffa-6fe6-4c81-a034-deedd2582695","jsonrpc":"2.0","result":{"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"42682fe35ef54b868f477f308cadb0c9","parts":[{"kind":"text","text":"Here is the payment receipt. No action is required."},{"data":{"ap2.PaymentReceipt":{"status":"Success","iss":"","iat":1795962396,"reference":"gEYx3YAq_oQLOxjG70rDkY7ohi58bPr0n2NqWjJ62pY","error":null,"error_description":null,"payment_id":"39de77fd17564a3f8bbd984bcff176c7","psp_confirmation_id":"39de77fd17564a3f8bbd984bcff176c7","network_confirmation_id":"39de77fd17564a3f8bbd984bcff176c7"}},"kind":"data"}],"role":"agent","taskId":"53fc643d-1c86-431f-9851-0b8877eee345"}],"id":"53fc643d-1c86-431f-9851-0b8877eee345","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:37.077501+00:00"}}}

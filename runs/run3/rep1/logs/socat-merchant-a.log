@@ -1,0 +1,8 @@
+2026/11/29 19:56:07 socat[13756] E connect(5, AF=2 127.0.0.1:8001, 16): Connection refused
+2026/11/29 19:56:08 socat[13761] E connect(5, AF=2 127.0.0.1:8001, 16): Connection refused
+2026/11/29 19:56:09 socat[13771] E connect(5, AF=2 127.0.0.1:8001, 16): Connection refused
+2026/11/29 19:56:10 socat[13779] E connect(5, AF=2 127.0.0.1:8001, 16): Connection refused
+2026/11/29 19:56:11 socat[13784] E connect(5, AF=2 127.0.0.1:8001, 16): Connection refused
+2026/11/29 19:56:12 socat[13790] E connect(5, AF=2 127.0.0.1:8001, 16): Connection refused
+2026/11/29 19:56:13 socat[13795] E connect(5, AF=2 127.0.0.1:8001, 16): Connection refused
+2026/11/29 19:56:14 socat[13808] E connect(5, AF=2 127.0.0.1:8001, 16): Connection refused

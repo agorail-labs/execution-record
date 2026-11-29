@@ -1,0 +1,14 @@
+{
+  "case": "case-17-unstated-expiry",
+  "title": "Unstated expiry on the comparable offer",
+  "checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "established",
+    "search_completeness": "established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "established"
+  },
+  "finding_expected": false,
+  "c2_reason_must_include": "unstated expiry"
+}

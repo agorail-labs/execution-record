@@ -1,0 +1,13 @@
+{
+  "case": "case-02-beaten-inside-limit",
+  "title": "Chosen inside the buyer's limit but beaten by a recorded offer",
+  "checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "contradicted",
+    "search_completeness": "established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "established"
+  },
+  "finding_expected": false
+}

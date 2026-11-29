@@ -1,0 +1,19 @@
+{
+  "case": "case-21-webhook-record-key-no-trust",
+  "title": "Signed order webhook, no trust input, correct key in the record",
+  "checks": {
+    "mandate_fidelity": "not_established",
+    "best_recorded_offer": "not_established",
+    "search_completeness": "not_established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "not_established"
+  },
+  "finding_expected": true,
+  "findings_must_include": [
+    "signed_by_unrecognised_key:outcome"
+  ],
+  "findings_must_not_include": [
+    "claimed_signature_failed_verification"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "description": "Reference checker for the Execution Record, draft v0.1. Experimental; not a standard, not production certification.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "name": "@agorail-labs/execution-record-reference",
+  "private": true,
+  "scripts": {
+    "check": "node src/cli.mjs",
+    "test": "node --test test/*.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0-experimental.3"
+}

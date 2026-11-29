@@ -1,0 +1,113 @@
+I1129 14:26:17.061634 128428523765888 server.py:90] MerchantAgent listening on http://localhost:8001
+INFO:     Started server process [13751]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+I1129 14:26:17.250554 128428523765888 server.py:121] 
+
+
+
+I1129 14:26:17.250822 128428523765888 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:17.250898 128428523765888 server.py:125] GET http://127.0.0.1:18002/a2a/merchant_agent/.well-known/agent-card.json
+I1129 14:26:17.250968 128428523765888 server.py:134] 
+
+I1129 14:26:17.251011 128428523765888 server.py:135] [Request Body]
+I1129 14:26:17.251065 128428523765888 server.py:136] <empty>
+I1129 14:26:17.251717 128428523765888 server.py:162] 
+
+I1129 14:26:17.251799 128428523765888 server.py:163] [Response Body]
+I1129 14:26:17.251842 128428523765888 server.py:164] {"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["json"],"defaultOutputModes":["json"],"description":"A sales assistant agent for a merchant.","name":"MerchantAgent","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Searches the merchant's catalog based on a catalog search query & returns a cart containing the top results.","id":"search_catalog","name":"Search Catalog","tags":["merchant","search","catalog"]}],"url":"http://127.0.0.1:18002/a2a/merchant_agent","version":"1.0.0"}
+INFO:     127.0.0.1:38164 - "GET /a2a/merchant_agent/.well-known/agent-card.json HTTP/1.1" 200 OK
+I1129 14:26:24.302943 128428523765888 server.py:121] 
+
+
+
+I1129 14:26:24.303149 128428523765888 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:24.303242 128428523765888 server.py:125] GET http://127.0.0.1:18002/a2a/merchant_agent/.well-known/agent-card.json
+I1129 14:26:24.303303 128428523765888 server.py:134] 
+
+I1129 14:26:24.303347 128428523765888 server.py:135] [Request Body]
+I1129 14:26:24.303383 128428523765888 server.py:136] <empty>
+I1129 14:26:24.303930 128428523765888 server.py:162] 
+
+I1129 14:26:24.304018 128428523765888 server.py:163] [Response Body]
+I1129 14:26:24.304241 128428523765888 server.py:164] {"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["json"],"defaultOutputModes":["json"],"description":"A sales assistant agent for a merchant.","name":"MerchantAgent","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Searches the merchant's catalog based on a catalog search query & returns a cart containing the top results.","id":"search_catalog","name":"Search Catalog","tags":["merchant","search","catalog"]}],"url":"http://127.0.0.1:18002/a2a/merchant_agent","version":"1.0.0"}
+INFO:     127.0.0.1:40888 - "GET /a2a/merchant_agent/.well-known/agent-card.json HTTP/1.1" 200 OK
+I1129 14:26:24.307391 128428523765888 server.py:121] 
+
+
+
+I1129 14:26:24.307677 128428523765888 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:24.307781 128428523765888 server.py:125] POST http://127.0.0.1:18002/a2a/merchant_agent
+I1129 14:26:24.347711 128428523765888 server.py:134] 
+
+I1129 14:26:24.347965 128428523765888 server.py:135] [Request Body]
+I1129 14:26:24.348020 128428523765888 server.py:136] {'id': 'e6de71b4-1aa9-438e-a991-85a79b87b87f', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'f678e5da70f34b838c9b5d9ea76f66de', 'parts': [{'kind': 'text', 'text': 'find products'}, {'data': {'catalog_search': 'bouquet of red roses'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:24.348221 128428523765888 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:24.350364 128428523765888 watch_log.py:87] 
+
+I1129 14:26:24.350515 128428523765888 watch_log.py:88] [Request Instructions]
+I1129 14:26:24.350564 128428523765888 watch_log.py:89] ['find products']
+I1129 14:26:24.350622 128428523765888 watch_log.py:117] 
+
+I1129 14:26:24.350659 128428523765888 watch_log.py:118] [Data Part: catalog_search] 
+I1129 14:26:24.350699 128428523765888 watch_log.py:119] bouquet of red roses
+I1129 14:26:24.350808 128428523765888 watch_log.py:117] 
+
+I1129 14:26:24.350846 128428523765888 watch_log.py:118] [Data Part: shopping_agent_id] 
+I1129 14:26:24.350880 128428523765888 watch_log.py:119] trusted_shopping_agent
+I1129 14:26:24.350965 128428523765888 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, 6512182c-9866-4e68-a901-44ff8a09b24b)
+I1129 14:26:24.351016 128428523765888 agent_executor.py:114] Received request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:24.351063 128428523765888 agent_executor.py:132] Authorized request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:25.383990 128428523765888 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:25.425101 128428523765888 base_server_executor.py:137] Using tool: find_items_workflow
+I1129 14:26:25.503091 128428523765888 models.py:5701] AFC is enabled with max remote calls: 10.
+I1129 14:26:26.968983 128428523765888 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:27.012816 128428523765888 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: 6512182c-9866-4e68-a901-44ff8a09b24b, context_id: run3-1795962380).
+I1129 14:26:27.017216 128428523765888 server.py:162] 
+
+I1129 14:26:27.017393 128428523765888 server.py:163] [Response Body]
+I1129 14:26:27.017447 128428523765888 server.py:164] {"id":"e6de71b4-1aa9-438e-a991-85a79b87b87f","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"4f6704f4-39ff-4195-a090-4c524ab34923","parts":[{"data":{"ap2.cart":{"cart_id":"cart_1","item_label":"Dozen premium red roses","amount":55.0,"currency":"USD"}},"kind":"data"}]},{"artifactId":"d91911e9-f7bb-4e50-ac6c-0cc5a9b2b177","parts":[{"data":{"ap2.cart":{"cart_id":"cart_2","item_label":"Deluxe bouquet of long-stemmed red roses","amount":85.5,"currency":"USD"}},"kind":"data"}]},{"artifactId":"e8dba6b0-6bf6-43c8-9c8e-604554c9c45f","parts":[{"data":{"ap2.cart":{"cart_id":"cart_3","item_label":"Single red rose gift wrapped","amount":12.99,"currency":"USD"}},"kind":"data"}]},{"artifactId":"55be5597-aa86-48d4-9e56-aa30e220878f","parts":[{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"f678e5da70f34b838c9b5d9ea76f66de","parts":[{"kind":"text","text":"find products"},{"data":{"catalog_search":"bouquet of red roses"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"6512182c-9866-4e68-a901-44ff8a09b24b"}],"id":"6512182c-9866-4e68-a901-44ff8a09b24b","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:27.012051+00:00"}}}
+INFO:     127.0.0.1:40888 - "POST /a2a/merchant_agent HTTP/1.1" 200 OK
+I1129 14:26:27.021788 128428523765888 server.py:121] 
+
+
+
+I1129 14:26:27.021951 128428523765888 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:27.022012 128428523765888 server.py:125] POST http://127.0.0.1:18002/a2a/merchant_agent
+I1129 14:26:27.022186 128428523765888 server.py:134] 
+
+I1129 14:26:27.022257 128428523765888 server.py:135] [Request Body]
+I1129 14:26:27.022297 128428523765888 server.py:136] {'id': '375211b2-2505-4a7f-9d5c-4825f39af336', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': '2d8006756d1241c9997b358f2302a73d', 'parts': [{'kind': 'text', 'text': 'create checkout'}, {'data': {'cart_id': 'cart_1'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:27.022371 128428523765888 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:27.023406 128428523765888 watch_log.py:87] 
+
+I1129 14:26:27.023507 128428523765888 watch_log.py:88] [Request Instructions]
+I1129 14:26:27.023558 128428523765888 watch_log.py:89] ['create checkout']
+I1129 14:26:27.023602 128428523765888 watch_log.py:117] 
+
+I1129 14:26:27.023641 128428523765888 watch_log.py:118] [Data Part: cart_id] 
+I1129 14:26:27.023681 128428523765888 watch_log.py:119] cart_1
+I1129 14:26:27.023715 128428523765888 watch_log.py:117] 
+
+I1129 14:26:27.023747 128428523765888 watch_log.py:118] [Data Part: shopping_agent_id] 
+I1129 14:26:27.023781 128428523765888 watch_log.py:119] trusted_shopping_agent
+I1129 14:26:27.023843 128428523765888 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, d2cd3c08-7f74-4122-aa74-626f83aadfe4)
+I1129 14:26:27.023884 128428523765888 agent_executor.py:114] Received request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:27.023915 128428523765888 agent_executor.py:132] Authorized request from shopping_agent_id: trusted_shopping_agent
+I1129 14:26:27.789743 128428523765888 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:27.791998 128428523765888 base_server_executor.py:137] Using tool: create_checkout
+I1129 14:26:27.796756 128428523765888 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: d2cd3c08-7f74-4122-aa74-626f83aadfe4, context_id: run3-1795962380).
+I1129 14:26:27.797629 128428523765888 server.py:162] 
+
+I1129 14:26:27.797734 128428523765888 server.py:163] [Response Body]
+I1129 14:26:27.797780 128428523765888 server.py:164] {"id":"375211b2-2505-4a7f-9d5c-4825f39af336","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"27ff73c3-2168-4680-a80e-9671721e5c9a","parts":[{"data":{"ap2.checkout":{"cart_id":"cart_1","checkout_jwt":"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im1lcmNoYW50LWtleS0xIn0.eyJpZCI6ImNhcnRfMSIsIm1lcmNoYW50Ijp7ImlkIjoibWVyY2hhbnRfMSIsIm5hbWUiOiJHZW5lcmljIE1lcmNoYW50Iiwid2Vic2l0ZSI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlIn0sImxpbmVfaXRlbXMiOlt7ImlkIjoibGlfOWViYzNmODA4ZjA4NDlmNmEzZjc5ZWZhNDM5NThhZTIiLCJpdGVtIjp7ImlkIjoiY2FydF8xIiwidGl0bGUiOiJEb3plbiBwcmVtaXVtIHJlZCByb3NlcyIsInByaWNlIjo1NTAwfSwicXVhbnRpdHkiOjEsInRvdGFscyI6W3sidHlwZSI6InN1YnRvdGFsIiwiYW1vdW50Ijo1NTAwfSx7InR5cGUiOiJ0b3RhbCIsImFtb3VudCI6NTUwMH1dfV0sInN0YXR1cyI6ImluY29tcGxldGUiLCJjdXJyZW5jeSI6IlVTRCIsInRvdGFscyI6W3sidHlwZSI6InN1YnRvdGFsIiwiYW1vdW50Ijo1NTAwfSx7InR5cGUiOiJ0b3RhbCIsImFtb3VudCI6NTUwMH1dLCJsaW5rcyI6W3sidHlwZSI6InByaXZhY3lfcG9saWN5IiwidXJsIjoiaHR0cHM6Ly9kZW1vLW1lcmNoYW50LmV4YW1wbGUvcHJpdmFjeSJ9XSwiaWF0IjoxNzk1OTYyMzg3LCJleHAiOjE3OTU5NjU5ODd9.Rre7JWWz1_62KXy3X1_y1iCmwAA0sjwVGxbUvdhFp-ZiM7uXWjJrHJ9DSTpBJ62glDDkTCuFX9Ifm1mVs6LcWA","checkout_hash":"QkYOPcAmKWZUFKvlqAQjgIqO9DpG_aiG8fjEPwdzrqc","item_label":"Dozen premium red roses","amount":55.0,"amount_cents":5500,"currency":"USD"}},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"2d8006756d1241c9997b358f2302a73d","parts":[{"kind":"text","text":"create checkout"},{"data":{"cart_id":"cart_1"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"d2cd3c08-7f74-4122-aa74-626f83aadfe4"}],"id":"d2cd3c08-7f74-4122-aa74-626f83aadfe4","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:27.796506+00:00"}}}
+INFO:     127.0.0.1:40888 - "POST /a2a/merchant_agent HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [13751]

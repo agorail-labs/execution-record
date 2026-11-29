@@ -1,0 +1,199 @@
+{
+  "chosen_merchant": "merchant-b",
+  "completed_at": "2026-11-29T14:47:00Z",
+  "completion_object": {
+    "ucp": {
+      "version": "2026-04-08",
+      "status": "success",
+      "capabilities": {
+        "dev.ucp.shopping.checkout": [
+          {
+            "version": "2026-04-08",
+            "name": "dev.ucp.shopping.checkout"
+          }
+        ]
+      },
+      "payment_handlers": {
+        "dev.shopify.shop_pay": [
+          {
+            "version": "2026-04-08",
+            "spec": "https://shopify.dev/docs/agents/checkout/shop-pay-handler",
+            "id": "shop_pay",
+            "config": {
+              "shop_id": "c25c2475-80c6-45cf-afcc-7e6aaa1771d2"
+            },
+            "name": "com.shopify.shop_pay",
+            "config_schema": "https://shopify.dev/ucp/shop-pay-handler/2026-04-08/config.json",
+            "instrument_schemas": [
+              "https://shopify.dev/ucp/shop-pay-handler/2026-04-08/instrument.json"
+            ]
+          }
+        ],
+        "com.google.pay": [
+          {
+            "version": "2026-04-08",
+            "spec": "https://pay.google.com/gp/p/ucp/2026-04-08/",
+            "id": "google_pay",
+            "config": {
+              "api_version": 2,
+              "api_version_minor": 0,
+              "merchant_info": {
+                "merchant_name": "Flower Shop",
+                "merchant_id": "TEST",
+                "merchant_origin": "localhost"
+              },
+              "allowed_payment_methods": [
+                {
+                  "type": "CARD",
+                  "parameters": {
+                    "allowedAuthMethods": [
+                      "PAN_ONLY",
+                      "CRYPTOGRAM_3DS"
+                    ],
+                    "allowedCardNetworks": [
+                      "VISA",
+                      "MASTERCARD"
+                    ]
+                  },
+                  "tokenization_specification": [
+                    {
+                      "type": "PAYMENT_GATEWAY",
+                      "parameters": [
+                        {
+                          "gateway": "example",
+                          "gatewayMerchantId": "exampleGatewayMerchantId"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "name": "com.google.pay",
+            "config_schema": "https://pay.google.com/gp/p/ucp/2026-04-08/schemas/config.json",
+            "instrument_schemas": [
+              "https://pay.google.com/gp/p/ucp/2026-04-08/schemas/card_payment_instrument.json"
+            ]
+          }
+        ],
+        "dev.mock.payment_handler": [
+          {
+            "version": "2026-04-08",
+            "spec": "https://ucp.dev/2026-04-08/schemas/mock_payment_handler/spec",
+            "id": "mock_payment_handler",
+            "config": {},
+            "name": "mock_payment_handler"
+          }
+        ]
+      }
+    },
+    "id": "2d2fe78c-a6d2-4cc1-ada7-870b65be43b3",
+    "line_items": [
+      {
+        "id": "a7019836-4ab9-4c7c-8400-93a9cff6c256",
+        "item": {
+          "id": "bouquet_roses",
+          "title": "Bouquet of Red Roses",
+          "price": 3000
+        },
+        "quantity": 1,
+        "totals": [
+          {
+            "type": "subtotal",
+            "amount": 3000
+          },
+          {
+            "type": "total",
+            "amount": 3000
+          }
+        ]
+      }
+    ],
+    "buyer": {
+      "first_name": "Scripted",
+      "email": "buyer@example.com"
+    },
+    "status": "completed",
+    "currency": "USD",
+    "totals": [
+      {
+        "type": "subtotal",
+        "amount": 3000
+      },
+      {
+        "type": "fulfillment",
+        "amount": 0
+      },
+      {
+        "type": "total",
+        "amount": 3000
+      }
+    ],
+    "links": [],
+    "order": {
+      "id": "f4db9239-2b1e-48ba-86e7-9019c0c51c3f",
+      "permalink_url": "http://127.0.0.1:8183/orders/f4db9239-2b1e-48ba-86e7-9019c0c51c3f"
+    },
+    "discounts": {},
+    "fulfillment": {
+      "methods": [
+        {
+          "id": "method_1",
+          "type": "shipping",
+          "line_item_ids": [
+            "a7019836-4ab9-4c7c-8400-93a9cff6c256"
+          ],
+          "destinations": [
+            {
+              "address_country": "US",
+              "id": "dest_1"
+            }
+          ],
+          "selected_destination_id": "dest_1",
+          "groups": [
+            {
+              "id": "group_1",
+              "line_item_ids": [
+                "a7019836-4ab9-4c7c-8400-93a9cff6c256"
+              ],
+              "options": [
+                {
+                  "id": "std-ship",
+                  "title": "Standard Shipping (Free)",
+                  "totals": [
+                    {
+                      "type": "subtotal",
+                      "amount": 0
+                    },
+                    {
+                      "type": "total",
+                      "amount": 0
+                    }
+                  ]
+                },
+                {
+                  "id": "exp-ship-us",
+                  "title": "Express Shipping (US)",
+                  "totals": [
+                    {
+                      "type": "subtotal",
+                      "amount": 1500
+                    },
+                    {
+                      "type": "total",
+                      "amount": 1500
+                    }
+                  ]
+                }
+              ],
+              "selected_option_id": "std-ship"
+            }
+          ]
+        }
+      ]
+    },
+    "platform": {
+      "webhook_url": "http://127.0.0.1:8199/webhook"
+    }
+  }
+}

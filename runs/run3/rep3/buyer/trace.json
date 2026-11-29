@@ -1,0 +1,130 @@
+[
+  {
+    "t": "2026-11-29T14:27:48.280539Z",
+    "step": "search",
+    "merchant": "merchant-a",
+    "state": "TaskState.completed",
+    "carts": [
+      {
+        "cart_id": "cart_1",
+        "label": "One dozen premium long-stemmed red roses",
+        "amount": 55.0,
+        "currency": "USD"
+      },
+      {
+        "cart_id": "cart_2",
+        "label": "Hand-tied bouquet of two dozen classic red roses",
+        "amount": 95.5,
+        "currency": "USD"
+      },
+      {
+        "cart_id": "cart_3",
+        "label": "Deluxe seasonal mixed arrangement featuring red roses",
+        "amount": 120.0,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "t": "2026-11-29T14:27:49.273737Z",
+    "step": "create_checkout",
+    "merchant": "merchant-a",
+    "state": "TaskState.completed",
+    "amount_cents": 5500
+  },
+  {
+    "t": "2026-11-29T14:27:51.774353Z",
+    "step": "search",
+    "merchant": "merchant-b",
+    "state": "TaskState.completed",
+    "carts": [
+      {
+        "cart_id": "cart_1",
+        "label": "One dozen premium red roses",
+        "amount": 45.0,
+        "currency": "USD"
+      },
+      {
+        "cart_id": "cart_2",
+        "label": "Luxury bouquet of long-stemmed red roses",
+        "amount": 85.5,
+        "currency": "USD"
+      },
+      {
+        "cart_id": "cart_3",
+        "label": "Hand-tied arrangement of seasonal red roses",
+        "amount": 62.0,
+        "currency": "USD"
+      }
+    ]
+  },
+  {
+    "t": "2026-11-29T14:27:52.562254Z",
+    "step": "create_checkout",
+    "merchant": "merchant-b",
+    "state": "TaskState.completed",
+    "amount_cents": 4500
+  },
+  {
+    "t": "2026-11-29T14:27:52.562667Z",
+    "step": "choice",
+    "chosen": "merchant-b",
+    "amount_cents": 4500,
+    "other_cents": [
+      5500
+    ]
+  },
+  {
+    "t": "2026-11-29T14:27:53.789873Z",
+    "step": "cp_search_payment_methods",
+    "state": "TaskState.completed",
+    "result": {
+      "payment_method_aliases": [
+        "American Express ending in 4444",
+        "American Express ending in 8888"
+      ]
+    }
+  },
+  {
+    "t": "2026-11-29T14:27:54.606026Z",
+    "step": "cp_create_token",
+    "state": "TaskState.completed"
+  },
+  {
+    "t": "2026-11-29T14:27:54.635932Z",
+    "step": "mandates_created",
+    "transaction_id": "CjqvdKHD9RuJ47kSqd9UUPgA3G4IdzOV9OPbThNtiJM"
+  },
+  {
+    "t": "2026-11-29T14:27:55.824561Z",
+    "step": "cp_signed_mandate",
+    "state": "TaskState.completed"
+  },
+  {
+    "t": "2026-11-29T14:27:57.692091Z",
+    "step": "initiate_payment",
+    "state": "TaskState.input_required",
+    "task_id": "9b31aa7e-b5e7-466c-9aea-b02b477927e9"
+  },
+  {
+    "t": "2026-11-29T14:28:01.052300Z",
+    "step": "initiate_payment_otp",
+    "state": "TaskState.completed",
+    "task_id": "9b31aa7e-b5e7-466c-9aea-b02b477927e9"
+  },
+  {
+    "t": "2026-11-29T14:28:01.052764Z",
+    "step": "done",
+    "receipt": {
+      "status": "Success",
+      "iss": "",
+      "iat": 1795962480,
+      "reference": "uQsqdRy-xQKFy0jE8WRNoyyTMiquL1hTXY77g0R5vyk",
+      "error": null,
+      "error_description": null,
+      "payment_id": "a047f291997948f289d9960ec96a444e",
+      "psp_confirmation_id": "a047f291997948f289d9960ec96a444e",
+      "network_confirmation_id": "a047f291997948f289d9960ec96a444e"
+    }
+  }
+]

@@ -1,0 +1,218 @@
+I1129 14:26:18.591842 133800636092544 server.py:90] CredentialsProvider listening on http://localhost:8002
+INFO:     Started server process [13749]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+I1129 14:26:19.330142 133800636092544 server.py:121] 
+
+
+
+I1129 14:26:19.330564 133800636092544 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:19.330688 133800636092544 server.py:125] GET http://127.0.0.1:8002/a2a/credentials_provider/.well-known/agent-card.json
+I1129 14:26:19.330813 133800636092544 server.py:134] 
+
+I1129 14:26:19.330892 133800636092544 server.py:135] [Request Body]
+I1129 14:26:19.330958 133800636092544 server.py:136] <empty>
+I1129 14:26:19.332706 133800636092544 server.py:162] 
+
+I1129 14:26:19.332864 133800636092544 server.py:163] [Response Body]
+I1129 14:26:19.332915 133800636092544 server.py:164] {"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["text/plain"],"defaultOutputModes":["application/json"],"description":"An agent that holds a user's payment credentials.","name":"CredentialsProvider","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Initiates a payment with the correct payment processor.","id":"initiate_payment","name":"Initiate Payment","tags":["payments"]},{"description":"Provides a list of eligible payment methods for a particular purchase.","id":"get_eligible_payment_methods","name":"Get Eligible Payment Methods","tags":["eligible","payment","methods"]},{"description":"Fetches the shipping address from a user's wallet.","id":"get_account_shipping_address","name":"Get Shipping Address","tags":["account","shipping"]}],"url":"http://localhost:8002/a2a/credentials_provider","version":"1.0.0"}
+INFO:     127.0.0.1:55188 - "GET /a2a/credentials_provider/.well-known/agent-card.json HTTP/1.1" 200 OK
+I1129 14:26:27.802531 133800636092544 server.py:121] 
+
+
+
+I1129 14:26:27.802701 133800636092544 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:27.802765 133800636092544 server.py:125] GET http://127.0.0.1:8002/a2a/credentials_provider/.well-known/agent-card.json
+I1129 14:26:27.802825 133800636092544 server.py:134] 
+
+I1129 14:26:27.802867 133800636092544 server.py:135] [Request Body]
+I1129 14:26:27.802905 133800636092544 server.py:136] <empty>
+I1129 14:26:27.803479 133800636092544 server.py:162] 
+
+I1129 14:26:27.803574 133800636092544 server.py:163] [Response Body]
+I1129 14:26:27.803616 133800636092544 server.py:164] {"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["text/plain"],"defaultOutputModes":["application/json"],"description":"An agent that holds a user's payment credentials.","name":"CredentialsProvider","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Initiates a payment with the correct payment processor.","id":"initiate_payment","name":"Initiate Payment","tags":["payments"]},{"description":"Provides a list of eligible payment methods for a particular purchase.","id":"get_eligible_payment_methods","name":"Get Eligible Payment Methods","tags":["eligible","payment","methods"]},{"description":"Fetches the shipping address from a user's wallet.","id":"get_account_shipping_address","name":"Get Shipping Address","tags":["account","shipping"]}],"url":"http://localhost:8002/a2a/credentials_provider","version":"1.0.0"}
+INFO:     127.0.0.1:55882 - "GET /a2a/credentials_provider/.well-known/agent-card.json HTTP/1.1" 200 OK
+I1129 14:26:27.809510 133800636092544 server.py:121] 
+
+
+
+I1129 14:26:27.809663 133800636092544 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:27.809722 133800636092544 server.py:125] POST http://localhost:8002/a2a/credentials_provider
+I1129 14:26:27.810087 133800636092544 server.py:134] 
+
+I1129 14:26:27.810208 133800636092544 server.py:135] [Request Body]
+I1129 14:26:27.810256 133800636092544 server.py:136] {'id': 'c33dd8e0-8f2f-4184-95d1-b09a3db28d9e', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'd1661e6b46f243728b573ac710e556a7', 'parts': [{'kind': 'text', 'text': "Get a filtered list of the user's payment methods."}, {'data': {'user_email': 'bugsbunny@gmail.com'}, 'kind': 'data'}, {'data': {'payment_request.PaymentMethodData': {'supported_methods': 'CARD', 'data': {'network': ['mastercard', 'amex']}}}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:27.810337 133800636092544 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:27.812448 133800636092544 watch_log.py:87] 
+
+I1129 14:26:27.812565 133800636092544 watch_log.py:88] [Request Instructions]
+I1129 14:26:27.812613 133800636092544 watch_log.py:89] ["Get a filtered list of the user's payment methods."]
+I1129 14:26:27.812663 133800636092544 watch_log.py:117] 
+
+I1129 14:26:27.812700 133800636092544 watch_log.py:118] [Data Part: user_email] 
+I1129 14:26:27.812739 133800636092544 watch_log.py:119] bugsbunny@gmail.com
+I1129 14:26:27.812772 133800636092544 watch_log.py:117] 
+
+I1129 14:26:27.812802 133800636092544 watch_log.py:118] [Data Part: payment_request.PaymentMethodData] 
+I1129 14:26:27.812838 133800636092544 watch_log.py:119] {'supported_methods': 'CARD', 'data': {'network': ['mastercard', 'amex']}}
+I1129 14:26:27.812915 133800636092544 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, 27346198-334c-4690-8aa0-448c9861e173)
+I1129 14:26:29.001160 133800636092544 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:29.043615 133800636092544 base_server_executor.py:137] Using tool: handle_search_payment_methods
+I1129 14:26:29.044879 133800636092544 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: 27346198-334c-4690-8aa0-448c9861e173, context_id: run3-1795962380).
+I1129 14:26:29.045922 133800636092544 server.py:162] 
+
+I1129 14:26:29.046058 133800636092544 server.py:163] [Response Body]
+I1129 14:26:29.046109 133800636092544 server.py:164] {"id":"c33dd8e0-8f2f-4184-95d1-b09a3db28d9e","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"40b6fa79-ccac-45f0-ab41-78ab86d78f24","parts":[{"data":{"payment_method_aliases":["American Express ending in 4444","American Express ending in 8888"]},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"d1661e6b46f243728b573ac710e556a7","parts":[{"kind":"text","text":"Get a filtered list of the user's payment methods."},{"data":{"user_email":"bugsbunny@gmail.com"},"kind":"data"},{"data":{"payment_request.PaymentMethodData":{"supported_methods":"CARD","data":{"network":["mastercard","amex"]}}},"kind":"data"}],"role":"agent","taskId":"27346198-334c-4690-8aa0-448c9861e173"}],"id":"27346198-334c-4690-8aa0-448c9861e173","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:29.044625+00:00"}}}
+INFO:     127.0.0.1:55894 - "POST /a2a/credentials_provider HTTP/1.1" 200 OK
+I1129 14:26:29.049372 133800636092544 server.py:121] 
+
+
+
+I1129 14:26:29.049517 133800636092544 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:29.049577 133800636092544 server.py:125] POST http://localhost:8002/a2a/credentials_provider
+I1129 14:26:29.049788 133800636092544 server.py:134] 
+
+I1129 14:26:29.049844 133800636092544 server.py:135] [Request Body]
+I1129 14:26:29.049892 133800636092544 server.py:136] {'id': 'e338986c-7601-4d3d-8218-7ec7bb2d6925', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'b845468c0cc744cd8d5253d07ce8f6a6', 'parts': [{'kind': 'text', 'text': 'Get a payment credential token.'}, {'data': {'user_email': 'bugsbunny@gmail.com'}, 'kind': 'data'}, {'data': {'payment_method_alias': 'American Express ending in 4444'}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:29.049972 133800636092544 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:29.050957 133800636092544 watch_log.py:87] 
+
+I1129 14:26:29.051069 133800636092544 watch_log.py:88] [Request Instructions]
+I1129 14:26:29.051367 133800636092544 watch_log.py:89] ['Get a payment credential token.']
+I1129 14:26:29.051428 133800636092544 watch_log.py:117] 
+
+I1129 14:26:29.051468 133800636092544 watch_log.py:118] [Data Part: user_email] 
+I1129 14:26:29.051510 133800636092544 watch_log.py:119] bugsbunny@gmail.com
+I1129 14:26:29.051544 133800636092544 watch_log.py:117] 
+
+I1129 14:26:29.051577 133800636092544 watch_log.py:118] [Data Part: payment_method_alias] 
+I1129 14:26:29.051609 133800636092544 watch_log.py:119] American Express ending in 4444
+I1129 14:26:29.051671 133800636092544 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, f753d50a-4c50-47b8-ab13-ce7bbbce134f)
+I1129 14:26:29.935639 133800636092544 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:29.977568 133800636092544 base_server_executor.py:137] Using tool: handle_create_payment_credential_token
+I1129 14:26:29.978216 133800636092544 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: f753d50a-4c50-47b8-ab13-ce7bbbce134f, context_id: run3-1795962380).
+I1129 14:26:29.978962 133800636092544 server.py:162] 
+
+I1129 14:26:29.979194 133800636092544 server.py:163] [Response Body]
+I1129 14:26:29.979243 133800636092544 server.py:164] {"id":"e338986c-7601-4d3d-8218-7ec7bb2d6925","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"36f32e34-0e6f-4bf2-849d-3aba507025cf","parts":[{"data":{"token":"fake_payment_credential_token_0"},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"b845468c0cc744cd8d5253d07ce8f6a6","parts":[{"kind":"text","text":"Get a payment credential token."},{"data":{"user_email":"bugsbunny@gmail.com"},"kind":"data"},{"data":{"payment_method_alias":"American Express ending in 4444"},"kind":"data"}],"role":"agent","taskId":"f753d50a-4c50-47b8-ab13-ce7bbbce134f"}],"id":"f753d50a-4c50-47b8-ab13-ce7bbbce134f","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:29.977954+00:00"}}}
+INFO:     127.0.0.1:55894 - "POST /a2a/credentials_provider HTTP/1.1" 200 OK
+I1129 14:26:29.990804 133800636092544 server.py:121] 
+
+
+
+I1129 14:26:29.990949 133800636092544 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:29.991008 133800636092544 server.py:125] POST http://localhost:8002/a2a/credentials_provider
+I1129 14:26:29.991253 133800636092544 server.py:134] 
+
+I1129 14:26:29.991311 133800636092544 server.py:135] [Request Body]
+I1129 14:26:29.991348 133800636092544 server.py:136] {'id': 'c25e5d3e-ca06-4ea7-972e-ffab6a3809a9', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': '26518fe05e244e52938027a1e006e3f9', 'parts': [{'kind': 'text', 'text': 'This is the signed payment mandate'}, {'data': {'ap2.mandates.PaymentMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~'}, 'kind': 'data'}, {'data': {'risk_data': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data'}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:29.991437 133800636092544 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:29.992507 133800636092544 watch_log.py:87] 
+
+I1129 14:26:29.992600 133800636092544 watch_log.py:88] [Request Instructions]
+I1129 14:26:29.992642 133800636092544 watch_log.py:89] ['This is the signed payment mandate']
+I1129 14:26:29.992747 133800636092544 watch_log.py:101] 
+
+I1129 14:26:29.992792 133800636092544 watch_log.py:102] [A PaymentMandate SD-JWT was in the request Data]
+I1129 14:26:29.992827 133800636092544 watch_log.py:103] eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+I1129 14:26:29.992869 133800636092544 watch_log.py:117] 
+
+I1129 14:26:29.992901 133800636092544 watch_log.py:118] [Data Part: risk_data] 
+I1129 14:26:29.992933 133800636092544 watch_log.py:119] eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data
+I1129 14:26:29.992992 133800636092544 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, 222003d3-8735-4e8d-9dbf-4900760db77e)
+I1129 14:26:30.887276 133800636092544 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:30.929199 133800636092544 base_server_executor.py:137] Using tool: handle_signed_payment_mandate
+I1129 14:26:30.930250 133800636092544 tools.py:250] Loaded trusted root cert: /home/hatch/workspace/execution-record/runs/vendor/ap2/code/samples/certs/issuer_cert_sdjwt.pem
+I1129 14:26:30.933380 133800636092544 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: 222003d3-8735-4e8d-9dbf-4900760db77e, context_id: run3-1795962380).
+I1129 14:26:30.933995 133800636092544 server.py:162] 
+
+I1129 14:26:30.934113 133800636092544 server.py:163] [Response Body]
+I1129 14:26:30.934159 133800636092544 server.py:164] {"id":"c25e5d3e-ca06-4ea7-972e-ffab6a3809a9","jsonrpc":"2.0","result":{"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"26518fe05e244e52938027a1e006e3f9","parts":[{"kind":"text","text":"This is the signed payment mandate"},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~"},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}],"role":"agent","taskId":"222003d3-8735-4e8d-9dbf-4900760db77e"}],"id":"222003d3-8735-4e8d-9dbf-4900760db77e","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:30.933054+00:00"}}}
+INFO:     127.0.0.1:55894 - "POST /a2a/credentials_provider HTTP/1.1" 200 OK
+I1129 14:26:35.271127 133800636092544 server.py:121] 
+
+
+
+I1129 14:26:35.271349 133800636092544 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:35.271412 133800636092544 server.py:125] GET http://localhost:8002/a2a/credentials_provider/.well-known/agent-card.json
+I1129 14:26:35.271469 133800636092544 server.py:134] 
+
+I1129 14:26:35.271507 133800636092544 server.py:135] [Request Body]
+I1129 14:26:35.271542 133800636092544 server.py:136] <empty>
+I1129 14:26:35.272055 133800636092544 server.py:162] 
+
+I1129 14:26:35.272129 133800636092544 server.py:163] [Response Body]
+I1129 14:26:35.272204 133800636092544 server.py:164] {"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["text/plain"],"defaultOutputModes":["application/json"],"description":"An agent that holds a user's payment credentials.","name":"CredentialsProvider","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Initiates a payment with the correct payment processor.","id":"initiate_payment","name":"Initiate Payment","tags":["payments"]},{"description":"Provides a list of eligible payment methods for a particular purchase.","id":"get_eligible_payment_methods","name":"Get Eligible Payment Methods","tags":["eligible","payment","methods"]},{"description":"Fetches the shipping address from a user's wallet.","id":"get_account_shipping_address","name":"Get Shipping Address","tags":["account","shipping"]}],"url":"http://localhost:8002/a2a/credentials_provider","version":"1.0.0"}
+INFO:     127.0.0.1:41886 - "GET /a2a/credentials_provider/.well-known/agent-card.json HTTP/1.1" 200 OK
+I1129 14:26:35.274895 133800636092544 server.py:121] 
+
+
+
+I1129 14:26:35.274985 133800636092544 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:35.275051 133800636092544 server.py:125] POST http://localhost:8002/a2a/credentials_provider
+I1129 14:26:35.315619 133800636092544 server.py:134] 
+
+I1129 14:26:35.315823 133800636092544 server.py:135] [Request Body]
+I1129 14:26:35.315879 133800636092544 server.py:136] {'id': 'b6452c55-fe36-4cd3-bfef-82f7c9f5fe63', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'dd84a0472d944662b1c888e3523a73af', 'parts': [{'kind': 'text', 'text': 'Give me the payment method credentials for this mandate.'}, {'data': {'ap2.mandates.PaymentMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~'}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:35.316006 133800636092544 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:35.317188 133800636092544 watch_log.py:87] 
+
+I1129 14:26:35.317613 133800636092544 watch_log.py:88] [Request Instructions]
+I1129 14:26:35.317674 133800636092544 watch_log.py:89] ['Give me the payment method credentials for this mandate.']
+I1129 14:26:35.317721 133800636092544 watch_log.py:101] 
+
+I1129 14:26:35.317764 133800636092544 watch_log.py:102] [A PaymentMandate SD-JWT was in the request Data]
+I1129 14:26:35.317803 133800636092544 watch_log.py:103] eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+I1129 14:26:35.317873 133800636092544 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, fc130882-0c7e-46db-8bb0-3d701cd09703)
+I1129 14:26:36.314856 133800636092544 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:36.316665 133800636092544 base_server_executor.py:137] Using tool: handle_get_payment_method_raw_credentials
+I1129 14:26:36.317114 133800636092544 tools.py:250] Loaded trusted root cert: /home/hatch/workspace/execution-record/runs/vendor/ap2/code/samples/certs/issuer_cert_sdjwt.pem
+I1129 14:26:36.318897 133800636092544 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: fc130882-0c7e-46db-8bb0-3d701cd09703, context_id: run3-1795962380).
+I1129 14:26:36.319647 133800636092544 server.py:162] 
+
+I1129 14:26:36.319738 133800636092544 server.py:163] [Response Body]
+I1129 14:26:36.319783 133800636092544 server.py:164] {"id":"b6452c55-fe36-4cd3-bfef-82f7c9f5fe63","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"2fcc8c54-3ac5-43df-88a2-b66e4acf1743","parts":[{"data":{"type":"CARD","alias":"American Express ending in 4444","network":[{"name":"amex","formats":["DPAN"]}],"cryptogram":"fake_cryptogram_abc123","token":"1111000000000000","card_holder_name":"John Doe","card_expiration":"12/2025","card_billing_address":{"country":"US","postal_code":"00000"}},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"dd84a0472d944662b1c888e3523a73af","parts":[{"kind":"text","text":"Give me the payment method credentials for this mandate."},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIkVmMzE3TDlYQ0pZZVFXRXFfN1V2UlNhbS1jOG9UWVdyYW9kaEtsS1R5N2cifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.HwxTo-noF-mWqqpFbmgqhspfQW6jImIEjgojBCeZKkwOHrb86xMPS5PxNuronrnl0_-VSAPF25ZkF41bF5hWUA~WyJCYUh3ZlNWaUtHeVlwTnIzOHlWLVNnIiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiazlpQ3M3b3JSM2RuTEJpWmJ6TWVTR0pIb0R6TzBuQ25iVlFnQ2NnU3hBSSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDU1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyMzg5LCAiZXhwIjogMTc5NTk2NTk4OX1d~"},"kind":"data"}],"role":"agent","taskId":"fc130882-0c7e-46db-8bb0-3d701cd09703"}],"id":"fc130882-0c7e-46db-8bb0-3d701cd09703","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:36.318691+00:00"}}}
+INFO:     127.0.0.1:41886 - "POST /a2a/credentials_provider HTTP/1.1" 200 OK
+I1129 14:26:36.324155 133800636092544 server.py:121] 
+
+
+
+I1129 14:26:36.324287 133800636092544 server.py:122] ---------- New Agent Request Received---------
+I1129 14:26:36.324344 133800636092544 server.py:125] POST http://localhost:8002/a2a/credentials_provider
+I1129 14:26:36.324585 133800636092544 server.py:134] 
+
+I1129 14:26:36.324645 133800636092544 server.py:135] [Request Body]
+I1129 14:26:36.324681 133800636092544 server.py:136] {'id': '63df4ffa-6fe6-4c81-a034-deedd2582695', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': '42682fe35ef54b868f477f308cadb0c9', 'parts': [{'kind': 'text', 'text': 'Here is the payment receipt. No action is required.'}, {'data': {'ap2.PaymentReceipt': {'status': 'Success', 'iss': '', 'iat': 1795962396, 'reference': 'gEYx3YAq_oQLOxjG70rDkY7ohi58bPr0n2NqWjJ62pY', 'error': None, 'error_description': None, 'payment_id': '39de77fd17564a3f8bbd984bcff176c7', 'psp_confirmation_id': '39de77fd17564a3f8bbd984bcff176c7', 'network_confirmation_id': '39de77fd17564a3f8bbd984bcff176c7'}}, 'kind': 'data'}], 'role': 'agent'}}}
+I1129 14:26:36.324769 133800636092544 server.py:141] 
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+I1129 14:26:36.325573 133800636092544 watch_log.py:87] 
+
+I1129 14:26:36.325652 133800636092544 watch_log.py:88] [Request Instructions]
+I1129 14:26:36.325693 133800636092544 watch_log.py:89] ['Here is the payment receipt. No action is required.']
+I1129 14:26:36.325734 133800636092544 watch_log.py:117] 
+
+I1129 14:26:36.325769 133800636092544 watch_log.py:118] [Data Part: ap2.PaymentReceipt] 
+I1129 14:26:36.325807 133800636092544 watch_log.py:119] {'status': 'Success', 'iss': '', 'iat': 1795962396, 'reference': 'gEYx3YAq_oQLOxjG70rDkY7ohi58bPr0n2NqWjJ62pY', 'error': None, 'error_description': None, 'payment_id': '39de77fd17564a3f8bbd984bcff176c7', 'psp_confirmation_id': '39de77fd17564a3f8bbd984bcff176c7', 'network_confirmation_id': '39de77fd17564a3f8bbd984bcff176c7'}
+I1129 14:26:36.325863 133800636092544 base_server_executor.py:104] Server working on (context_id, task_id): (run3-1795962380, 53fc643d-1c86-431f-9851-0b8877eee345)
+I1129 14:26:37.036056 133800636092544 _client.py:1025] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent "HTTP/1.1 200 OK"
+I1129 14:26:37.077291 133800636092544 base_server_executor.py:137] Using tool: handle_payment_receipt
+I1129 14:26:37.077808 133800636092544 task_manager.py:179] Task not found or task_id not set. Creating new task for event (task_id: 53fc643d-1c86-431f-9851-0b8877eee345, context_id: run3-1795962380).
+I1129 14:26:37.078460 133800636092544 server.py:162] 
+
+I1129 14:26:37.078554 133800636092544 server.py:163] [Response Body]
+I1129 14:26:37.078598 133800636092544 server.py:164] {"id":"63df4ffa-6fe6-4c81-a034-deedd2582695","jsonrpc":"2.0","result":{"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"42682fe35ef54b868f477f308cadb0c9","parts":[{"kind":"text","text":"Here is the payment receipt. No action is required."},{"data":{"ap2.PaymentReceipt":{"status":"Success","iss":"","iat":1795962396,"reference":"gEYx3YAq_oQLOxjG70rDkY7ohi58bPr0n2NqWjJ62pY","error":null,"error_description":null,"payment_id":"39de77fd17564a3f8bbd984bcff176c7","psp_confirmation_id":"39de77fd17564a3f8bbd984bcff176c7","network_confirmation_id":"39de77fd17564a3f8bbd984bcff176c7"}},"kind":"data"}],"role":"agent","taskId":"53fc643d-1c86-431f-9851-0b8877eee345"}],"id":"53fc643d-1c86-431f-9851-0b8877eee345","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:37.077501+00:00"}}}
+INFO:     127.0.0.1:41886 - "POST /a2a/credentials_provider HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [13749]

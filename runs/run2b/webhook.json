@@ -1,0 +1,22 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:8199/webhook",
+  "headers": {
+    "host": "127.0.0.1:8199",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate",
+    "connection": "keep-alive",
+    "user-agent": "python-httpx/0.29.0",
+    "content-type": "application/json",
+    "x-event-type": "order_placed",
+    "webhook-id": "978a80b0-bade-48fa-a1c3-da6a4dfd71c8",
+    "webhook-timestamp": "1795955327",
+    "idempotency-key": "978a80b0-bade-48fa-a1c3-da6a4dfd71c8",
+    "ucp-agent": "profile=\"http://127.0.0.1:8183/.well-known/ucp\"",
+    "content-digest": "sha-256=:Sk1Uu0waTJfaz7U7k5bE4mZnaWLA6zv4vRFOWHBWyIM=:",
+    "signature-input": "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\" \"content-type\" \"idempotency-key\" \"ucp-agent\" \"webhook-id\" \"webhook-timestamp\" \"x-event-type\");created=1795955328;keyid=\"PkyVhueckTN1i8va-aVoqTUTEwojx4i41xnnDPlPNQ8\"",
+    "signature": "sig1=:+czwiCZyJEgW+X7VMWxcJRAbS3qYf9vdrCvyA4LkpGqZwVpdTolnsizYkk0ErCEuY3n03IlvgS+gRIEnh26W9g==:",
+    "content-length": "1079"
+  },
+  "body_raw": "{\"ucp\": {\"version\": \"2026-04-08\", \"status\": \"success\", \"capabilities\": {\"dev.ucp.shopping.order\": [{\"version\": \"2026-04-08\", \"name\": \"dev.ucp.shopping.order\"}]}}, \"id\": \"8c98716b-8d05-4dea-8326-e892b0e1ef31\", \"checkout_id\": \"e6ee7de2-86d8-4ed8-929d-d4b5cfbdc9e7\", \"permalink_url\": \"http://127.0.0.1:8183/orders/8c98716b-8d05-4dea-8326-e892b0e1ef31\", \"line_items\": [{\"id\": \"6a1eed59-27a4-4dbc-bde5-b62f6465cd42\", \"item\": {\"id\": \"bouquet_roses\", \"title\": \"Bouquet of Red Roses\", \"price\": 3000}, \"quantity\": {\"total\": 1, \"fulfilled\": 0}, \"totals\": [{\"type\": \"subtotal\", \"amount\": 3000}, {\"type\": \"total\", \"amount\": 3000}], \"status\": \"processing\"}], \"fulfillment\": {\"expectations\": [{\"id\": \"exp_69e6df26-0141-41d9-b35e-8d2d83f19f89\", \"line_items\": [{\"id\": \"6a1eed59-27a4-4dbc-bde5-b62f6465cd42\", \"quantity\": 1}], \"method_type\": \"shipping\", \"destination\": {\"address_country\": \"US\"}, \"description\": \"Standard Shipping (Free)\"}], \"events\": []}, \"currency\": \"USD\", \"totals\": [{\"type\": \"subtotal\", \"amount\": 3000}, {\"type\": \"fulfillment\", \"amount\": 0}, {\"type\": \"total\", \"amount\": 3000}]}"
+}

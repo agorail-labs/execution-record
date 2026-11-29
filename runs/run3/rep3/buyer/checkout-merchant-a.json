@@ -1,0 +1,11 @@
+{
+  "cart_id": "cart_1",
+  "checkout_jwt": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im1lcmNoYW50LWtleS0xIn0.eyJpZCI6ImNhcnRfMSIsIm1lcmNoYW50Ijp7ImlkIjoibWVyY2hhbnRfMSIsIm5hbWUiOiJHZW5lcmljIE1lcmNoYW50Iiwid2Vic2l0ZSI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlIn0sImxpbmVfaXRlbXMiOlt7ImlkIjoibGlfN2I2ZjlmNmI1MmE0NDQ2MmJhMzNhYTM1YjBhMTc5MjYiLCJpdGVtIjp7ImlkIjoiY2FydF8xIiwidGl0bGUiOiJPbmUgZG96ZW4gcHJlbWl1bSBsb25nLXN0ZW1tZWQgcmVkIHJvc2VzIiwicHJpY2UiOjU1MDB9LCJxdWFudGl0eSI6MSwidG90YWxzIjpbeyJ0eXBlIjoic3VidG90YWwiLCJhbW91bnQiOjU1MDB9LHsidHlwZSI6InRvdGFsIiwiYW1vdW50Ijo1NTAwfV19XSwic3RhdHVzIjoiaW5jb21wbGV0ZSIsImN1cnJlbmN5IjoiVVNEIiwidG90YWxzIjpbeyJ0eXBlIjoic3VidG90YWwiLCJhbW91bnQiOjU1MDB9LHsidHlwZSI6InRvdGFsIiwiYW1vdW50Ijo1NTAwfV0sImxpbmtzIjpbeyJ0eXBlIjoicHJpdmFjeV9wb2xpY3kiLCJ1cmwiOiJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZS9wcml2YWN5In1dLCJpYXQiOjE3OTU5NjI0NjksImV4cCI6MTc5NTk2NjA2OX0.qHKroqZsKHwNeHc5tsPA0OJOvbV8cIcN_GAtizrXl_lTbnAiZ2M3e8V1kFXPqsjRdK3xZcxlH5j7V4qbnsp-_g",
+  "checkout_hash": "9_uP5roTo-3BVvnL-8vINKYrctdEWmAlAWZzQyCciR4",
+  "item_label": "One dozen premium long-stemmed red roses",
+  "amount": 55.0,
+  "amount_cents": 5500,
+  "currency": "USD",
+  "risk_data": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data",
+  "received_at": "2026-11-29T14:27:49.273821Z"
+}

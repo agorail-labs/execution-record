@@ -1,0 +1,115 @@
+{
+  "record_id": "rec-run2b-v3-ucp-real-objects",
+  "agent_id": "scripted-buyer (runs/buyer.py, no model calls)",
+  "offer_levels": {
+    "132176fa-dbc9-4e10-869f-273f430e92fd": {
+      "level": "committed",
+      "basis": "offer is inside a commitment (offers + consulted list) lodged with an outside party, receipted before the transaction completed, and the digest recomputes"
+    },
+    "ee65bc69-0bf0-413d-a68f-8018ed36e1f4": {
+      "level": "committed",
+      "basis": "offer is inside a commitment (offers + consulted list) lodged with an outside party, receipted before the transaction completed, and the digest recomputes"
+    }
+  },
+  "checks": [
+    {
+      "check": "mandate_fidelity",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "ee65bc69-0bf0-413d-a68f-8018ed36e1f4",
+          "level": "committed"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.constraints.max_total",
+        "choice.chosen_offer_id",
+        "offers[].total_cost"
+      ],
+      "reason": "the chosen total is inside the recorded limit, on a committed or attested offer"
+    },
+    {
+      "check": "best_recorded_offer",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "ee65bc69-0bf0-413d-a68f-8018ed36e1f4",
+          "level": "committed"
+        },
+        {
+          "offer_id": "132176fa-dbc9-4e10-869f-273f430e92fd",
+          "level": "committed"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.priorities",
+        "offers[].item_identity",
+        "offers[].obtained_at",
+        "offers[].valid_until",
+        "reference_time(outside_receipt_time|evidenced_completion_time)"
+      ],
+      "reason": "no recorded comparable offer beats the chosen offer under the stated priority order This relied on an unstated delivery promise (recorded as null) for at least one offer: no delivery comparison was possible on that dimension. This relied on an unstated expiry (recorded as null) for at least one offer: the offer states no expiry, so it counts as valid at the reference time."
+    },
+    {
+      "check": "search_completeness",
+      "verdict": "established",
+      "offers_relied_on": [],
+      "fields_relied_on": [
+        "search.policy.policy_id",
+        "search.policy.policy_version",
+        "search.policy.sources",
+        "search.sources_consulted",
+        "offer_set_commitment"
+      ],
+      "reason": "every policy source has a consultation entry, and the consulted list is inside the valid outside commitment (an entry recorded as unreachable counts as consulted and recorded)",
+      "consulted_list_standing": "committed",
+      "consulted_list_basis": "digest recomputes over the recorded offers and consulted list; lodged with an outside party; receipt time precedes the transaction's completion time"
+    },
+    {
+      "check": "payments_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "ee65bc69-0bf0-413d-a68f-8018ed36e1f4",
+          "level": "committed"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.payments_from_sources"
+      ],
+      "reason": "the record states payments from sources (an empty list is an affirmative statement that there were none). Established here means stated, at any evidence level, because the statement is the agent's word at every level. It does not mean no payment was omitted: an omitted payment is invisible to this checker"
+    },
+    {
+      "check": "price_provenance_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "ee65bc69-0bf0-413d-a68f-8018ed36e1f4",
+          "level": "committed"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.price_used_buyer_data"
+      ],
+      "reason": "the record states whether the price was set using the buyer's data ('unknown' is a statement). Established at any evidence level: the statement is the agent's word at every level"
+    },
+    {
+      "check": "paid_as_quoted",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "ee65bc69-0bf0-413d-a68f-8018ed36e1f4",
+          "level": "committed"
+        }
+      ],
+      "fields_relied_on": [
+        "outcome.amount_paid",
+        "outcome.attestation",
+        "offers[].total_cost",
+        "choice.chosen_offer_id"
+      ],
+      "reason": "the amount paid equals the chosen offer's total, and the merchant-signed outcome artifact covering the order reference, amount paid and completion time verifies"
+    }
+  ],
+  "findings": []
+}

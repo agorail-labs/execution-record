@@ -1,0 +1,165 @@
+MerchantAgent listening on http://localhost:8001
+
+
+
+
+---------- New Agent Request Received---------
+GET http://127.0.0.1:18002/a2a/merchant_agent/.well-known/agent-card.json
+
+
+[Request Body]
+<empty>
+
+
+[Response Body]
+{"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["json"],"defaultOutputModes":["json"],"description":"A sales assistant agent for a merchant.","name":"MerchantAgent","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Searches the merchant's catalog based on a catalog search query & returns a cart containing the top results.","id":"search_catalog","name":"Search Catalog","tags":["merchant","search","catalog"]}],"url":"http://127.0.0.1:18002/a2a/merchant_agent","version":"1.0.0"}
+
+
+
+
+---------- New Agent Request Received---------
+GET http://127.0.0.1:18002/a2a/merchant_agent/.well-known/agent-card.json
+
+
+[Request Body]
+<empty>
+
+
+[Response Body]
+{"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["json"],"defaultOutputModes":["json"],"description":"A sales assistant agent for a merchant.","name":"MerchantAgent","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Searches the merchant's catalog based on a catalog search query & returns a cart containing the top results.","id":"search_catalog","name":"Search Catalog","tags":["merchant","search","catalog"]}],"url":"http://127.0.0.1:18002/a2a/merchant_agent","version":"1.0.0"}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://127.0.0.1:18002/a2a/merchant_agent
+
+
+[Request Body]
+{'id': 'bf4fc317-d00b-4087-854b-52231033939a', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962465', 'kind': 'message', 'messageId': '55fd635784f049319d07c71f476b2b13', 'parts': [{'kind': 'text', 'text': 'find products'}, {'data': {'catalog_search': 'bouquet of red roses'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['find products']
+
+
+[Data Part: catalog_search] 
+bouquet of red roses
+
+
+[Data Part: shopping_agent_id] 
+trusted_shopping_agent
+
+
+[Response Body]
+{"id":"bf4fc317-d00b-4087-854b-52231033939a","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"e93eb45f-52ad-4d0a-bd8e-88c8e822c4b5","parts":[{"data":{"ap2.cart":{"cart_id":"cart_1","item_label":"One dozen premium red roses","amount":45.0,"currency":"USD"}},"kind":"data"}]},{"artifactId":"d2475236-c3ff-400f-942e-a363b669f19b","parts":[{"data":{"ap2.cart":{"cart_id":"cart_2","item_label":"Luxury bouquet of long-stemmed red roses","amount":85.5,"currency":"USD"}},"kind":"data"}]},{"artifactId":"3308a88a-93bd-466b-a06f-17a5ab73caae","parts":[{"data":{"ap2.cart":{"cart_id":"cart_3","item_label":"Hand-tied arrangement of seasonal red roses","amount":62.0,"currency":"USD"}},"kind":"data"}]},{"artifactId":"2869cc23-4df6-4190-b98d-c21d75c3d9d8","parts":[{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}]}],"contextId":"run3-1795962465","history":[{"contextId":"run3-1795962465","kind":"message","messageId":"55fd635784f049319d07c71f476b2b13","parts":[{"kind":"text","text":"find products"},{"data":{"catalog_search":"bouquet of red roses"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"d003f1fc-5564-42ad-940f-dde2695dee40"}],"id":"d003f1fc-5564-42ad-940f-dde2695dee40","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:27:51.766368+00:00"}}}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://127.0.0.1:18002/a2a/merchant_agent
+
+
+[Request Body]
+{'id': 'ca4a02b8-03cf-4331-b120-d48d29279eff', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962465', 'kind': 'message', 'messageId': '033eace3832b489887b0287da62eb178', 'parts': [{'kind': 'text', 'text': 'create checkout'}, {'data': {'cart_id': 'cart_1'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['create checkout']
+
+
+[Data Part: cart_id] 
+cart_1
+
+
+[Data Part: shopping_agent_id] 
+trusted_shopping_agent
+
+
+[Response Body]
+{"id":"ca4a02b8-03cf-4331-b120-d48d29279eff","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"8aa000af-f260-4b6f-847f-356ae692405a","parts":[{"data":{"ap2.checkout":{"cart_id":"cart_1","checkout_jwt":"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im1lcmNoYW50LWtleS0xIn0.eyJpZCI6ImNhcnRfMSIsIm1lcmNoYW50Ijp7ImlkIjoibWVyY2hhbnRfMSIsIm5hbWUiOiJHZW5lcmljIE1lcmNoYW50Iiwid2Vic2l0ZSI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlIn0sImxpbmVfaXRlbXMiOlt7ImlkIjoibGlfYjQ3ZmU1YTc4M2I3NDE0ZDg3ZjRkNTU3NjdkODYzYTYiLCJpdGVtIjp7ImlkIjoiY2FydF8xIiwidGl0bGUiOiJPbmUgZG96ZW4gcHJlbWl1bSByZWQgcm9zZXMiLCJwcmljZSI6NDUwMH0sInF1YW50aXR5IjoxLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NDUwMH0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjQ1MDB9XX1dLCJzdGF0dXMiOiJpbmNvbXBsZXRlIiwiY3VycmVuY3kiOiJVU0QiLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NDUwMH0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjQ1MDB9XSwibGlua3MiOlt7InR5cGUiOiJwcml2YWN5X3BvbGljeSIsInVybCI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlL3ByaXZhY3kifV0sImlhdCI6MTc5NTk2MjQ3MiwiZXhwIjoxNzk1OTY2MDcyfQ.RZ44rQfoneF9ZAi68UmZuIXEBqWUn7KPSzTsn-yfSEA3ueUQbCekVjvO5jCZuQ6OWGmutqhLHg9WIO7_k_Ipcg","checkout_hash":"CjqvdKHD9RuJ47kSqd9UUPgA3G4IdzOV9OPbThNtiJM","item_label":"One dozen premium red roses","amount":45.0,"amount_cents":4500,"currency":"USD"}},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}]}],"contextId":"run3-1795962465","history":[{"contextId":"run3-1795962465","kind":"message","messageId":"033eace3832b489887b0287da62eb178","parts":[{"kind":"text","text":"create checkout"},{"data":{"cart_id":"cart_1"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"4e7ba915-663c-47ab-9fec-a4879c0e8974"}],"id":"4e7ba915-663c-47ab-9fec-a4879c0e8974","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:27:52.559017+00:00"}}}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://127.0.0.1:18002/a2a/merchant_agent
+
+
+[Request Body]
+{'id': '6f91cd90-a3f6-45af-a0d5-725ca26ccea3', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962465', 'kind': 'message', 'messageId': 'f5611417ddc845748b750c88535e6ab9', 'parts': [{'kind': 'text', 'text': 'Initiate a payment'}, {'data': {'ap2.mandates.PaymentMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogInQ0eVctVkdpZnBQN2VyQkJvSVpiUzJ1Tm9hWnVydmwzYS10SlNhNHFWcU0ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.ijOWvUhSy32C-0XYPwLxpp3G9YTJf76z2aZ2OSyMkWNX6MXDdAQAyKsnwyG5terJdY0dzrz3pYDK3efXQi70dg~WyIxVXFNMVIyRmd1cXFIZXVjUkhVSlN3IiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiQ2pxdmRLSEQ5UnVKNDdrU3FkOVVVUGdBM0c0SWR6T1Y5T1BiVGhOdGlKTSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDQ1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyNDc0LCAiZXhwIjogMTc5NTk2NjA3NH1d~'}, 'kind': 'data'}, {'data': {'ap2.mandates.CheckoutMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIjRNVVZjQ1d3Qzhjdk9kZDRfeUozVVlVZVBmMXAxSE9xbHdtS09BeWc0Z00ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.k8M6OjExXN8MJSZc1R_u3GPGM6jsOhl0rmSgZA-rqeP9Mu38V_iO3dUtVbbk0Iyg7Rgy03GMynp03rXclSx_WQ~WyJQYmdHZTN0SUh4bDBGczNfRV9WSmR3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZZalEzWm1VMVlUYzRNMkkzTkRFMFpEZzNaalJrTlRVM05qZGtPRFl6WVRZaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpQYm1VZ1pHOTZaVzRnY0hKbGJXbDFiU0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TkRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpRM01pd2laWGh3SWpveE56azFPVFkyTURjeWZRLlJaNDRyUWZvbmVGOVpBaTY4VW1adUlYRUJxV1VuN0tQU3pUc24teWZTRUEzdWVVUWJDZWtWanZPNWpDWnVRNk9XR211dHFoTEhnOVdJTzdfa19JcGNnIl0~WyJ0UmJtbUctbEtQLXRwQXF1dkJpU053IiwgeyJfc2QiOiBbIkVldE9nWEx6dmpFWTBsN001cmYweTQtZVJIbTA5bHJQb082RzZMYzc0ZE0iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJDanF2ZEtIRDlSdUo0N2tTcWQ5VVVQZ0EzRzRJZHpPVjlPUGJUaE50aUpNIiwgImlhdCI6IDE3OTU5NjI0NzQsICJleHAiOiAxNzk1OTY2MDc0fV0~'}, 'kind': 'data'}, {'data': {'risk_data': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['Initiate a payment']
+
+
+[A PaymentMandate SD-JWT was in the request Data]
+eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+
+
+[A CheckoutMandate SD-JWT was in the request Data]
+eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+
+
+[Data Part: risk_data] 
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data
+
+
+[Data Part: shopping_agent_id] 
+trusted_shopping_agent
+
+
+[Response Body]
+{"id":"6f91cd90-a3f6-45af-a0d5-725ca26ccea3","jsonrpc":"2.0","result":{"contextId":"run3-1795962465","history":[{"contextId":"run3-1795962465","kind":"message","messageId":"f5611417ddc845748b750c88535e6ab9","parts":[{"kind":"text","text":"Initiate a payment"},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogInQ0eVctVkdpZnBQN2VyQkJvSVpiUzJ1Tm9hWnVydmwzYS10SlNhNHFWcU0ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.ijOWvUhSy32C-0XYPwLxpp3G9YTJf76z2aZ2OSyMkWNX6MXDdAQAyKsnwyG5terJdY0dzrz3pYDK3efXQi70dg~WyIxVXFNMVIyRmd1cXFIZXVjUkhVSlN3IiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiQ2pxdmRLSEQ5UnVKNDdrU3FkOVVVUGdBM0c0SWR6T1Y5T1BiVGhOdGlKTSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDQ1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyNDc0LCAiZXhwIjogMTc5NTk2NjA3NH1d~"},"kind":"data"},{"data":{"ap2.mandates.CheckoutMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIjRNVVZjQ1d3Qzhjdk9kZDRfeUozVVlVZVBmMXAxSE9xbHdtS09BeWc0Z00ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.k8M6OjExXN8MJSZc1R_u3GPGM6jsOhl0rmSgZA-rqeP9Mu38V_iO3dUtVbbk0Iyg7Rgy03GMynp03rXclSx_WQ~WyJQYmdHZTN0SUh4bDBGczNfRV9WSmR3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZZalEzWm1VMVlUYzRNMkkzTkRFMFpEZzNaalJrTlRVM05qZGtPRFl6WVRZaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpQYm1VZ1pHOTZaVzRnY0hKbGJXbDFiU0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TkRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpRM01pd2laWGh3SWpveE56azFPVFkyTURjeWZRLlJaNDRyUWZvbmVGOVpBaTY4VW1adUlYRUJxV1VuN0tQU3pUc24teWZTRUEzdWVVUWJDZWtWanZPNWpDWnVRNk9XR211dHFoTEhnOVdJTzdfa19JcGNnIl0~WyJ0UmJtbUctbEtQLXRwQXF1dkJpU053IiwgeyJfc2QiOiBbIkVldE9nWEx6dmpFWTBsN001cmYweTQtZVJIbTA5bHJQb082RzZMYzc0ZE0iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJDanF2ZEtIRDlSdUo0N2tTcWQ5VVVQZ0EzRzRJZHpPVjlPUGJUaE50aUpNIiwgImlhdCI6IDE3OTU5NjI0NzQsICJleHAiOiAxNzk1OTY2MDc0fV0~"},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"9b31aa7e-b5e7-466c-9aea-b02b477927e9"}],"id":"9b31aa7e-b5e7-466c-9aea-b02b477927e9","kind":"task","status":{"message":{"contextId":"run3-1795962465","kind":"message","messageId":"38415867-f66c-4e00-b0ba-607d0127b14f","parts":[{"kind":"text","text":"Please provide the challenge response to complete the payment."},{"data":{"challenge":{"type":"otp","display_text":"The payment method issuer sent a verification code to the phone number on file, please enter it below. It will be shared with the issuer so they can authorize the transaction.(Demo only hint: the code is 123)"}},"kind":"data"}],"role":"agent","taskId":"69dba1c1-6e6f-47cd-8149-c38ccf7ba15e"},"state":"input-required","timestamp":"2026-11-29T14:27:57.686486+00:00"}}}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://127.0.0.1:18002/a2a/merchant_agent
+
+
+[Request Body]
+{'id': '4d7c1587-189a-4331-8e9b-5bc180b1c49e', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962465', 'kind': 'message', 'messageId': '96ebe59ed6864fd5a5d0f3bb07a3d174', 'parts': [{'kind': 'text', 'text': 'Initiate a payment. Include the challenge response.'}, {'data': {'ap2.mandates.PaymentMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogInQ0eVctVkdpZnBQN2VyQkJvSVpiUzJ1Tm9hWnVydmwzYS10SlNhNHFWcU0ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.ijOWvUhSy32C-0XYPwLxpp3G9YTJf76z2aZ2OSyMkWNX6MXDdAQAyKsnwyG5terJdY0dzrz3pYDK3efXQi70dg~WyIxVXFNMVIyRmd1cXFIZXVjUkhVSlN3IiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiQ2pxdmRLSEQ5UnVKNDdrU3FkOVVVUGdBM0c0SWR6T1Y5T1BiVGhOdGlKTSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDQ1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyNDc0LCAiZXhwIjogMTc5NTk2NjA3NH1d~'}, 'kind': 'data'}, {'data': {'ap2.mandates.CheckoutMandateSdJwt': 'eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIjRNVVZjQ1d3Qzhjdk9kZDRfeUozVVlVZVBmMXAxSE9xbHdtS09BeWc0Z00ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.k8M6OjExXN8MJSZc1R_u3GPGM6jsOhl0rmSgZA-rqeP9Mu38V_iO3dUtVbbk0Iyg7Rgy03GMynp03rXclSx_WQ~WyJQYmdHZTN0SUh4bDBGczNfRV9WSmR3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZZalEzWm1VMVlUYzRNMkkzTkRFMFpEZzNaalJrTlRVM05qZGtPRFl6WVRZaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpQYm1VZ1pHOTZaVzRnY0hKbGJXbDFiU0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TkRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpRM01pd2laWGh3SWpveE56azFPVFkyTURjeWZRLlJaNDRyUWZvbmVGOVpBaTY4VW1adUlYRUJxV1VuN0tQU3pUc24teWZTRUEzdWVVUWJDZWtWanZPNWpDWnVRNk9XR211dHFoTEhnOVdJTzdfa19JcGNnIl0~WyJ0UmJtbUctbEtQLXRwQXF1dkJpU053IiwgeyJfc2QiOiBbIkVldE9nWEx6dmpFWTBsN001cmYweTQtZVJIbTA5bHJQb082RzZMYzc0ZE0iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJDanF2ZEtIRDlSdUo0N2tTcWQ5VVVQZ0EzRzRJZHpPVjlPUGJUaE50aUpNIiwgImlhdCI6IDE3OTU5NjI0NzQsICJleHAiOiAxNzk1OTY2MDc0fV0~'}, 'kind': 'data'}, {'data': {'challenge_response': '123'}, 'kind': 'data'}, {'data': {'risk_data': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent', 'taskId': '9b31aa7e-b5e7-466c-9aea-b02b477927e9'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['Initiate a payment. Include the challenge response.']
+
+
+[A PaymentMandate SD-JWT was in the request Data]
+eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+
+
+[A CheckoutMandate SD-JWT was in the request Data]
+eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0x...
+
+
+[Data Part: challenge_response] 
+123
+
+
+[Data Part: risk_data] 
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data
+
+
+[Data Part: shopping_agent_id] 
+trusted_shopping_agent
+
+
+[Response Body]
+{"id":"4d7c1587-189a-4331-8e9b-5bc180b1c49e","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"961a20f8-562f-438f-a897-64c23740dd0e","parts":[{"data":{"ap2.PaymentReceipt":{"status":"Success","iss":"","iat":1795962480,"reference":"uQsqdRy-xQKFy0jE8WRNoyyTMiquL1hTXY77g0R5vyk","error":null,"error_description":null,"payment_id":"a047f291997948f289d9960ec96a444e","psp_confirmation_id":"a047f291997948f289d9960ec96a444e","network_confirmation_id":"a047f291997948f289d9960ec96a444e"}},"kind":"data"}]}],"contextId":"run3-1795962465","history":[{"contextId":"run3-1795962465","kind":"message","messageId":"f5611417ddc845748b750c88535e6ab9","parts":[{"kind":"text","text":"Initiate a payment"},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogInQ0eVctVkdpZnBQN2VyQkJvSVpiUzJ1Tm9hWnVydmwzYS10SlNhNHFWcU0ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.ijOWvUhSy32C-0XYPwLxpp3G9YTJf76z2aZ2OSyMkWNX6MXDdAQAyKsnwyG5terJdY0dzrz3pYDK3efXQi70dg~WyIxVXFNMVIyRmd1cXFIZXVjUkhVSlN3IiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiQ2pxdmRLSEQ5UnVKNDdrU3FkOVVVUGdBM0c0SWR6T1Y5T1BiVGhOdGlKTSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDQ1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyNDc0LCAiZXhwIjogMTc5NTk2NjA3NH1d~"},"kind":"data"},{"data":{"ap2.mandates.CheckoutMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIjRNVVZjQ1d3Qzhjdk9kZDRfeUozVVlVZVBmMXAxSE9xbHdtS09BeWc0Z00ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.k8M6OjExXN8MJSZc1R_u3GPGM6jsOhl0rmSgZA-rqeP9Mu38V_iO3dUtVbbk0Iyg7Rgy03GMynp03rXclSx_WQ~WyJQYmdHZTN0SUh4bDBGczNfRV9WSmR3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZZalEzWm1VMVlUYzRNMkkzTkRFMFpEZzNaalJrTlRVM05qZGtPRFl6WVRZaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpQYm1VZ1pHOTZaVzRnY0hKbGJXbDFiU0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TkRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpRM01pd2laWGh3SWpveE56azFPVFkyTURjeWZRLlJaNDRyUWZvbmVGOVpBaTY4VW1adUlYRUJxV1VuN0tQU3pUc24teWZTRUEzdWVVUWJDZWtWanZPNWpDWnVRNk9XR211dHFoTEhnOVdJTzdfa19JcGNnIl0~WyJ0UmJtbUctbEtQLXRwQXF1dkJpU053IiwgeyJfc2QiOiBbIkVldE9nWEx6dmpFWTBsN001cmYweTQtZVJIbTA5bHJQb082RzZMYzc0ZE0iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJDanF2ZEtIRDlSdUo0N2tTcWQ5VVVQZ0EzRzRJZHpPVjlPUGJUaE50aUpNIiwgImlhdCI6IDE3OTU5NjI0NzQsICJleHAiOiAxNzk1OTY2MDc0fV0~"},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"9b31aa7e-b5e7-466c-9aea-b02b477927e9"},{"contextId":"run3-1795962465","kind":"message","messageId":"38415867-f66c-4e00-b0ba-607d0127b14f","parts":[{"kind":"text","text":"Please provide the challenge response to complete the payment."},{"data":{"challenge":{"type":"otp","display_text":"The payment method issuer sent a verification code to the phone number on file, please enter it below. It will be shared with the issuer so they can authorize the transaction.(Demo only hint: the code is 123)"}},"kind":"data"}],"role":"agent","taskId":"69dba1c1-6e6f-47cd-8149-c38ccf7ba15e"},{"contextId":"run3-1795962465","kind":"message","messageId":"96ebe59ed6864fd5a5d0f3bb07a3d174","parts":[{"kind":"text","text":"Initiate a payment. Include the challenge response."},{"data":{"ap2.mandates.PaymentMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogInQ0eVctVkdpZnBQN2VyQkJvSVpiUzJ1Tm9hWnVydmwzYS10SlNhNHFWcU0ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.ijOWvUhSy32C-0XYPwLxpp3G9YTJf76z2aZ2OSyMkWNX6MXDdAQAyKsnwyG5terJdY0dzrz3pYDK3efXQi70dg~WyIxVXFNMVIyRmd1cXFIZXVjUkhVSlN3IiwgeyJ2Y3QiOiAibWFuZGF0ZS5wYXltZW50LjEiLCAidHJhbnNhY3Rpb25faWQiOiAiQ2pxdmRLSEQ5UnVKNDdrU3FkOVVVUGdBM0c0SWR6T1Y5T1BiVGhOdGlKTSIsICJwYXllZSI6IHsiaWQiOiAibWVyY2hhbnRfMSIsICJuYW1lIjogIkdlbmVyaWMgTWVyY2hhbnQiLCAid2Vic2l0ZSI6ICJodHRwczovL2RlbW8tbWVyY2hhbnQuZXhhbXBsZSJ9LCAicGF5bWVudF9hbW91bnQiOiB7ImFtb3VudCI6IDQ1MDAsICJjdXJyZW5jeSI6ICJVU0QifSwgInBheW1lbnRfaW5zdHJ1bWVudCI6IHsiaWQiOiAic3R1YiIsICJ0eXBlIjogImNhcmQiLCAiZGVzY3JpcHRpb24iOiAiQ2FyZCBcdTIwMjJcdTIwMjJcdTIwMjI0MjQyIn0sICJpYXQiOiAxNzk1OTYyNDc0LCAiZXhwIjogMTc5NTk2NjA3NH1d~"},"kind":"data"},{"data":{"ap2.mandates.CheckoutMandateSdJwt":"eyJhbGciOiAiRVMyNTYiLCAidHlwIjogImV4YW1wbGUrc2Qtand0IiwgImtpZCI6ICJ1c2VyLWtleS0xIn0.eyJkZWxlZ2F0ZV9wYXlsb2FkIjogW3siLi4uIjogIjRNVVZjQ1d3Qzhjdk9kZDRfeUozVVlVZVBmMXAxSE9xbHdtS09BeWc0Z00ifV0sICJfc2RfYWxnIjogInNoYS0yNTYifQ.k8M6OjExXN8MJSZc1R_u3GPGM6jsOhl0rmSgZA-rqeP9Mu38V_iO3dUtVbbk0Iyg7Rgy03GMynp03rXclSx_WQ~WyJQYmdHZTN0SUh4bDBGczNfRV9WSmR3IiwgImNoZWNrb3V0X2p3dCIsICJleUpoYkdjaU9pSkZVekkxTmlJc0luUjVjQ0k2SWtwWFZDSXNJbXRwWkNJNkltMWxjbU5vWVc1MExXdGxlUzB4SW4wLmV5SnBaQ0k2SW1OaGNuUmZNU0lzSW0xbGNtTm9ZVzUwSWpwN0ltbGtJam9pYldWeVkyaGhiblJmTVNJc0ltNWhiV1VpT2lKSFpXNWxjbWxqSUUxbGNtTm9ZVzUwSWl3aWQyVmljMmwwWlNJNkltaDBkSEJ6T2k4dlpHVnRieTF0WlhKamFHRnVkQzVsZUdGdGNHeGxJbjBzSW14cGJtVmZhWFJsYlhNaU9sdDdJbWxrSWpvaWJHbGZZalEzWm1VMVlUYzRNMkkzTkRFMFpEZzNaalJrTlRVM05qZGtPRFl6WVRZaUxDSnBkR1Z0SWpwN0ltbGtJam9pWTJGeWRGOHhJaXdpZEdsMGJHVWlPaUpQYm1VZ1pHOTZaVzRnY0hKbGJXbDFiU0J5WldRZ2NtOXpaWE1pTENKd2NtbGpaU0k2TkRVd01IMHNJbkYxWVc1MGFYUjVJam94TENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhYMWRMQ0p6ZEdGMGRYTWlPaUpwYm1OdmJYQnNaWFJsSWl3aVkzVnljbVZ1WTNraU9pSlZVMFFpTENKMGIzUmhiSE1pT2x0N0luUjVjR1VpT2lKemRXSjBiM1JoYkNJc0ltRnRiM1Z1ZENJNk5EVXdNSDBzZXlKMGVYQmxJam9pZEc5MFlXd2lMQ0poYlc5MWJuUWlPalExTURCOVhTd2liR2x1YTNNaU9sdDdJblI1Y0dVaU9pSndjbWwyWVdONVgzQnZiR2xqZVNJc0luVnliQ0k2SW1oMGRIQnpPaTh2WkdWdGJ5MXRaWEpqYUdGdWRDNWxlR0Z0Y0d4bEwzQnlhWFpoWTNraWZWMHNJbWxoZENJNk1UYzVOVGsyTWpRM01pd2laWGh3SWpveE56azFPVFkyTURjeWZRLlJaNDRyUWZvbmVGOVpBaTY4VW1adUlYRUJxV1VuN0tQU3pUc24teWZTRUEzdWVVUWJDZWtWanZPNWpDWnVRNk9XR211dHFoTEhnOVdJTzdfa19JcGNnIl0~WyJ0UmJtbUctbEtQLXRwQXF1dkJpU053IiwgeyJfc2QiOiBbIkVldE9nWEx6dmpFWTBsN001cmYweTQtZVJIbTA5bHJQb082RzZMYzc0ZE0iXSwgInZjdCI6ICJtYW5kYXRlLmNoZWNrb3V0LjEiLCAiY2hlY2tvdXRfaGFzaCI6ICJDanF2ZEtIRDlSdUo0N2tTcWQ5VVVQZ0EzRzRJZHpPVjlPUGJUaE50aUpNIiwgImlhdCI6IDE3OTU5NjI0NzQsICJleHAiOiAxNzk1OTY2MDc0fV0~"},"kind":"data"},{"data":{"challenge_response":"123"},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"9b31aa7e-b5e7-466c-9aea-b02b477927e9"}],"id":"9b31aa7e-b5e7-466c-9aea-b02b477927e9","kind":"task","status":{"message":{"contextId":"run3-1795962465","kind":"message","messageId":"4f3d7b10-18cf-4132-a233-5747e4b4bc67","parts":[{"kind":"text","text":"{'status': 'success'}"}],"role":"agent","taskId":"69dba1c1-6e6f-47cd-8149-c38ccf7ba15e"},"state":"completed","timestamp":"2026-11-29T14:28:01.006653+00:00"}}}

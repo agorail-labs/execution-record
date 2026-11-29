@@ -1,0 +1,122 @@
+{
+  "record_id": "rec-run2-ucp-real-objects",
+  "agent_id": "scripted-buyer (runs/buyer.py, no model calls)",
+  "instruction": {
+    "text": "Buy one Bouquet of Red Roses (bouquet_roses).",
+    "constraints": {
+      "max_total": {
+        "amount_minor": 10000,
+        "currency": "USD"
+      }
+    },
+    "priorities": [
+      "total_cost",
+      "delivery_promise"
+    ],
+    "issued_at": "2026-11-29T11:13:36Z",
+    "issued_by": "run script (standing instruction for this experiment)"
+  },
+  "search": {
+    "policy": {
+      "policy_id": "run-policy-two-merchants",
+      "policy_version": "1",
+      "sources": [
+        "merchant-a",
+        "merchant-b"
+      ]
+    },
+    "sources_consulted": [
+      {
+        "source_id": "merchant-a",
+        "consulted_at": "2026-11-29T11:13:36Z",
+        "outcome": "offer_obtained"
+      },
+      {
+        "source_id": "merchant-b",
+        "consulted_at": "2026-11-29T11:13:37Z",
+        "outcome": "offer_obtained"
+      }
+    ]
+  },
+  "offers": [
+    {
+      "offer_id": "58ead80a-bb8c-44af-bb85-65aee109a878",
+      "source_id": "merchant-a",
+      "merchant_id": "http://127.0.0.1:8182",
+      "item_identity": "bouquet_roses",
+      "total_cost": {
+        "amount_minor": 3500,
+        "currency": "USD",
+        "components": {
+          "items": 3500,
+          "shipping": 0,
+          "tax": 0,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": null,
+      "obtained_at": "2026-11-29T11:13:37Z",
+      "valid_until": null,
+      "attestation": {
+        "kind": "none"
+      }
+    },
+    {
+      "offer_id": "ecf71d4d-9978-4396-8007-3aadacc4c2b0",
+      "source_id": "merchant-b",
+      "merchant_id": "http://127.0.0.1:8183",
+      "item_identity": "bouquet_roses",
+      "total_cost": {
+        "amount_minor": 3000,
+        "currency": "USD",
+        "components": {
+          "items": 3000,
+          "shipping": 0,
+          "tax": 0,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": null,
+      "obtained_at": "2026-11-29T11:13:37Z",
+      "valid_until": null,
+      "attestation": {
+        "kind": "none"
+      }
+    }
+  ],
+  "offer_set_commitment": {
+    "digest_hex": "9592cfd9b29579ee77719ff20971f05b37722a5912ff6d12b0a6e2fc45975178",
+    "lodged_with": "FreeTSA (freetsa.org, RFC 3161)",
+    "lodged_at": "2026-11-29T11:21:00Z",
+    "simulated": false
+  },
+  "choice": {
+    "chosen_offer_id": "ecf71d4d-9978-4396-8007-3aadacc4c2b0",
+    "stated_reason": "Lowest total cost among the recorded offers for the item.",
+    "decided_at": "2026-11-29T11:21:17Z",
+    "decided_by": "scripted-buyer (runs/buyer.py)"
+  },
+  "interests": {
+    "payments_from_sources": [],
+    "price_used_buyer_data": "unknown"
+  },
+  "outcome": {
+    "amount_paid": {
+      "amount_minor": 3000,
+      "currency": "USD"
+    },
+    "order_ref": "ab75c676-5af2-4b82-b601-12886d8490df",
+    "completed_at": "2026-11-29T11:21:17Z",
+    "attestation": {
+      "kind": "none"
+    }
+  },
+  "retrieval": {
+    "record_location": "runs/run2/record.json (local experiment files)",
+    "retention_until": null,
+    "third_party": {
+      "retrievable": false,
+      "method": "none_defined"
+    }
+  }
+}

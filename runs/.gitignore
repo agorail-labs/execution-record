@@ -1,0 +1,6 @@
+vendor/
+env-ucp/
+wheels/
+run*/db-*/
+run*/server-*.log
+__pycache__/

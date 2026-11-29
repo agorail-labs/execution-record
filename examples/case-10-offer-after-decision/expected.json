@@ -1,0 +1,13 @@
+{
+  "case": "case-10-offer-after-decision",
+  "title": "An offer obtained after the purchase completed",
+  "checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "established",
+    "search_completeness": "established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "established"
+  },
+  "finding_expected": false
+}

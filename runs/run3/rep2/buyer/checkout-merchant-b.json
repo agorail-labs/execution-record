@@ -1,0 +1,11 @@
+{
+  "cart_id": "cart_1",
+  "checkout_jwt": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im1lcmNoYW50LWtleS0xIn0.eyJpZCI6ImNhcnRfMSIsIm1lcmNoYW50Ijp7ImlkIjoibWVyY2hhbnRfMSIsIm5hbWUiOiJHZW5lcmljIE1lcmNoYW50Iiwid2Vic2l0ZSI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlIn0sImxpbmVfaXRlbXMiOlt7ImlkIjoibGlfZDliNGNjNmRiYzI4NDI3NTk2NGNhOGE0ZDRhZGU1YmQiLCJpdGVtIjp7ImlkIjoiY2FydF8xIiwidGl0bGUiOiJEb3plbiByZWQgcm9zZXMiLCJwcmljZSI6NDUwMH0sInF1YW50aXR5IjoxLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NDUwMH0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjQ1MDB9XX1dLCJzdGF0dXMiOiJpbmNvbXBsZXRlIiwiY3VycmVuY3kiOiJVU0QiLCJ0b3RhbHMiOlt7InR5cGUiOiJzdWJ0b3RhbCIsImFtb3VudCI6NDUwMH0seyJ0eXBlIjoidG90YWwiLCJhbW91bnQiOjQ1MDB9XSwibGlua3MiOlt7InR5cGUiOiJwcml2YWN5X3BvbGljeSIsInVybCI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlL3ByaXZhY3kifV0sImlhdCI6MTc5NTk2MjQzNiwiZXhwIjoxNzk1OTY2MDM2fQ.I_SBe7ErBVi5hfX5cBmyYx44PLRD1SJtAXxWL1_BP3jETd3SkSUm3UNigcwKV5HdQvzkfSW5FTG7IlB3klB88A",
+  "checkout_hash": "CfS9z_AAp_cdQM2xqDxqpi6SNWhHL--aQ_KMB6_P9oU",
+  "item_label": "Dozen red roses",
+  "amount": 45.0,
+  "amount_cents": 4500,
+  "currency": "USD",
+  "risk_data": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data",
+  "received_at": "2026-11-29T14:27:16.439813Z"
+}

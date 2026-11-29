@@ -1,0 +1,11 @@
+{
+  "note": "Auditor trust input for run 3: each merchant's public key, taken from the public half of the signing key the merchant itself generated and persisted at its configured key path. Resolved by the auditor, NOT carried in the record.",
+  "merchants": {
+    "merchant-a": {
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmC2IotzgmnVMUL0m8lZ2zK0qM+Yu\ndZu/hpnvvdi5XOfWnQq1snvrMp6LCOci1F9tcJCxTSdFoZU42EjIOHhR2Q==\n-----END PUBLIC KEY-----\n"
+    },
+    "merchant-b": {
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9FSXAsJx9ntvmRKAMbvq+N3PyK7b\nJCB/CoNQjXb7U4vYhP1y8f83/1g6vBn7k2b3oost7SU41Sg1GuB36iXFcQ==\n-----END PUBLIC KEY-----\n"
+    }
+  }
+}

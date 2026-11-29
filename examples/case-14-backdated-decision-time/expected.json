@@ -1,0 +1,13 @@
+{
+  "case": "case-14-backdated-decision-time",
+  "title": "A better offer excluded only by a backdated decision time",
+  "checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "contradicted",
+    "search_completeness": "established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "established"
+  },
+  "finding_expected": false
+}

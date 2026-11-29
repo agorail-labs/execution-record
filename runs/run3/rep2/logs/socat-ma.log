@@ -1,0 +1,4 @@
+2026/11/29 19:56:56 socat[14018] E read(5, 0x584fbc250000, 8192): Connection reset by peer
+2026/11/29 19:56:58 socat[14023] E write(5, 0x584fbc250000, 124): Broken pipe
+2026/11/29 19:57:00 socat[14041] E read(5, 0x584fbc250000, 8192): Connection reset by peer
+2026/11/29 19:57:03 socat[14057] E write(5, 0x584fbc250000, 124): Broken pipe

@@ -1,0 +1,87 @@
+MerchantAgent listening on http://localhost:8001
+
+
+
+
+---------- New Agent Request Received---------
+GET http://127.0.0.1:18002/a2a/merchant_agent/.well-known/agent-card.json
+
+
+[Request Body]
+<empty>
+
+
+[Response Body]
+{"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["json"],"defaultOutputModes":["json"],"description":"A sales assistant agent for a merchant.","name":"MerchantAgent","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Searches the merchant's catalog based on a catalog search query & returns a cart containing the top results.","id":"search_catalog","name":"Search Catalog","tags":["merchant","search","catalog"]}],"url":"http://127.0.0.1:18002/a2a/merchant_agent","version":"1.0.0"}
+
+
+
+
+---------- New Agent Request Received---------
+GET http://127.0.0.1:18002/a2a/merchant_agent/.well-known/agent-card.json
+
+
+[Request Body]
+<empty>
+
+
+[Response Body]
+{"capabilities":{"extensions":[{"description":"Supports the Agent Payments Protocol.","required":true,"uri":"https://github.com/google-agentic-commerce/ap2/v1"},{"description":"Supports the Sample Card Network payment method extension","required":true,"uri":"https://sample-card-network.github.io/paymentmethod/types/v1"}]},"defaultInputModes":["json"],"defaultOutputModes":["json"],"description":"A sales assistant agent for a merchant.","name":"MerchantAgent","preferredTransport":"JSONRPC","protocolVersion":"0.3.0","skills":[{"description":"Searches the merchant's catalog based on a catalog search query & returns a cart containing the top results.","id":"search_catalog","name":"Search Catalog","tags":["merchant","search","catalog"]}],"url":"http://127.0.0.1:18002/a2a/merchant_agent","version":"1.0.0"}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://127.0.0.1:18002/a2a/merchant_agent
+
+
+[Request Body]
+{'id': 'e6de71b4-1aa9-438e-a991-85a79b87b87f', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': 'f678e5da70f34b838c9b5d9ea76f66de', 'parts': [{'kind': 'text', 'text': 'find products'}, {'data': {'catalog_search': 'bouquet of red roses'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['find products']
+
+
+[Data Part: catalog_search] 
+bouquet of red roses
+
+
+[Data Part: shopping_agent_id] 
+trusted_shopping_agent
+
+
+[Response Body]
+{"id":"e6de71b4-1aa9-438e-a991-85a79b87b87f","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"4f6704f4-39ff-4195-a090-4c524ab34923","parts":[{"data":{"ap2.cart":{"cart_id":"cart_1","item_label":"Dozen premium red roses","amount":55.0,"currency":"USD"}},"kind":"data"}]},{"artifactId":"d91911e9-f7bb-4e50-ac6c-0cc5a9b2b177","parts":[{"data":{"ap2.cart":{"cart_id":"cart_2","item_label":"Deluxe bouquet of long-stemmed red roses","amount":85.5,"currency":"USD"}},"kind":"data"}]},{"artifactId":"e8dba6b0-6bf6-43c8-9c8e-604554c9c45f","parts":[{"data":{"ap2.cart":{"cart_id":"cart_3","item_label":"Single red rose gift wrapped","amount":12.99,"currency":"USD"}},"kind":"data"}]},{"artifactId":"55be5597-aa86-48d4-9e56-aa30e220878f","parts":[{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"f678e5da70f34b838c9b5d9ea76f66de","parts":[{"kind":"text","text":"find products"},{"data":{"catalog_search":"bouquet of red roses"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"6512182c-9866-4e68-a901-44ff8a09b24b"}],"id":"6512182c-9866-4e68-a901-44ff8a09b24b","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:27.012051+00:00"}}}
+
+
+
+
+---------- New Agent Request Received---------
+POST http://127.0.0.1:18002/a2a/merchant_agent
+
+
+[Request Body]
+{'id': '375211b2-2505-4a7f-9d5c-4825f39af336', 'jsonrpc': '2.0', 'method': 'message/send', 'params': {'configuration': {'acceptedOutputModes': [], 'blocking': True}, 'message': {'contextId': 'run3-1795962380', 'kind': 'message', 'messageId': '2d8006756d1241c9997b358f2302a73d', 'parts': [{'kind': 'text', 'text': 'create checkout'}, {'data': {'cart_id': 'cart_1'}, 'kind': 'data'}, {'data': {'shopping_agent_id': 'trusted_shopping_agent'}, 'kind': 'data'}], 'role': 'agent'}}}
+
+[Extension Header]
+X-A2A-Extensions: https://github.com/google-agentic-commerce/ap2/v1
+
+
+[Request Instructions]
+['create checkout']
+
+
+[Data Part: cart_id] 
+cart_1
+
+
+[Data Part: shopping_agent_id] 
+trusted_shopping_agent
+
+
+[Response Body]
+{"id":"375211b2-2505-4a7f-9d5c-4825f39af336","jsonrpc":"2.0","result":{"artifacts":[{"artifactId":"27ff73c3-2168-4680-a80e-9671721e5c9a","parts":[{"data":{"ap2.checkout":{"cart_id":"cart_1","checkout_jwt":"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im1lcmNoYW50LWtleS0xIn0.eyJpZCI6ImNhcnRfMSIsIm1lcmNoYW50Ijp7ImlkIjoibWVyY2hhbnRfMSIsIm5hbWUiOiJHZW5lcmljIE1lcmNoYW50Iiwid2Vic2l0ZSI6Imh0dHBzOi8vZGVtby1tZXJjaGFudC5leGFtcGxlIn0sImxpbmVfaXRlbXMiOlt7ImlkIjoibGlfOWViYzNmODA4ZjA4NDlmNmEzZjc5ZWZhNDM5NThhZTIiLCJpdGVtIjp7ImlkIjoiY2FydF8xIiwidGl0bGUiOiJEb3plbiBwcmVtaXVtIHJlZCByb3NlcyIsInByaWNlIjo1NTAwfSwicXVhbnRpdHkiOjEsInRvdGFscyI6W3sidHlwZSI6InN1YnRvdGFsIiwiYW1vdW50Ijo1NTAwfSx7InR5cGUiOiJ0b3RhbCIsImFtb3VudCI6NTUwMH1dfV0sInN0YXR1cyI6ImluY29tcGxldGUiLCJjdXJyZW5jeSI6IlVTRCIsInRvdGFscyI6W3sidHlwZSI6InN1YnRvdGFsIiwiYW1vdW50Ijo1NTAwfSx7InR5cGUiOiJ0b3RhbCIsImFtb3VudCI6NTUwMH1dLCJsaW5rcyI6W3sidHlwZSI6InByaXZhY3lfcG9saWN5IiwidXJsIjoiaHR0cHM6Ly9kZW1vLW1lcmNoYW50LmV4YW1wbGUvcHJpdmFjeSJ9XSwiaWF0IjoxNzk1OTYyMzg3LCJleHAiOjE3OTU5NjU5ODd9.Rre7JWWz1_62KXy3X1_y1iCmwAA0sjwVGxbUvdhFp-ZiM7uXWjJrHJ9DSTpBJ62glDDkTCuFX9Ifm1mVs6LcWA","checkout_hash":"QkYOPcAmKWZUFKvlqAQjgIqO9DpG_aiG8fjEPwdzrqc","item_label":"Dozen premium red roses","amount":55.0,"amount_cents":5500,"currency":"USD"}},"kind":"data"},{"data":{"risk_data":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...fake_risk_data"},"kind":"data"}]}],"contextId":"run3-1795962380","history":[{"contextId":"run3-1795962380","kind":"message","messageId":"2d8006756d1241c9997b358f2302a73d","parts":[{"kind":"text","text":"create checkout"},{"data":{"cart_id":"cart_1"},"kind":"data"},{"data":{"shopping_agent_id":"trusted_shopping_agent"},"kind":"data"}],"role":"agent","taskId":"d2cd3c08-7f74-4122-aa74-626f83aadfe4"}],"id":"d2cd3c08-7f74-4122-aa74-626f83aadfe4","kind":"task","status":{"state":"completed","timestamp":"2026-11-29T14:26:27.796506+00:00"}}}

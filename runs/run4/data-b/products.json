@@ -1,0 +1,13 @@
+{
+ "currency": "usd",
+ "products": [
+  {
+   "id": "bouquet_roses",
+   "title": "Bouquet of red roses (one dozen)",
+   "description": "One dozen red roses.",
+   "url": "https://example.com/products/bouquet_roses",
+   "price": 3000,
+   "available": true
+  }
+ ]
+}

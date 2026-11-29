@@ -1,0 +1,42 @@
+{
+ "currency": "usd",
+ "cartTtlSeconds": 3600,
+ "catalog": {
+  "type": "bundled",
+  "path": "/home/hatch/workspace/execution-record/runs/run4/data-b/products.json",
+  "cacheTtlSeconds": 300
+ },
+ "storage": {
+  "type": "sqlite"
+ },
+ "tax": {
+  "enabled": false
+ },
+ "successUrl": "https://example.com/checkout/success",
+ "cancelUrl": "https://example.com/checkout/cancel",
+ "orderWebhookUrl": "http://127.0.0.1:8381/hook",
+ "permalinkBase": "http://127.0.0.1:8381/orders",
+ "acp": {
+  "requireSignature": false
+ },
+ "links": [
+  {
+   "type": "terms_of_use",
+   "url": "https://example.com/terms"
+  }
+ ],
+ "feed": {
+  "brand": "Simulated Florist",
+  "seller_name": "Simulated Florist",
+  "seller_url": "https://example.com",
+  "store_country": "US",
+  "target_countries": [
+   "US"
+  ],
+  "is_eligible_search": true,
+  "is_eligible_checkout": true,
+  "seller_tos": "https://example.com/terms",
+  "seller_privacy_policy": "https://example.com/privacy",
+  "productUrlBase": "https://example.com/products"
+ }
+}

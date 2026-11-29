@@ -1,0 +1,18 @@
+{
+  "note": "Auditor trust input for run 2b: the chosen business's signing keys as published in its discovery profile, captured from the same server instance that signed the webhook (the sample key is ephemeral per startup). Resolved by the auditor, NOT carried in the record.",
+  "merchants": {
+    "http://127.0.0.1:8183": {
+      "jwks": [
+        {
+          "kid": "PkyVhueckTN1i8va-aVoqTUTEwojx4i41xnnDPlPNQ8",
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "J9KJA33Z2u5wvipE33z4QT_6N1vewNLKVc8v6dvUJOc",
+          "y": "kut2HQfBZzHohhcxLQ3ZBZ8E_7EkNYxzzrO_rJenqyc",
+          "use": "sig",
+          "alg": "ES256"
+        }
+      ]
+    }
+  }
+}

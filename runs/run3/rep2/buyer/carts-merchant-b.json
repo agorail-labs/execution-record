@@ -1,0 +1,20 @@
+[
+  {
+    "cart_id": "cart_1",
+    "item_label": "Dozen red roses",
+    "amount": 45.0,
+    "currency": "USD"
+  },
+  {
+    "cart_id": "cart_2",
+    "item_label": "Premium long-stemmed red roses bouquet",
+    "amount": 75.5,
+    "currency": "USD"
+  },
+  {
+    "cart_id": "cart_3",
+    "item_label": "Luxury bouquet of two dozen red roses",
+    "amount": 120.0,
+    "currency": "USD"
+  }
+]

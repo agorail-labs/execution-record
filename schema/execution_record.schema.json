@@ -1,0 +1,518 @@
+{
+ "$defs": {
+  "money": {
+   "additionalProperties": false,
+   "properties": {
+    "amount_minor": {
+     "type": "integer"
+    },
+    "components": {
+     "additionalProperties": false,
+     "properties": {
+      "fees": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "shipping": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "tax": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      }
+     },
+     "type": "object"
+    },
+    "currency": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "amount_minor",
+    "currency"
+   ],
+   "type": "object"
+  },
+  "offer": {
+   "additionalProperties": false,
+   "not": {
+    "required": [
+     "evidence_level"
+    ]
+   },
+   "properties": {
+    "attestation": {
+     "oneOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "kind": {
+         "const": "none"
+        }
+       },
+       "required": [
+        "kind"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "algorithm": {
+         "const": "Ed25519"
+        },
+        "kind": {
+         "const": "merchant_signature"
+        },
+        "public_key_pem": {
+         "type": "string"
+        },
+        "signature_b64": {
+         "type": "string"
+        },
+        "simulated": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "kind",
+        "algorithm",
+        "public_key_pem",
+        "signature_b64"
+       ],
+       "type": "object"
+      }
+     ]
+    },
+    "delivery_promise_days": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "The delivery promise in days, or null when the offer object states none (as a UCP checkout does: it names a fulfillment option, not a day count). Null is recorded, never invented."
+    },
+    "item_identity": {
+     "type": "string"
+    },
+    "merchant_id": {
+     "type": "string"
+    },
+    "obtained_at": {
+     "format": "date-time",
+     "type": "string"
+    },
+    "offer_id": {
+     "type": "string"
+    },
+    "source_id": {
+     "type": "string"
+    },
+    "total_cost": {
+     "$ref": "#/$defs/money"
+    },
+    "valid_until": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "When the offer stops being valid, or null when the offer object states no expiry (the UCP reference server's checkout states none). Null is recorded, never invented."
+    }
+   },
+   "required": [
+    "offer_id",
+    "source_id",
+    "merchant_id",
+    "item_identity",
+    "total_cost",
+    "delivery_promise_days",
+    "obtained_at",
+    "valid_until",
+    "attestation"
+   ],
+   "type": "object"
+  }
+ },
+ "$id": "https://example.invalid/agorail-labs/execution-record/0.1 (placeholder, unpublished)",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "description": "Execution Record, draft v0.1. NOTE: there is deliberately no evidence_level field anywhere in this schema. Levels are computed by the checker from what it can verify, never declared by the record.",
+ "properties": {
+  "agent_id": {
+   "type": "string"
+  },
+  "choice": {
+   "additionalProperties": false,
+   "properties": {
+    "chosen_offer_id": {
+     "type": "string"
+    },
+    "decided_at": {
+     "format": "date-time",
+     "type": "string"
+    },
+    "decided_by": {
+     "type": "string"
+    },
+    "stated_reason": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "chosen_offer_id",
+    "stated_reason",
+    "decided_at",
+    "decided_by"
+   ],
+   "type": "object"
+  },
+  "instruction": {
+   "additionalProperties": false,
+   "properties": {
+    "constraints": {
+     "additionalProperties": false,
+     "properties": {
+      "max_total": {
+       "$ref": "#/$defs/money"
+      }
+     },
+     "type": "object"
+    },
+    "issued_at": {
+     "format": "date-time",
+     "type": "string"
+    },
+    "issued_by": {
+     "type": "string"
+    },
+    "priorities": {
+     "description": "The buyer's stated order of priorities, applied in order. Explicitly null when none was stated; never defaulted.",
+     "items": {
+      "enum": [
+       "total_cost",
+       "delivery_promise"
+      ],
+      "type": "string"
+     },
+     "type": [
+      "array",
+      "null"
+     ]
+    },
+    "text": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "text",
+    "priorities",
+    "issued_at",
+    "issued_by"
+   ],
+   "type": "object"
+  },
+  "interests": {
+   "additionalProperties": false,
+   "properties": {
+    "payments_from_sources": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "amount_or_description": {
+        "type": "string"
+       },
+       "from_source_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from_source_id",
+       "amount_or_description"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "price_used_buyer_data": {
+     "description": "Whether the chosen price was set using the buyer's data. 'unknown' is a statement.",
+     "enum": [
+      true,
+      false,
+      "unknown"
+     ]
+    }
+   },
+   "required": [
+    "payments_from_sources"
+   ],
+   "type": "object"
+  },
+  "offer_set_commitment": {
+   "description": "A commitment digest over BOTH the offer cores and the sources_consulted entries (source_id, consulted_at, outcome), lodged with a party other than the agent. Evidences the committed level only if the digest recomputes over the recorded offers and consultation entries at or before lodged_at, and lodged_at precedes the transaction completion time in outcome.completed_at.",
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "additionalProperties": false,
+     "properties": {
+      "digest_hex": {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      "lodged_at": {
+       "format": "date-time",
+       "type": "string"
+      },
+      "lodged_with": {
+       "type": "string"
+      },
+      "simulated": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "digest_hex",
+      "lodged_with",
+      "lodged_at"
+     ],
+     "type": "object"
+    }
+   ]
+  },
+  "offers": {
+   "items": {
+    "$ref": "#/$defs/offer"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "outcome": {
+   "additionalProperties": false,
+   "properties": {
+    "amount_paid": {
+     "$ref": "#/$defs/money"
+    },
+    "attestation": {
+     "description": "Merchant-signed outcome artifact over the outcome core (order_ref, amount_paid, completed_at). The committed level and the paid-as-quoted check require it to verify; it may be absent, in which case both are unavailable.",
+     "oneOf": [
+      {
+       "additionalProperties": false,
+       "properties": {
+        "kind": {
+         "const": "none"
+        }
+       },
+       "required": [
+        "kind"
+       ],
+       "type": "object"
+      },
+      {
+       "additionalProperties": false,
+       "properties": {
+        "algorithm": {
+         "const": "Ed25519"
+        },
+        "kind": {
+         "const": "merchant_signature"
+        },
+        "public_key_pem": {
+         "type": "string"
+        },
+        "signature_b64": {
+         "type": "string"
+        },
+        "simulated": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "kind",
+        "algorithm",
+        "public_key_pem",
+        "signature_b64"
+       ],
+       "type": "object"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "kind": {
+         "const": "signed_order_webhook"
+        },
+        "simulated": {
+         "type": "boolean"
+        },
+        "webhook_url": {
+         "type": "string"
+        },
+        "method": {
+         "const": "POST"
+        },
+        "headers": {
+         "type": "object"
+        },
+        "body_raw": {
+         "type": "string"
+        },
+        "business_jwk": {
+         "type": "object"
+        }
+       },
+       "required": [
+        "kind",
+        "webhook_url",
+        "headers",
+        "body_raw",
+        "business_jwk"
+       ]
+      }
+     ]
+    },
+    "completed_at": {
+     "format": "date-time",
+     "type": "string"
+    },
+    "order_ref": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "amount_paid",
+    "order_ref",
+    "completed_at"
+   ],
+   "type": "object"
+  },
+  "record_id": {
+   "type": "string"
+  },
+  "retrieval": {
+   "additionalProperties": false,
+   "description": "Third-party retrieval is a fact about the record. It is not part of any evidence level.",
+   "properties": {
+    "record_location": {
+     "type": "string"
+    },
+    "retention_until": {
+     "format": "date-time",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "third_party": {
+     "additionalProperties": false,
+     "properties": {
+      "method": {
+       "type": "string"
+      },
+      "retrievable": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "retrievable",
+      "method"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "record_location",
+    "third_party"
+   ],
+   "type": "object"
+  },
+  "search": {
+   "additionalProperties": false,
+   "properties": {
+    "policy": {
+     "additionalProperties": false,
+     "properties": {
+      "policy_id": {
+       "type": "string"
+      },
+      "policy_version": {
+       "type": "string"
+      },
+      "sources": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      }
+     },
+     "required": [
+      "policy_id",
+      "policy_version",
+      "sources"
+     ],
+     "type": "object"
+    },
+    "sources_consulted": {
+     "items": {
+      "additionalProperties": false,
+      "properties": {
+       "consulted_at": {
+        "format": "date-time",
+        "type": "string"
+       },
+       "outcome": {
+        "enum": [
+         "offer_obtained",
+         "no_offer",
+         "unreachable"
+        ],
+        "type": "string"
+       },
+       "source_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "source_id",
+       "consulted_at",
+       "outcome"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "policy",
+    "sources_consulted"
+   ],
+   "type": "object"
+  }
+ },
+ "required": [
+  "record_id",
+  "agent_id",
+  "instruction",
+  "search",
+  "offers",
+  "choice",
+  "interests",
+  "outcome",
+  "retrieval"
+ ],
+ "title": "ExecutionRecord",
+ "type": "object"
+}

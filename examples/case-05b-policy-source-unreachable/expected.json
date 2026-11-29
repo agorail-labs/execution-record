@@ -1,0 +1,13 @@
+{
+  "case": "case-05b-policy-source-unreachable",
+  "title": "A policy source recorded as unreachable",
+  "checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "established",
+    "search_completeness": "established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "established"
+  },
+  "finding_expected": false
+}

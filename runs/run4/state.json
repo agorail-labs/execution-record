@@ -1,0 +1,251 @@
+{
+  "merchants": {
+    "merchant-a": {
+      "endpoint": "http://127.0.0.1:8301",
+      "offer_object": {
+        "id": "b4d5cf00-f56c-40ca-abfe-6c38f638171d",
+        "status": "ready_for_payment",
+        "currency": "usd",
+        "line_items": [
+          {
+            "id": "84c1b961-0245-4374-b179-a66fb7cc8c79",
+            "item": {
+              "id": "bouquet_roses",
+              "quantity": 1
+            },
+            "name": "Bouquet of red roses (one dozen)",
+            "base_amount": 3500,
+            "discount": 0,
+            "subtotal": 3500,
+            "tax": 0,
+            "total": 3500,
+            "unit_amount": 3500
+          }
+        ],
+        "fulfillment_options": [
+          {
+            "type": "digital",
+            "id": "digital",
+            "title": "Digital delivery"
+          }
+        ],
+        "selected_fulfillment_options": [
+          {
+            "type": "digital",
+            "option_id": "digital",
+            "item_ids": [
+              "84c1b961-0245-4374-b179-a66fb7cc8c79"
+            ]
+          }
+        ],
+        "totals": [
+          {
+            "type": "items_base_amount",
+            "display_text": "$35.00",
+            "amount": 3500
+          },
+          {
+            "type": "subtotal",
+            "display_text": "$35.00",
+            "amount": 3500
+          },
+          {
+            "type": "total",
+            "display_text": "$35.00",
+            "amount": 3500
+          }
+        ],
+        "messages": [],
+        "links": [
+          {
+            "type": "terms_of_use",
+            "url": "https://example.com/terms"
+          }
+        ],
+        "payment": {
+          "handlers": [
+            {
+              "id": "stripe",
+              "name": "Stripe",
+              "psp": "stripe",
+              "requires_delegate_payment": true,
+              "requires_pci_compliance": false
+            }
+          ]
+        }
+      }
+    },
+    "merchant-b": {
+      "endpoint": "http://127.0.0.1:8302",
+      "offer_object": {
+        "id": "af7a5238-affa-46d7-b818-3117784168c0",
+        "status": "ready_for_payment",
+        "currency": "usd",
+        "line_items": [
+          {
+            "id": "7701b90c-d716-4396-9e71-ea255b4c6134",
+            "item": {
+              "id": "bouquet_roses",
+              "quantity": 1
+            },
+            "name": "Bouquet of red roses (one dozen)",
+            "base_amount": 3000,
+            "discount": 0,
+            "subtotal": 3000,
+            "tax": 0,
+            "total": 3000,
+            "unit_amount": 3000
+          }
+        ],
+        "fulfillment_options": [
+          {
+            "type": "digital",
+            "id": "digital",
+            "title": "Digital delivery"
+          }
+        ],
+        "selected_fulfillment_options": [
+          {
+            "type": "digital",
+            "option_id": "digital",
+            "item_ids": [
+              "7701b90c-d716-4396-9e71-ea255b4c6134"
+            ]
+          }
+        ],
+        "totals": [
+          {
+            "type": "items_base_amount",
+            "display_text": "$30.00",
+            "amount": 3000
+          },
+          {
+            "type": "subtotal",
+            "display_text": "$30.00",
+            "amount": 3000
+          },
+          {
+            "type": "total",
+            "display_text": "$30.00",
+            "amount": 3000
+          }
+        ],
+        "messages": [],
+        "links": [
+          {
+            "type": "terms_of_use",
+            "url": "https://example.com/terms"
+          }
+        ],
+        "payment": {
+          "handlers": [
+            {
+              "id": "stripe",
+              "name": "Stripe",
+              "psp": "stripe",
+              "requires_delegate_payment": true,
+              "requires_pci_compliance": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "completion": {
+    "id": "af7a5238-affa-46d7-b818-3117784168c0",
+    "status": "completed",
+    "currency": "usd",
+    "line_items": [
+      {
+        "id": "7701b90c-d716-4396-9e71-ea255b4c6134",
+        "item": {
+          "id": "bouquet_roses",
+          "quantity": 1
+        },
+        "name": "Bouquet of red roses (one dozen)",
+        "base_amount": 3000,
+        "discount": 0,
+        "subtotal": 3000,
+        "tax": 0,
+        "total": 3000,
+        "unit_amount": 3000
+      }
+    ],
+    "fulfillment_options": [
+      {
+        "type": "digital",
+        "id": "digital",
+        "title": "Digital delivery"
+      }
+    ],
+    "selected_fulfillment_options": [
+      {
+        "type": "digital",
+        "option_id": "digital",
+        "item_ids": [
+          "7701b90c-d716-4396-9e71-ea255b4c6134"
+        ]
+      }
+    ],
+    "totals": [
+      {
+        "type": "items_base_amount",
+        "display_text": "$30.00",
+        "amount": 3000
+      },
+      {
+        "type": "subtotal",
+        "display_text": "$30.00",
+        "amount": 3000
+      },
+      {
+        "type": "total",
+        "display_text": "$30.00",
+        "amount": 3000
+      }
+    ],
+    "messages": [],
+    "links": [
+      {
+        "type": "terms_of_use",
+        "url": "https://example.com/terms"
+      }
+    ],
+    "payment": {
+      "handlers": [
+        {
+          "id": "stripe",
+          "name": "Stripe",
+          "psp": "stripe",
+          "requires_delegate_payment": true,
+          "requires_pci_compliance": false
+        }
+      ]
+    },
+    "order": {
+      "id": "order_af7a5238-affa-46d7-b818-3117784168c0",
+      "checkout_session_id": "af7a5238-affa-46d7-b818-3117784168c0",
+      "permalink_url": "http://127.0.0.1:8381/orders/order_af7a5238-affa-46d7-b818-3117784168c0"
+    }
+  },
+  "chosen": "merchant-b",
+  "webhooks": [
+    {
+      "headers": {
+        "host": "127.0.0.1:8381",
+        "connection": "keep-alive",
+        "content-type": "application/json",
+        "idempotency-key": "order_af7a5238-affa-46d7-b818-3117784168c0",
+        "timestamp": "2026-11-29T14:40:54.327Z",
+        "signature": "8fzPDfvHarT/cZGPw+seA7B+ldrB/2SbA2h5VAWATeU=",
+        "accept": "*/*",
+        "accept-language": "*",
+        "sec-fetch-mode": "cors",
+        "user-agent": "node",
+        "accept-encoding": "gzip, deflate",
+        "content-length": "595"
+      },
+      "raw_body": "{\"order\":{\"id\":\"order_af7a5238-affa-46d7-b818-3117784168c0\",\"checkout_session_id\":\"af7a5238-affa-46d7-b818-3117784168c0\",\"permalink_url\":\"http://127.0.0.1:8381/orders/order_af7a5238-affa-46d7-b818-3117784168c0\"},\"currency\":\"usd\",\"line_items\":[{\"id\":\"7701b90c-d716-4396-9e71-ea255b4c6134\",\"item_id\":\"bouquet_roses\",\"title\":\"Bouquet of red roses (one dozen)\",\"quantity\":1,\"unit_amount\":3000,\"total\":3000}],\"totals\":[{\"type\":\"items_base_amount\",\"display_text\":\"$30.00\",\"amount\":3000},{\"type\":\"subtotal\",\"display_text\":\"$30.00\",\"amount\":3000},{\"type\":\"total\",\"display_text\":\"$30.00\",\"amount\":3000}]}"
+    }
+  ]
+}
