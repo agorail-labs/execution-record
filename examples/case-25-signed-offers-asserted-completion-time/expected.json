@@ -1,0 +1,15 @@
+{
+  "case": "case-25-signed-offers-asserted-completion-time",
+  "title": "Signed offers, only an asserted completion time",
+  "checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "not_established",
+    "search_completeness": "not_established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "not_established"
+  },
+  "finding_expected": false,
+  "c2_reason_must_include": "no verified reference time is available",
+  "output_must_not_include": "evidenced"
+}

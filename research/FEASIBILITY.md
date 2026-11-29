@@ -80,5 +80,5 @@ record it produces drops into the execution-record checker as a case with
 real objects in place of fixtures.
 
 Status: feasibility answer only. The experiment is not built; building
-it, and any write-up or public release after it, are decisions for the
-project lead, with the usual clearance for agent-commerce work.
+it, and any write-up or public release after it, are the lead's
+decisions, with the usual clearance for agent-commerce work.

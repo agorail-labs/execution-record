@@ -1,4 +1,4 @@
-# Execution Record — release package v0.1.0-experimental.3
+# Execution Record — release package v0.1.0-experimental.4
 
 Contents of this release:
 
@@ -8,11 +8,15 @@ Contents of this release:
 - `schema/execution_record.schema.json` — the JSON Schema.
 - `src/checker.mjs`, `src/cli.mjs` — the reference checker (zero
   dependencies, Node ≥ 20).
-- `examples/` — 27 conformance cases, each with `record.json`,
-  `expected.json`, the auditor's separate `trust.json`, and notes.
+- `scripts/verify-timestamp.mjs` — the verification step that produces
+  the auditor's verified timestamp receipts (`openssl ts -verify`).
+- `research/PROTOCOL-TABLE.md` — the full ten-by-four protocol table.
+- `examples/` — 29 conformance cases, each with `record.json`,
+  `expected.json`, the auditor's separate `trust.json` (committed cases
+  also carry a verified timestamp receipt inside the auditor input), and notes.
   All signatures and outside parties in the fixtures are SIMULATED.
 - `conformance/CONFORMANCE.md` — the case table.
-- `validation/test-output.txt` — the suite output (27/27).
+- `validation/test-output.txt` — the suite output (29/29).
 - `runs/RESULTS.md` — the real-object runs report: UCP runs 1, 2, 2b
   (release set: `run1-v2`, `run2-v2`, `run2b-v3`), AP2 run 3 (three
   repetitions), ACP run 4, with pinned upstream commits and install

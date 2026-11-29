@@ -42,9 +42,9 @@
         "offers[].item_identity",
         "offers[].obtained_at",
         "offers[].valid_until",
-        "reference_time(outside_receipt_time|evidenced_completion_time)"
+        "reference_time(verified_timestamp_receipt_time|signed_webhook_timestamp|signed_outcome_time|none)"
       ],
-      "reason": "no other recorded offer is for the same item and was obtained at or before the reference time (evidenced_completion_time: 2026-11-29T14:27:24Z) and valid at it; a record with one comparable offer cannot pass the comparison. The agent's stated decision time is not used."
+      "reason": "no verified reference time is available: there is no verified timestamp receipt and no merchant-signed outcome carrying a verified time, so the offer comparison cannot be established. The record's stated completion time and the agent's stated decision time do not count as a reference time."
     },
     {
       "check": "search_completeness",
@@ -107,5 +107,15 @@
       "reason": "the amount paid equals the chosen offer's total, but the merchant-signed outcome artifact does not verify (or is absent), so the amount paid rests on the agent's word"
     }
   ],
+  "evidence_checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "not_established",
+    "search_completeness": "not_established",
+    "paid_as_quoted": "not_established"
+  },
+  "statement_checks": {
+    "payments_stated": "established",
+    "price_provenance_stated": "established"
+  },
   "findings": []
 }

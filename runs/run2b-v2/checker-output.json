@@ -4,11 +4,11 @@
   "offer_levels": {
     "5f4716b8-94eb-4999-ad9b-9690b6965db9": {
       "level": "committed",
-      "basis": "offer is inside a commitment (offers + consulted list) lodged with an outside party, receipted before the transaction completed, and the digest recomputes"
+      "basis": "offer is inside a commitment (offers + consulted list) whose digest recomputes and whose verified timestamp receipt time precedes the signed outcome time"
     },
     "674a3683-6abe-487d-9055-bdd86620ccb1": {
       "level": "committed",
-      "basis": "offer is inside a commitment (offers + consulted list) lodged with an outside party, receipted before the transaction completed, and the digest recomputes"
+      "basis": "offer is inside a commitment (offers + consulted list) whose digest recomputes and whose verified timestamp receipt time precedes the signed outcome time"
     }
   },
   "checks": [
@@ -46,7 +46,7 @@
         "offers[].item_identity",
         "offers[].obtained_at",
         "offers[].valid_until",
-        "reference_time(outside_receipt_time|evidenced_completion_time)"
+        "reference_time(verified_timestamp_receipt_time|signed_webhook_timestamp|signed_outcome_time|none)"
       ],
       "reason": "no recorded comparable offer beats the chosen offer under the stated priority order This relied on an unstated delivery promise (recorded as null) for at least one offer: no delivery comparison was possible on that dimension. This relied on an unstated expiry (recorded as null) for at least one offer: the offer states no expiry, so it counts as valid at the reference time."
     },
@@ -63,7 +63,7 @@
       ],
       "reason": "every policy source has a consultation entry, and the consulted list is inside the valid outside commitment (an entry recorded as unreachable counts as consulted and recorded)",
       "consulted_list_standing": "committed",
-      "consulted_list_basis": "digest recomputes over the recorded offers and consulted list; lodged with an outside party; receipt time precedes the transaction's completion time"
+      "consulted_list_basis": "digest recomputes over the recorded offers and consulted list; a verified timestamp receipt for the digest was supplied by the auditor; the verified receipt time precedes the signed outcome time"
     },
     {
       "check": "payments_stated",
@@ -108,8 +108,18 @@
         "offers[].total_cost",
         "choice.chosen_offer_id"
       ],
-      "reason": "the amount paid equals the chosen offer's total, and the merchant-signed outcome artifact covering the order reference, amount paid and completion time verifies"
+      "reason": "the amount paid equals the chosen offer's total, and the merchant-signed outcome artifact covering the order reference, amount paid and signed outcome time verifies"
     }
   ],
+  "evidence_checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "established",
+    "search_completeness": "established",
+    "paid_as_quoted": "established"
+  },
+  "statement_checks": {
+    "payments_stated": "established",
+    "price_provenance_stated": "established"
+  },
   "findings": []
 }

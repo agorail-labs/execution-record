@@ -42,6 +42,12 @@ for (const dir of dirs) {
         `${dir}: finding ${banned} must not fire; got ${JSON.stringify(keys)}`
       );
     }
+    if (expected.output_must_not_include) {
+      assert.ok(
+        !JSON.stringify(result).includes(expected.output_must_not_include),
+        `${dir}: output must not include "${expected.output_must_not_include}"; got: ${JSON.stringify(result)}`
+      );
+    }
     if (expected.c2_reason_must_include) {
       const c2 = result.checks.find((c) => c.check === "best_recorded_offer");
       assert.ok(

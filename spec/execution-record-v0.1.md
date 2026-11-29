@@ -72,17 +72,29 @@ option, not a day count, and states no expiry):
 Beside the offers, the record may carry one `offer_set_commitment`:
 `digest_hex`, `lodged_with`, `lodged_at`. The digest is the SHA-256 of the
 canonical serialisation of **two things together**: the cores of the
-offers obtained at or before `lodged_at`, and the Part 2 consultation
-entries (`source_id`, `consulted_at`, `outcome`) recorded at or before
-`lodged_at`. The commitment covers the consulted list as well as the
-offers because a consultation claim — "we tried that source and it was
+offers obtained at or before the commitment's receipt time, and the Part 2
+consultation entries (`source_id`, `consulted_at`, `outcome`) recorded at
+or before that time. The commitment covers the consulted list as well as
+the offers because a consultation claim — "we tried that source and it was
 down", "it returned no offer" — is as easy to fabricate as an offer, and
-is worth nothing until it is fixed outside the agent. The commitment
-evidences the committed level only if `lodged_with` names a party other
-than the agent and the outside party's receipt time (`lodged_at`)
-precedes the completion time evidenced by the transaction itself
-(Part 6, `completed_at`) — see the limits for why the anchor is the
-completion time and not the decision time.
+is worth nothing until it is fixed outside the agent.
+
+**The commitment's time is never taken from the record.** The record's
+`lodged_at` is the record's own claim, exactly like its stated decision
+time. The time a checker uses is the **verified timestamp receipt time**:
+an auditor-supplied input, separate from the record, produced by a
+verification step that checks the outside party's token over the digest
+(in this reference implementation, `scripts/verify-timestamp.mjs`, which
+runs `openssl ts -verify` over the stored RFC 3161 token and the exact
+canonical bytes whose SHA-256 is the digest, and emits the receipt only
+on `Verification: OK`). The commitment stands only if `lodged_with`
+names a party other than the agent, **a verified timestamp receipt for
+its digest is supplied**, and the verified receipt time precedes the
+signed outcome time (see Part 6 — for the signed-order-webhook form, the
+signed webhook timestamp). Without a verified receipt for the digest,
+the committed level is unavailable, however plausible the record's
+stated `lodged_at` looks. See the limits for why the anchor is the
+signed outcome time and not the decision time.
 
 The **offer core** — the fields a merchant signature or an offer-set
 digest binds — is exactly: `offer_id`, `source_id`, `merchant_id`,
@@ -118,7 +130,7 @@ record states its payments, not a detection of payments in the world.
 |---|---|
 | `amount_paid` | The amount actually paid: `amount_minor`, `currency`. |
 | `order_ref`, `completed_at` | The resulting order or transaction reference and when it completed. |
-| `attestation` | A merchant-signed outcome artifact covering the **outcome core** — exactly `order_ref`, `amount_paid`, `completed_at`. Two forms are accepted: a signature by the merchant of the chosen offer over the outcome core itself, or a business-signed protocol object that covers the same three fields and verifies under the business's key **as resolved by the auditor's trust input** (for UCP: the signed order webhook, whose body is the order and whose signed components include its delivery timestamp; the JWK carried in the record is a hint only). The committed level and the paid-as-quoted check both require an artifact in one of these forms to verify under the trust input: without it, the completion time that anchors the commitment, and the amount paid that is checked against the quote, are only the agent's word. Absent artifact → those checks are not established. Where the artifact carries its own fields (the signed-order-webhook form), those fields must also **agree** with the outcome stated here: an artifact that verifies but records a different order reference, amount or completion time does not support the stated outcome, and the difference is reported as the finding `outcome_differs_from_signed_artifact` — not as a failed signature. |
+| `attestation` | A merchant-signed outcome artifact covering the **outcome core** — exactly `order_ref`, `amount_paid`, `completed_at`. Two forms are accepted: a signature by the merchant of the chosen offer over the outcome core itself, or a business-signed protocol object that covers the same three fields and verifies under the business's key **as resolved by the auditor's trust input** (for UCP: the signed order webhook, whose body is the order and whose signed components include its delivery timestamp — that signed webhook timestamp is the time the checker uses, never the record's stated `completed_at`; the JWK carried in the record is a hint only). The committed level and the paid-as-quoted check both require an artifact in one of these forms to verify under the trust input: without it, the completion time that anchors the commitment, and the amount paid that is checked against the quote, are only the agent's word. Absent artifact → those checks are not established. Where the artifact carries its own fields (the signed-order-webhook form), those fields must also **agree** with the outcome stated here: an artifact that verifies but records a different order reference, amount or completion time does not support the stated outcome, and the difference is reported as the finding `outcome_differs_from_signed_artifact` — not as a failed signature. |
 | `record_location`, `retention_until` | Where the record is retained, and until when, if known. |
 | `third_party.retrievable`, `third_party.method` | Whether a third party can retrieve the record later, and by what method. This is a **separate fact** about the record. It is not part of any evidence level and raises none. |
 
@@ -142,13 +154,16 @@ one. The checker computes a level **per offer** from what it can verify:
   in both of its forms.
 - **Committed** — the offer is inside a commitment (offers and consulted
   list together) that was lodged with a party other than the agent, whose
-  receipt time precedes the transaction's completion time, and whose
-  digest recomputes over the recorded offers and consultation entries —
-  **and** the merchant-signed outcome artifact in Part 6 verifies. The
-  outcome condition is not decoration: the commitment is anchored on the
-  completion time, and an unsigned completion time is the agent's word,
-  so without the artifact the anchor itself is unproven and the committed
-  level is unavailable.
+  **verified timestamp receipt time** precedes the signed outcome time,
+  and whose digest recomputes over the recorded offers and consultation
+  entries — **and** the merchant-signed outcome artifact in Part 6
+  verifies. The receipt is an auditor-supplied input produced by the
+  verification step described in Part 3; the record's own stated
+  `lodged_at` never counts. The outcome condition is not decoration: the
+  commitment is anchored on the signed outcome time, and a completion
+  time the merchant has not signed is the agent's word, so without the
+  artifact the anchor itself is unproven and the committed level is
+  unavailable.
   This is the level that matters most in practice: it fixes the field of
   offers, and what the agent says it tried, before the purchase
   completed, so the agent cannot later edit what it is judged against.
@@ -158,10 +173,15 @@ one. The checker computes a level **per offer** from what it can verify:
 
 ## The checks
 
-Six checks. Each returns `established`, `not_established`, or
-`contradicted`, and each reports the evidence it relied on: the offers
-it relied on, **with their computed levels**, where it relies on
-offers, and in every case the fields it relied on.
+Six checks, in two kinds, and the checker's output reports the two
+kinds **separately**: four **evidence checks** (1 mandate fidelity,
+2 best recorded offer, 3 search completeness, 6 paid as quoted), which
+turn on evidence a checker can verify, and two **statement checks**
+(4 payments stated, 5 price provenance stated), which turn on the
+record stating a fact. Each returns `established`, `not_established`,
+or `contradicted`, and each reports the evidence it relied on: the
+offers it relied on, **with their computed levels**, where it relies
+on offers, and in every case the fields it relied on.
 
 A check returns `established` **only** when the evidence it relies on
 is at the level that check requires. For the checks that rely on
@@ -184,11 +204,17 @@ measure the wrong thing there.
 
 1. **Mandate fidelity.** The chosen offer's total is inside the recorded
    limit. No recorded limit → not established.
-2. **Best recorded offer.** First, the **reference time**: where a valid
-   commitment exists, it is the outside party's receipt time
-   (`lodged_at`); otherwise it is the evidenced completion time
-   (Part 6). The agent's stated decision time is never the reference
-   time. The comparison set is the recorded offers that share the chosen
+2. **Best recorded offer.** First, the **reference time**, which must
+   be verified: where a valid commitment exists, it is the verified
+   timestamp receipt time; otherwise it is the time carried by a
+   merchant-signed outcome — for the signed-order-webhook form, the
+   **signed webhook timestamp**; for the direct-signature form, the
+   completion time inside the signed outcome core. The record's stated
+   completion time (Part 6) is **never** the reference time, and neither
+   is the agent's stated decision time. **With no verified time, the
+   comparison cannot be established**: the verdict is not established,
+   its reason says that no verified reference time is available, and
+   the output does not use the word "evidenced" for such a record. The comparison set is the recorded offers that share the chosen
    offer's item identity, were obtained at or before the reference time,
    and were still valid at the reference time. Offers expired by the
    reference time, or obtained after it, do not count either way. At
@@ -269,9 +295,10 @@ paid-as-quoted check.
   rule that matters — the field of offers must be fixed *before the
   choice* — cannot be anchored on `decided_at`, because only the agent
   knows when it decided and the timestamp is its own assertion. The
-  checker therefore anchors the commitment differently: the outside
-  party's receipt time must precede the **completion time evidenced by
-  the transaction itself** (Part 6). What that proves is narrower than
+  checker therefore anchors the commitment differently: the **verified
+  timestamp receipt time** must precede the **signed outcome time**
+  (Part 6; for the signed-order-webhook form, the signed webhook
+  timestamp). What that proves is narrower than
   the rule wants: the offer set and consulted list were fixed, outside
   the agent, before the purchase completed. It does not prove they were
   fixed before the agent actually decided. An agent that decided early,

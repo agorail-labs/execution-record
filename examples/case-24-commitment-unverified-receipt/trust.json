@@ -1,0 +1,11 @@
+{
+  "simulated": true,
+  "merchants": {
+    "m1": {
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAqjP8W/LsvbvgbHUwHqZ0PpIV3rYId3D5Ft/tn9wwp8k=\n-----END PUBLIC KEY-----\n"
+    },
+    "m2": {
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAarubzxyHrTc1kx8RzEkhYcZbi2L+vthdE8Ed3wJCA0A=\n-----END PUBLIC KEY-----\n"
+    }
+  }
+}

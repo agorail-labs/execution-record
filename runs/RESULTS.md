@@ -6,6 +6,13 @@ on the machine, and every scenario run inside `unshare -rn` — a fresh
 network namespace with loopback only (verified before the runs:
 loopback HTTP 200, external HTTPS unreachable).
 
+**Versions beside these results: the protocol audit behind this work
+read UCP 2026-08-25; the tested server implements UCP 2026-04-08**
+(per its own README and the discovery profile it serves). Where a
+result below turns on a UCP capability, both versions are named with
+it, and the two must not be conflated: a capability specified in
+2026-08-25 is not thereby present in a server implementing 2026-04-08.
+
 ## Installs (hash-audited, pinned)
 
 | Component | Source | Pin |
@@ -100,11 +107,10 @@ under the no-credentials / no-model-calls constraints (the merchant
 agent routes every request through an LLM; evidence kept in
 `run3/PREFLIGHT.md`). The lead then approved model calls for this run
 only, with the key supplied from the stored Gemini credential. The
-sample code never held the raw key: processes received only a
-credential surrogate as `GOOGLE_API_KEY`, never the raw key — the run
-environment's egress infrastructure exchanged the surrogate for the
-real key on requests to the model host. It was the only credential
-value in the run environment.
+sample code never held the raw key: processes received only the
+credential **surrogate** (`hsurr:` value) as `GOOGLE_API_KEY`, which
+the VM's egress proxy swaps for the real key on requests to the model
+host. It was the only credential value in the run environment.
 
 As shipped: AP2 samples at pinned commit
 `e1ea56db72a6385bce3e5c1112b3a56ce60acb43`, dependencies installed from
@@ -253,11 +259,16 @@ Per-repetition results (checker output in `run3/repN/checker-output.json`):
 | paid_as_quoted | not established | not established | not established |
 | Findings | none | none | none |
 
-The best-offer verdict's reason, as printed (rep 1; reps 2–3 identical
-but for the completion time): "no other recorded offer is for the same
-item and was obtained at or before the reference time
-(evidenced_completion_time: 2026-11-29T14:26:36Z) and valid at it; a
-record with one comparable offer cannot pass the comparison." The
+The best-offer verdict's reason, as printed by the current checker
+(rep 1; reps 2–3 identical): "no verified reference time is available:
+there is no verified timestamp receipt and no merchant-signed outcome
+carrying a verified time, so the offer comparison cannot be
+established. The record's stated completion time and the agent's
+stated decision time do not count as a reference time." (Earlier
+releases printed a reason naming an "evidenced completion time" taken
+from the record's own statement — that was the second defect fixed in
+v0.1.0-experimental.4; see the final section. The verdict,
+not established, is unchanged.)The
 search verdict is not established because run 3 lodged no outside
 commitment (no timestamping step was specified for this run); the
 paid-as-quoted verdict is not established because the outcome
@@ -376,14 +387,15 @@ recorded outcome, completion time taken from the signed
 bytes, RFC 9421 signature under the business's published JWK — re-read
 from the signing instance's profile, since the sample's webhook key is
 ephemeral per startup). TSA token verified OK, lodged
-2026-11-29T12:28:41Z; signed completion time 2026-11-29T12:28:47Z.
+2026-11-29T12:28:41Z; signed webhook timestamp 2026-11-29T12:28:47Z.
 
 - Levels: both offers **committed** (run 2: asserted).
-- Verdicts, exactly as printed: mandate_fidelity **established** ·
-  best_recorded_offer **established** · search_completeness
-  **established** · payments_stated **established** ·
-  price_provenance_stated **established** · paid_as_quoted
-  **established**. Findings: none.
+- Verdicts, exactly as printed, in the two kinds the checker now
+  reports separately — evidence checks: mandate_fidelity
+  **established** · best_recorded_offer **established** ·
+  search_completeness **established** · paid_as_quoted
+  **established**; statement checks: payments_stated **established** ·
+  price_provenance_stated **established**. Findings: none.
 - The best-offer verdict's reason carries the new unstated-value note:
   "This relied on an unstated delivery promise (recorded as null)…" —
   the null rules below operating on the real record.
@@ -505,10 +517,9 @@ section — `run2b-v3`** (run2b-v2 is kept as history).
 ## Independent check of v0.1.0-experimental.1, and the fixes (29 Nov)
 
 An independent checker (fresh clone of the tagged release, no shared
-context) verified the conformance suite (24/24). *(History: the
-count at the time.)* It also verified every release
+context) verified the conformance suite (24/24), every release
 record's stored output, the run2b-v2 timestamp token (Verification:
-OK; token 14:47:32Z, five seconds before the signed completion time),
+OK; token 14:47:32Z, five seconds before the signed webhook timestamp),
 and four tamper copies. It reported seven discrepancies. All seven are
 fixed in v0.1.0-experimental.2:
 
@@ -588,3 +599,69 @@ No verdict, evidence level or finding changed in any record; no
 record itself was touched, so the lodged digests still bind the same
 bytes. Supersedes the sentence above recording that only the 1-v2
 and 2-v2 stored outputs were regenerated.
+
+## Outside review, and the two time fixes (30 Nov) — v0.1.0-experimental.4
+
+An outside review found two defects, both about time, both now fixed.
+No model calls were used for the fixes.
+
+1. **The checker took the commitment's time from the record.** The
+   record's stated `lodged_at` decided what the commitment covered and
+   anchored the committed level — the record grading its own claim.
+   **Fix:** the commitment's time now comes only from an
+   **auditor-supplied verified timestamp receipt**, produced by the
+   documented verification step `scripts/verify-timestamp.mjs`, which
+   runs `openssl ts -verify` over the stored token and the exact
+   canonical bytes and emits a receipt only on `Verification: OK`
+   (imprint checked against the SHA-256 of the canonical bytes). The
+   checker is invoked as `node src/cli.mjs record.json [trust.json]
+   [verified-receipts.json]`. **Without a verified receipt for the
+   digest, the committed level is unavailable** (conformance case 24
+   pins this). Receipts were produced by that step for every lodged
+   run — run 2 (receipt time 2026-11-29T11:21:00Z), run 2-v2
+   (14:47:13Z), run 2b (12:28:41Z), run 2b-v2 (14:47:32Z), run 2b-v3
+   (15:39:40Z), each `Verification: OK` — and are stored beside their
+   records as `verified-receipts.json`. (run2-v2 and run2b-v2 also had
+   their canonical bytes stored beside the record as `canonical.bin`,
+   reconstructed from the record with the checker's own
+   canonicalisation; the recomputed digests match the records and the
+   tokens.) Checked **without** its receipts file, run 2b-v3 now falls
+   to asserted with all four evidence checks not established; checked
+   **with** it, run 2b-v3's result is unchanged: both offers committed,
+   all six checks established, no findings.
+2. **The reference time was not verified.** Where no commitment stood,
+   the comparison fell back to the record's stated completion time
+   (printed as `evidenced_completion_time`). **Fix:** the reference
+   time is now the verified timestamp receipt time, or the time
+   carried by a merchant-signed outcome — for the signed-order-webhook
+   form, the **signed webhook timestamp** (that is what the webhook's
+   time is now called in outputs and documents, not the completion
+   time). The record's stated completion time is never the reference
+   time. With no verified time, the offer comparison cannot be
+   established: the verdict's reason says no verified reference time
+   is available, and the output does not use the word 'evidenced'
+   (conformance case 25 pins this: attested offers, only an asserted
+   completion time).
+
+Also in this release: the checker output and the documents report the
+**four evidence checks and the two statement checks separately**
+(`evidence_checks` / `statement_checks` in the output); the **full
+ten-by-four protocol table** is added at
+`research/PROTOCOL-TABLE.md` (ten retained facts × AP2, ACP, UCP,
+x402, with the sentence or field relied on for every cell); and the
+versions note stands beside the results at the head of this document
+— **the audit read UCP 2026-08-25; the tested server implements
+2026-04-08**.
+
+Effect of the rerun: conformance **29 cases, all passing** (24 and 25
+added; case 20's best-offer verdict changed from established to not
+established — its comparison had rested on the stated completion
+time, which is defect 2 in a fixture). Every release record was
+re-run with the fixed checker and its auditor inputs: **no verdict,
+offer level or finding changed in any run** — only the
+best-offer reasons in the uncommitted runs (now the no-verified-time
+reason), the reference-time field names, and the new check groups.
+The four tamper copies from the independent check were re-run against
+run 2b-v3 with its verified receipts supplied: T1 and T3 behave as
+before, T2 as before, and T4's output is still byte-identical to the
+baseline.

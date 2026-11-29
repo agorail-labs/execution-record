@@ -1,0 +1,11 @@
+{
+  "verified_timestamp_receipts": [
+    {
+      "digest_hex": "ce7a694963003ad9ea50482e3291a905f378cae8ba2b357e292eafe76e57f588",
+      "receipt_time": "2026-11-29T14:47:13Z",
+      "lodged_with": "FreeTSA (freetsa.org, RFC 3161)",
+      "verification": "openssl ts -verify -data canonical.bin -in tsa-token.tsr -CAfile freetsa-cacert.pem -untrusted freetsa-tsa.crt -> Verification: OK; message imprint equals SHA-256 of canonical.bin",
+      "token_serial": "0x0AD105B0"
+    }
+  ]
+}

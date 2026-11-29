@@ -3,7 +3,7 @@
   "title": "Merchant-signed protocol JWT offers (AP2 form)",
   "checks": {
     "mandate_fidelity": "established",
-    "best_recorded_offer": "established",
+    "best_recorded_offer": "not_established",
     "search_completeness": "not_established",
     "payments_stated": "established",
     "price_provenance_stated": "established",

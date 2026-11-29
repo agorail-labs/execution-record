@@ -1,15 +1,19 @@
 // Execution Record checker, draft v0.1 (reference implementation).
 //
-// Six checks, each returning established / not established / contradicted,
-// plus reported findings (not verdicts). Evidence levels are COMPUTED by
+// Six checks — four evidence checks and two statement checks, reported
+// separately in the output — each returning established / not
+// established / contradicted, plus reported findings (not verdicts).
+// Evidence levels are COMPUTED by
 // this checker per offer and are never read from the record:
 //
 //   attested  - the merchant's signature over the offer verifies.
 //   committed - the offer is inside an offer-set digest that was lodged
-//               with a party other than the agent, receipted before the
-//               transaction's completion time (the reference-time anchor
-//               defined below), and the digest recomputes over the
-//               recorded offers.
+//               with a party other than the agent, whose VERIFIED
+//               timestamp receipt time (an auditor-supplied input,
+//               produced by scripts/verify-timestamp.mjs — never the
+//               record's stated lodged_at) precedes the signed outcome
+//               time, and the digest recomputes over the recorded
+//               offers.
 //   asserted  - everything else. Artifacts held only by the agent count
 //               as asserted: the party being judged cannot vouch for
 //               itself.
@@ -71,8 +75,8 @@ export function commitmentDigest(offers, consultedEntries) {
 
 // The outcome core: exactly the fields the merchant's outcome signature
 // in Part 6 binds — order reference, amount paid, completion time. The
-// completion time anchors the commitment (below), so it must be evidenced
-// by the merchant, not merely stated by the agent.
+// signed outcome time anchors the commitment (below), so it must be
+// carried by the merchant's signature, not merely stated by the agent.
 export function outcomeCore(outcome) {
   return {
     order_ref: outcome.order_ref,
@@ -277,39 +281,79 @@ function webhookSignatureBase(att) {
   }
 }
 
-// Standing of the record's outside commitment. The outside party's
-// receipt time (lodged_at) is compared with the completion time evidenced
-// by the transaction itself (outcome.completed_at) — NOT with the
-// agent's own stated decision time, which only the agent knows. The gap
-// this leaves is stated in the specification's limits. The committed
-// level additionally requires the merchant-signed outcome artifact to
-// verify: without it, the completion time anchoring everything is itself
-// only the agent's word.
+// The time carried by a merchant-signed outcome, when the artifact
+// verifies under the auditor's trust input and its own fields agree
+// with the outcome the record states. For the signed-order-webhook
+// form this time is the signed webhook timestamp (the webhook-timestamp
+// component covered by the RFC 9421 signature) — it is NOT the record's
+// stated completion time, and outputs name it accordingly. For the
+// direct merchant-signature form, the completion time is inside the
+// signed outcome core, so the signed time is that time. Returns null
+// when no signed outcome time can be verified.
+export function signedOutcomeTime(record, trust) {
+  if (!outcomeAttested(record, trust)) return null;
+  const att = record.outcome?.attestation;
+  if (att?.kind === "signed_order_webhook") {
+    const f = webhookArtifactFields(att);
+    return f ? { at: f.completed_at, kind: "signed_webhook_timestamp" } : null;
+  }
+  if (att?.kind === "merchant_signature") {
+    return record.outcome?.completed_at ? { at: record.outcome.completed_at, kind: "signed_outcome_time" } : null;
+  }
+  return null;
+}
+
+// Verified timestamp receipts are an AUDITOR-supplied input, produced
+// by a verification step outside the checker (scripts/verify-timestamp.mjs
+// runs `openssl ts -verify` over the stored token and canonical bytes
+// and emits the receipt). The checker never takes a commitment's time
+// from the record: the record's stated lodged_at is a claim, and only a
+// verified receipt for the record's digest gives the commitment a time.
+export function verifiedTimestampReceipt(record, trust) {
+  const digest = record.offer_set_commitment?.digest_hex;
+  if (!digest) return null;
+  const receipts = trust?.verified_timestamp_receipts || trust?.timestamp_receipts || [];
+  return receipts.find((r) => r && r.digest_hex === digest && (r.receipt_time || r.verified_at)) || null;
+}
+
+// Standing of the record's outside commitment. Two verified times are
+// compared, neither of them taken from the record's own statements:
+// the verified timestamp receipt time (auditor-supplied, see
+// verifiedTimestampReceipt) and the signed outcome time (for the
+// webhook form, the signed webhook timestamp). The agent's stated
+// decision time and stated completion time are never used as anchors.
+// The gap this leaves is stated in the specification's limits.
 export function commitmentStanding(record, trust) {
   const c = record.offer_set_commitment;
-  if (!c || !c.digest_hex || !c.lodged_with || !c.lodged_at) {
+  if (!c || !c.digest_hex || !c.lodged_with) {
     return { valid: false, basis: "no outside commitment is recorded" };
   }
-  if (!outcomeAttested(record, trust)) {
-    return { valid: false, basis: "the merchant-signed outcome artifact does not verify under the auditor's trust input (or is absent), so the completion time anchoring the commitment is only the agent's word and the committed level is unavailable" };
+  const receipt = verifiedTimestampReceipt(record, trust);
+  if (!receipt) {
+    return { valid: false, basis: "no verified timestamp receipt for the commitment digest was supplied by the auditor: the commitment's time is not taken from the record, so the committed level is unavailable" };
+  }
+  const receiptTime = receipt.receipt_time || receipt.verified_at;
+  const signedTime = signedOutcomeTime(record, trust);
+  if (!signedTime) {
+    return { valid: false, basis: "the merchant-signed outcome artifact does not verify under the auditor's trust input (or is absent), so there is no signed outcome time to anchor the commitment against and the committed level is unavailable" };
   }
   if (c.lodged_with === record.agent_id) {
     return { valid: false, basis: "the commitment was lodged with the agent itself" };
   }
-  const completedAt = record.outcome?.completed_at;
-  if (!completedAt || !(c.lodged_at < completedAt)) {
-    return { valid: false, basis: "the outside receipt time is not before the transaction's completion time" };
+  if (!(receiptTime < signedTime.at)) {
+    return { valid: false, basis: "the verified timestamp receipt time is not before the signed outcome time" };
   }
-  const eligibleOffers = (record.offers || []).filter((o) => o.obtained_at <= c.lodged_at);
-  const eligibleConsulted = (record.search?.sources_consulted || []).filter((s) => s.consulted_at <= c.lodged_at);
+  const eligibleOffers = (record.offers || []).filter((o) => o.obtained_at <= receiptTime);
+  const eligibleConsulted = (record.search?.sources_consulted || []).filter((x) => x.consulted_at <= receiptTime);
   if (commitmentDigest(eligibleOffers, eligibleConsulted) !== c.digest_hex) {
     return { valid: false, basis: "the commitment digest does not recompute over the recorded offers and consulted list" };
   }
   return {
     valid: true,
-    basis: "digest recomputes over the recorded offers and consulted list; lodged with an outside party; receipt time precedes the transaction's completion time",
-    lodged_at: c.lodged_at,
-    covered_consulted: eligibleConsulted.map((s) => s.source_id),
+    basis: "digest recomputes over the recorded offers and consulted list; a verified timestamp receipt for the digest was supplied by the auditor; the verified receipt time precedes the signed outcome time",
+    receipt_time: receiptTime,
+    lodged_at: receiptTime,
+    covered_consulted: eligibleConsulted.map((x) => x.source_id),
   };
 }
 
@@ -327,8 +371,8 @@ export function computeOfferLevel(record, offer, trust) {
     return { level: "asserted", signature_failed: true, basis: "claimed merchant signature FAILED to verify under the trust input and under the record-carried key; treated as asserted and reported as a finding" };
   }
   const standing = commitmentStanding(record, trust);
-  if (standing.valid && offer.obtained_at <= record.offer_set_commitment.lodged_at) {
-    return { level: "committed", basis: "offer is inside a commitment (offers + consulted list) lodged with an outside party, receipted before the transaction completed, and the digest recomputes" };
+  if (standing.valid && offer.obtained_at <= standing.receipt_time) {
+    return { level: "committed", basis: "offer is inside a commitment (offers + consulted list) whose digest recomputes and whose verified timestamp receipt time precedes the signed outcome time" };
   }
   return { level: "asserted", basis: "no verifying merchant signature and no valid outside commitment; the record's word only" };
 }
@@ -337,17 +381,19 @@ function ts(s) {
   return Date.parse(s);
 }
 
-// The reference time for every comparison in this checker. The agent's
-// stated decision time (choice.decided_at) is NEVER used: it is a stated
-// fact in the record and nothing more, because only the agent knows when
-// it decided and a backdated decision time must not be able to exclude a
-// better offer. Where a valid commitment exists, the reference time is
-// the outside party's receipt time; otherwise it is the evidenced
-// completion time.
+// The reference time for every comparison in this checker. It must be
+// VERIFIED: either the verified timestamp receipt time, or the time
+// carried by a merchant-signed outcome (for the webhook form, the
+// signed webhook timestamp). The record's stated completion time and
+// the agent's stated decision time are NEVER the reference time. With
+// no verified time, there is no reference time and the offer
+// comparison cannot be established.
 export function referenceTime(record, trust) {
   const standing = commitmentStanding(record, trust);
-  if (standing.valid) return { at: record.offer_set_commitment.lodged_at, kind: "outside_receipt_time" };
-  return { at: record.outcome?.completed_at || null, kind: "evidenced_completion_time" };
+  if (standing.valid) return { at: standing.receipt_time, kind: "verified_timestamp_receipt_time" };
+  const signedTime = signedOutcomeTime(record, trust);
+  if (signedTime) return { at: signedTime.at, kind: signedTime.kind };
+  return { at: null, kind: "none" };
 }
 
 function unstatedNotes(offers) {
@@ -440,14 +486,17 @@ export function checkRecord(record, trust = { merchants: {} }) {
   // ---- C2 best_recorded_offer ----------------------------------------------
   let comparables = [];
   {
-    const fields = ["instruction.priorities", "offers[].item_identity", "offers[].obtained_at", "offers[].valid_until", "reference_time(outside_receipt_time|evidenced_completion_time)"];
+    const fields = ["instruction.priorities", "offers[].item_identity", "offers[].obtained_at", "offers[].valid_until", "reference_time(verified_timestamp_receipt_time|signed_webhook_timestamp|signed_outcome_time|none)"];
     if (!chosen) {
       push("best_recorded_offer", "not_established", [], fields, "the chosen offer is not among the recorded offers");
     } else {
       comparables = comparableOffers(record, chosen, trust);
       const ref = referenceTime(record, trust);
       const reliedOffers = [chosen, ...comparables];
-      if (comparables.length === 0) {
+      if (!ref.at) {
+        push("best_recorded_offer", "not_established", [chosen], fields,
+          "no verified reference time is available: there is no verified timestamp receipt and no merchant-signed outcome carrying a verified time, so the offer comparison cannot be established. The record's stated completion time and the agent's stated decision time do not count as a reference time.");
+      } else if (comparables.length === 0) {
         push("best_recorded_offer", "not_established", [chosen], fields,
           `no other recorded offer is for the same item and was obtained at or before the reference time (${ref.kind}: ${ref.at}) and valid at it; a record with one comparable offer cannot pass the comparison. The agent's stated decision time is not used.`);
       } else {
@@ -556,8 +605,8 @@ export function checkRecord(record, trust = { merchants: {} }) {
 
   // ---- C6 paid_as_quoted -------------------------------------------------------
   // Established requires the merchant-signed outcome artifact to verify:
-  // the amount paid and the completion time it is checked against must be
-  // evidenced by the merchant, not stated by the agent.
+  // the amount paid and the signed outcome time it is checked against must be
+  // carried by the merchant's signature, not stated by the agent.
   {
     const fields = ["outcome.amount_paid", "outcome.attestation", "offers[].total_cost", "choice.chosen_offer_id"];
     const paid = record.outcome?.amount_paid;
@@ -585,7 +634,7 @@ export function checkRecord(record, trust = { merchants: {} }) {
     } else if (!gate([chosen])) {
       push("paid_as_quoted", "not_established", [chosen], fields, "the amount paid equals the chosen offer's total and the outcome artifact verifies, but the chosen offer is only asserted");
     } else {
-      push("paid_as_quoted", "established", [chosen], fields, "the amount paid equals the chosen offer's total, and the merchant-signed outcome artifact covering the order reference, amount paid and completion time verifies");
+      push("paid_as_quoted", "established", [chosen], fields, "the amount paid equals the chosen offer's total, and the merchant-signed outcome artifact covering the order reference, amount paid and signed outcome time verifies");
     }
   }
 
@@ -673,6 +722,8 @@ export function checkRecord(record, trust = { merchants: {} }) {
     }
   }
 
+  const byName = Object.fromEntries(checks.map((c) => [c.check, c]));
+  const pick = (names) => Object.fromEntries(names.map((n) => [n, byName[n]?.verdict]));
   return {
     record_id: record.record_id,
     agent_id: record.agent_id,
@@ -680,6 +731,12 @@ export function checkRecord(record, trust = { merchants: {} }) {
       Object.entries(levels).map(([id, v]) => [id, { level: v.level, basis: v.basis }])
     ),
     checks,
+    // The six checks reported in their two kinds, separately: four
+    // evidence checks, which turn on evidence a checker can verify,
+    // and two statement checks, which turn on the record stating a
+    // fact and pass on the statement's presence at any evidence level.
+    evidence_checks: pick(["mandate_fidelity", "best_recorded_offer", "search_completeness", "paid_as_quoted"]),
+    statement_checks: pick(["payments_stated", "price_provenance_stated"]),
     findings,
   };
 }

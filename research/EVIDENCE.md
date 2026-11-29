@@ -7,7 +7,9 @@ the working record of the originating study; this register is the index.
 ## The gap the record fills
 
 - **AP2 v0.2, ACP 2026-04-17, UCP 2026-08-25, x402 v2** (specifications
-  read at their published addresses, 29 Nov 2026): across the four, the
+  read at their published addresses, 29 Nov 2026; the full ten-by-four
+  table, with the sentence or field relied on for every cell, is in
+  `research/PROTOCOL-TABLE.md`): across the four, the
   records defined retain the chosen checkout/payment, sometimes with a
   total-cost breakdown and an expiry, but none retains the sources
   consulted, the unchosen offers across merchants, a stated reason for the

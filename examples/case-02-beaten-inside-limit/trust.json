@@ -7,5 +7,13 @@
     "m2": {
       "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAarubzxyHrTc1kx8RzEkhYcZbi2L+vthdE8Ed3wJCA0A=\n-----END PUBLIC KEY-----\n"
     }
-  }
+  },
+  "verified_timestamp_receipts": [
+    {
+      "digest_hex": "32a8509bc97c5ff5c36c45bdbd0c0329965bdf10792a3896566bb64595f3f1b4",
+      "receipt_time": "2026-11-01T10:30:00Z",
+      "lodged_with": "simulated-registry (SIMULATED outside party)",
+      "verification": "SIMULATED fixture receipt (the examples simulate every outside party, including the timestamp authority)"
+    }
+  ]
 }

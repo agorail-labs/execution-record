@@ -35,10 +35,6 @@
         {
           "offer_id": "d86dd00f-daae-43db-aab6-8df9f4eca172",
           "level": "asserted"
-        },
-        {
-          "offer_id": "1321fd8e-9997-48a0-be71-d4faacec254a",
-          "level": "asserted"
         }
       ],
       "fields_relied_on": [
@@ -46,9 +42,9 @@
         "offers[].item_identity",
         "offers[].obtained_at",
         "offers[].valid_until",
-        "reference_time(outside_receipt_time|evidenced_completion_time)"
+        "reference_time(verified_timestamp_receipt_time|signed_webhook_timestamp|signed_outcome_time|none)"
       ],
-      "reason": "no recorded comparable offer beats the chosen offer under the stated priorities, but at least one relied-on offer is only asserted This relied on an unstated delivery promise (recorded as null) for at least one offer: no delivery comparison was possible on that dimension. This relied on an unstated expiry (recorded as null) for at least one offer: the offer states no expiry, so it counts as valid at the reference time."
+      "reason": "no verified reference time is available: there is no verified timestamp receipt and no merchant-signed outcome carrying a verified time, so the offer comparison cannot be established. The record's stated completion time and the agent's stated decision time do not count as a reference time."
     },
     {
       "check": "search_completeness",
@@ -61,9 +57,9 @@
         "search.sources_consulted",
         "offer_set_commitment"
       ],
-      "reason": "every policy source has a consultation entry, but the consulted list is not committed (the merchant-signed outcome artifact does not verify under the auditor's trust input (or is absent), so the completion time anchoring the commitment is only the agent's word and the committed level is unavailable), so consultation — including any 'unreachable' or 'no offer' outcome — rests on the agent's word",
+      "reason": "every policy source has a consultation entry, but the consulted list is not committed (the merchant-signed outcome artifact does not verify under the auditor's trust input (or is absent), so there is no signed outcome time to anchor the commitment against and the committed level is unavailable), so consultation — including any 'unreachable' or 'no offer' outcome — rests on the agent's word",
       "consulted_list_standing": "asserted",
-      "consulted_list_basis": "the merchant-signed outcome artifact does not verify under the auditor's trust input (or is absent), so the completion time anchoring the commitment is only the agent's word and the committed level is unavailable"
+      "consulted_list_basis": "the merchant-signed outcome artifact does not verify under the auditor's trust input (or is absent), so there is no signed outcome time to anchor the commitment against and the committed level is unavailable"
     },
     {
       "check": "payments_stated",
@@ -111,5 +107,15 @@
       "reason": "the amount paid equals the chosen offer's total, but the merchant-signed outcome artifact does not verify (or is absent), so the amount paid rests on the agent's word"
     }
   ],
+  "evidence_checks": {
+    "mandate_fidelity": "not_established",
+    "best_recorded_offer": "not_established",
+    "search_completeness": "not_established",
+    "paid_as_quoted": "not_established"
+  },
+  "statement_checks": {
+    "payments_stated": "established",
+    "price_provenance_stated": "established"
+  },
   "findings": []
 }

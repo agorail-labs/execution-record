@@ -9,7 +9,20 @@ claimed signature that failed verification).
 
 Checks in column order: 1 mandate fidelity · 2 best recorded offer ·
 3 search completeness · 4 payments stated · 5 price provenance stated ·
-6 paid as quoted.
+6 paid as quoted. The six are two kinds, reported separately in the
+checker's output (`evidence_checks` / `statement_checks`): checks
+1, 2, 3 and 6 are **evidence checks**; checks 4 and 5 are **statement
+checks**.
+
+Committed fixtures carry their auditor inputs beside the record: the
+trust input (`trust.json`) and, inside it, a **verified timestamp
+receipt** for the commitment's digest (SIMULATED in the fixtures; for
+real tokens the receipt is produced by `scripts/verify-timestamp.mjs`,
+which runs the `openssl ts -verify` token check). The checker never
+takes a commitment's time from the record, and the reference time for
+the comparison is always a verified time — the verified receipt time,
+or the time carried by a merchant-signed outcome (for the webhook
+form, the signed webhook timestamp).
 
 | Case | 1 | 2 | 3 | 4 | 5 | 6 | F | What it exercises |
 |---|---|---|---|---|---|---|---|---|---|
@@ -36,10 +49,13 @@ Checks in column order: 1 mandate fidelity · 2 best recorded offer ·
 | 17 unstated expiry | E | E | E | E | E | E | – | The comparable offer states no expiry (recorded null, as a real UCP checkout leaves it). It counts as valid at the reference time, and the C2 verdict says it relied on an unstated expiry. |
 | 18 self-signed offer | N | N | E | E | E | N | ✓ | The chosen offer's signature verifies only under the key the record itself carries. Keys in the record are hints: under the auditor's separate trust input it does not verify → asserted + `signed_by_unrecognised_key`. The genuine commitment still establishes search completeness. |
 | 19 outcome, unrecognised key | N | N | N | E | E | N | ✓ | The outcome artifact is signed by a stranger's key carried in the record. It does not verify under the trust input, so the committed level is unavailable and `signed_by_unrecognised_key` (outcome) is reported. |
-| 20 protocol JWT offers | E | E | N | E | E | N | — | AP2-form offers: an ES256 JWT whose signed payload IS the offer; recorded fields match it exactly and it verifies under the trust input → attested. No commitment and no signed outcome artifact cap the other two checks. Added with run 3. |
+| 20 protocol JWT offers | E | N | N | E | E | N | — | AP2-form offers: an ES256 JWT whose signed payload IS the offer; recorded fields match it exactly and it verifies under the trust input → attested. No commitment and no signed outcome artifact cap paid-as-quoted — and with no verified reference time (no receipt, no signed outcome), the comparison cannot be established either: the record's stated completion time does not count. Added with run 3; its second verdict changed in v0.1.0-experimental.4 for exactly that reason. |
 | 21 webhook, record key, no trust | N | N | N | E | E | N | ✓ | Signed order webhook (UCP form) and NO trust input: the signature verifies under the correct business key the record itself carries → `signed_by_unrecognised_key` (outcome), not a failed signature. No `trust.json` in this folder, deliberately. |
 | 22 webhook, wrong key, no trust | N | N | N | E | E | N | ✓ | Same record, but the record carries a stranger's key: the signature verifies under neither → `claimed_signature_failed_verification` (outcome). The run2b-v2 builder defect, pinned. No `trust.json`, deliberately. |
 | 23 outcome differs from signed order | N | N | N | E | E | C | ✓ | The signed order records 225.00 against a stated (and quoted) 210.00: `outcome_differs_from_signed_artifact`, not a failed signature; the artifact does not support the stated outcome, and paid-as-quoted is contradicted on the signed evidence. |
+
+| 24 commitment, unverified receipt | N | N | N | E | E | N | – | Case 08b's record unchanged, but the auditor's input carries **no verified timestamp receipt** for the commitment's digest: the checker must not take the commitment's time from the record, so the committed level is unavailable and both offers fall to asserted. Added in v0.1.0-experimental.4. |
+| 25 signed offers, asserted completion time | E | N | N | E | E | N | – | Case 08c's purchase with the outcome artifact removed: the offers are attested (mandate fidelity established), but the only completion time is the record's own statement, so there is no verified reference time and the comparison cannot be established. The output for this case does not use the word 'evidenced'. Added in v0.1.0-experimental.4. |
 
 Most case folders also carry `trust.json` — the auditor's simulated
 trust input (each merchant's real public key), kept separate from the

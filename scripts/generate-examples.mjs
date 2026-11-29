@@ -333,7 +333,21 @@ for (const c of CASES) {
   // auditor would resolve from the merchant's own published profile.
   const merchants = {};
   for (const o of c.record.offers) merchants[o.merchant_id] = { public_key_pem: KEYS[o.merchant_id].publicPem };
-  writeFileSync(new URL("trust.json", dir), JSON.stringify({ simulated: true, merchants }, null, 2) + "\n");
+  const trustObj = { simulated: true, merchants };
+  // Where the record carries a commitment, the auditor's input also
+  // carries a verified timestamp receipt for its digest (SIMULATED
+  // here): the checker never takes the commitment's time from the
+  // record, so without this receipt the committed level is unavailable
+  // (case 24 pins exactly that absence).
+  if (c.record.offer_set_commitment) {
+    trustObj.verified_timestamp_receipts = [{
+      digest_hex: c.record.offer_set_commitment.digest_hex,
+      receipt_time: c.record.offer_set_commitment.lodged_at,
+      lodged_with: c.record.offer_set_commitment.lodged_with,
+      verification: "SIMULATED fixture receipt (the examples simulate every outside party, including the timestamp authority)",
+    }];
+  }
+  writeFileSync(new URL("trust.json", dir), JSON.stringify(trustObj, null, 2) + "\n");
   writeFileSync(new URL("NOTES.md", dir), `# ${c.title}\n\n${c.notes}\n\nAll signatures and outside parties in this fixture are SIMULATED.\n`);
 }
 
@@ -376,14 +390,14 @@ for (const c of CASES) {
   writeFileSync(new URL("expected.json", dir), JSON.stringify({
     case: "case-20-protocol-jwt-offers",
     title: "Merchant-signed protocol JWT offers (AP2 form)",
-    checks: verdicts([E, E, N, E, E, N]),
+    checks: verdicts([E, N, N, E, E, N]),
     finding_expected: false,
   }, null, 2) + "\n");
   writeFileSync(new URL("trust.json", dir), JSON.stringify({
     simulated: true,
     merchants: { m1: { public_key_pem: ecKeys.m1.publicPem }, m2: { public_key_pem: ecKeys.m2.publicPem } },
   }, null, 2) + "\n");
-  writeFileSync(new URL("NOTES.md", dir), "# Merchant-signed protocol JWT offers (AP2 form)\n\nBoth offers are attested by an ES256 JWT in the AP2 checkout form: the signed payload IS the offer (item title, totals, currency, iat/exp), and the recorded fields match it exactly. Both verify under the auditor's trust input, so both offers are attested: mandate fidelity and the best-offer comparison are established. There is no outside commitment (search completeness not established) and no signed outcome artifact (paid-as-quoted not established). Fixture added with run 3, whose real AP2 objects use this form.\n\nAll signatures and outside parties in this fixture are SIMULATED.\n");
+  writeFileSync(new URL("NOTES.md", dir), "# Merchant-signed protocol JWT offers (AP2 form)\n\nBoth offers are attested by an ES256 JWT in the AP2 checkout form: the signed payload IS the offer (item title, totals, currency, iat/exp), and the recorded fields match it exactly. Both verify under the auditor's trust input, so both offers are attested and mandate fidelity is established. But there is no verified reference time — no verified timestamp receipt and no merchant-signed outcome carrying a time — so the best-offer comparison cannot be established: the record's stated completion time does not count. There is no outside commitment (search completeness not established) and no signed outcome artifact (paid-as-quoted not established). Fixture added with run 3, whose real AP2 objects use this form.\n\nAll signatures and outside parties in this fixture are SIMULATED.\n");
   console.log("wrote case 20");
 }
 // 21–23. Signed-order-webhook outcome artifacts (the UCP form, as in
