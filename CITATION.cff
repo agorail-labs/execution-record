@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Execution Record — reference implementation"
+abstract: >-
+  A reference implementation of the execution record: the record a
+  buying agent keeps of one purchase, in six parts, with a checker
+  that computes evidence levels per offer and reports, for six defined
+  checks, whether the record establishes the answer, does not
+  establish it, or contradicts it.
+authors:
+  - family-names: "Garg"
+    given-names: "Arjun"
+    affiliation: "Agorail Labs"
+version: 0.1.0-experimental.3
+date-released: 2026-11-29
+license: Apache-2.0
+repository-code: "https://github.com/agorail-labs/execution-record"

@@ -100,10 +100,11 @@ under the no-credentials / no-model-calls constraints (the merchant
 agent routes every request through an LLM; evidence kept in
 `run3/PREFLIGHT.md`). The lead then approved model calls for this run
 only, with the key supplied from the stored Gemini credential. The
-sample code never held the raw key: processes received only the
-credential **surrogate** (`hsurr:` value) as `GOOGLE_API_KEY`, which
-the VM's egress proxy swaps for the real key on requests to the model
-host. It was the only credential value in the run environment.
+sample code never held the raw key: processes received only a
+credential surrogate as `GOOGLE_API_KEY`, never the raw key — the run
+environment's egress infrastructure exchanged the surrogate for the
+real key on requests to the model host. It was the only credential
+value in the run environment.
 
 As shipped: AP2 samples at pinned commit
 `e1ea56db72a6385bce3e5c1112b3a56ce60acb43`, dependencies installed from
@@ -504,7 +505,8 @@ section — `run2b-v3`** (run2b-v2 is kept as history).
 ## Independent check of v0.1.0-experimental.1, and the fixes (29 Nov)
 
 An independent checker (fresh clone of the tagged release, no shared
-context) verified the conformance suite (24/24), every release
+context) verified the conformance suite (24/24). *(History: the
+count at the time.)* It also verified every release
 record's stored output, the run2b-v2 timestamp token (Verification:
 OK; token 14:47:32Z, five seconds before the signed completion time),
 and four tamper copies. It reported seven discrepancies. All seven are
