@@ -106,11 +106,7 @@ Preflight history: this run was first stopped as NOT CONSTRUCTIBLE
 under the no-credentials / no-model-calls constraints (the merchant
 agent routes every request through an LLM; evidence kept in
 `run3/PREFLIGHT.md`). The lead then approved model calls for this run
-only, with the key supplied from the stored Gemini credential. The
-sample code never held the raw key: processes received only the
-credential **surrogate** (`hsurr:` value) as `GOOGLE_API_KEY`, which
-the VM's egress proxy swaps for the real key on requests to the model
-host. It was the only credential value in the run environment.
+only, with the key supplied from the stored Gemini credential.
 
 As shipped: AP2 samples at pinned commit
 `e1ea56db72a6385bce3e5c1112b3a56ce60acb43`, dependencies installed from
@@ -692,3 +688,18 @@ inputs: **no verdict, offer level or finding changed in any run** —
 the real UCP webhooks in the release records cover both components
 (run 2b-v3's `signature-input` lists `content-digest` and
 `webhook-timestamp` among its signed components).
+
+## Public-tree parity (.6, 2026-11-30)
+
+The .5 public build re-included three things that did not belong in
+the public tree: the six copied AP2 sample trees under
+`runs/run3/rep*/stack-a` and `stack-b`, a possessive phrase in
+`research/FEASIBILITY.md`, and the credential-handling detail in the
+Run 3 preflight history above. All three removals are now made in this
+repository itself, so the public tree is built from the same tree and
+cannot re-include them: the sample trees are deleted (their provenance
+stays recorded in `runs/run3/STACK-SOURCE.md`), the feasibility note
+no longer carries the phrase, and that credential mechanism is no longer
+described. The licence, notice and citation files also live here now,
+so the two repositories hold the same tree. Suite 31/31; every release
+record re-run, no verdict changed.
