@@ -11,7 +11,7 @@ authors:
   - family-names: "Garg"
     given-names: "Arjun"
     affiliation: "Agorail Labs"
-version: 0.1.0-experimental.6
+version: 0.1.0-experimental.7
 date-released: 2026-11-30
 license: Apache-2.0
 repository-code: "https://github.com/agorail-labs/execution-record"

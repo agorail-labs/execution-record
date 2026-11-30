@@ -703,3 +703,14 @@ no longer carries the phrase, and that credential mechanism is no longer
 described. The licence, notice and citation files also live here now,
 so the two repositories hold the same tree. Suite 31/31; every release
 record re-run, no verdict changed.
+
+## Protocol-table scoping (.7, 2026-11-30)
+
+Facts 4 and 5 of the ten-by-four protocol table were defined over
+"each offer", but the table's three Full ratings (ACP and UCP on total
+cost; ACP on timing) cover only the one retained checkout or quote —
+as their cells already stated. The two fact definitions are now
+scoped to the retained checkout or quote, and cross-merchant offer
+retention is scored under fact 3 alone. No rating and no tally
+changes: AP2 0/6/4, ACP 2/6/2, UCP 1/8/1, x402 0/8/2. Suite 31/31;
+no release record affected.

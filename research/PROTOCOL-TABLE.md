@@ -12,10 +12,13 @@ of the fact; **Partial** = at least one component, with the missing
 components named; **None** = no field for it in the record as defined.
 
 The ten facts: (1) the buyer's instruction and priorities; (2) the
-sources consulted; (3) offers obtained and not chosen; (4) each
-offer's total cost including shipping, tax and fees; (5) when each
-offer was obtained and how long it was valid; (6) the merchant's
-attestation of each offer; (7) the choice and its stated reason;
+sources consulted; (3) offers obtained and not chosen, across all
+merchants consulted (cross-merchant offer retention is scored under
+this fact alone); (4) the total cost of the retained checkout or
+quote, including shipping, tax and fees; (5) when the retained
+checkout or quote was created and how long it was valid; (6) the
+merchant's attestation of each offer; (7) the choice and its stated
+reason;
 (8) any payment from a merchant or source to the agent or its
 provider; (9) whether a price was set using the buyer's data;
 (10) whether a third party can retrieve the record later.
