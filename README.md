@@ -47,6 +47,13 @@ Two design rules run through it:
   completion time; the committed level and the paid-as-quoted check both
   require it to verify.
 
+## Preprint
+
+The paper this implementation accompanies: Garg, A. (2026). *Auditing a
+Buying Agent's Choice: An Execution Record, a Checker, and a Test on
+Reference Software* (Version v1). Zenodo.
+https://doi.org/10.5281/zenodo.24674691
+
 ## Layout
 
 | Path | Contents |

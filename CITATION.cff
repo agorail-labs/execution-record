@@ -15,3 +15,13 @@ version: 0.1.0-experimental.8
 date-released: 2026-11-30
 license: Apache-2.0
 repository-code: "https://github.com/agorail-labs/execution-record"
+
+references:
+  - type: article
+    authors:
+      - family-names: "Garg"
+        given-names: "Arjun"
+    title: "Auditing a Buying Agent's Choice: An Execution Record, a Checker, and a Test on Reference Software"
+    year: 2026
+    doi: "10.5281/zenodo.24674691"
+    url: "https://doi.org/10.5281/zenodo.24674691"
