@@ -711,6 +711,7 @@ Facts 4 and 5 of the ten-by-four protocol table were defined over
 cost; ACP on timing) cover only the one retained checkout or quote —
 as their cells already stated. The two fact definitions are now
 scoped to the retained checkout or quote, and cross-merchant offer
-retention is scored under fact 3 alone. No rating and no tally
-changes: AP2 0/6/4, ACP 2/6/2, UCP 1/8/1, x402 0/8/2. Suite 31/31;
-no release record affected.
+retention is scored under fact 3 alone. The cell ratings stayed the
+same. A recount in .8 corrected the reported tallies (Full/Partial/None):
+AP2 0/6/4, ACP 2/6/2, UCP 1/8/1, x402 0/7/3, overall 3/27/10.
+Suite 31/31; no release record affected.

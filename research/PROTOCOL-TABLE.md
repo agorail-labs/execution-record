@@ -106,9 +106,11 @@ https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md
 | 9 | None | No such field; `amount` is server-set in `PaymentRequired` with no provenance flag. |
 | 10 | Partial | Only the settlement leg: `SettlementResponse.transaction` — "Blockchain transaction hash" — is publicly retrievable on-chain by anyone, showing amount/payer/recipient. The `PaymentRequired` and `PaymentPayload` themselves have no defined retention or retrieval mechanism; session handling is out of scope. |
 
-**x402 tally: 0 full / 8 partial / 2 none.**
+**x402 tally: 0 full / 7 partial / 3 none.**
 
 ## Headline pattern
+
+**Overall tally: 3 full / 27 partial / 10 none (40 cells).**
 
 No protocol retains sources consulted, offers not chosen across
 merchants, a stated reason for the choice, or a payment to the agent —
