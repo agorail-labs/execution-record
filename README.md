@@ -6,8 +6,8 @@ claim of adoption or endorsement by any protocol or standards body.
 A reference implementation of the execution record: the record a buying
 agent keeps of one purchase, in six parts, with a checker that reports —
 for six defined checks — whether the record **establishes** the answer,
-**does not establish** it, or **contradicts** it, plus four reported
-findings that are not verdicts.
+**does not establish** it, or **contradicts** it, plus one reported
+finding that is not a verdict.
 
 Two design rules run through it:
 
@@ -51,7 +51,7 @@ Two design rules run through it:
 
 | Path | Contents |
 |---|---|
-| `spec/execution-record-v0.1.md` | The draft specification: six parts, computed evidence levels, six checks, the four reported findings, and stated limits. |
+| `spec/execution-record-v0.1.md` | The draft specification: six parts, computed evidence levels, six checks, the reported finding, and stated limits. |
 | `schema/execution_record.schema.json` | Machine-readable schema for the record. Deliberately contains no evidence-level field. |
 | `src/checker.mjs` | The reference checker (Node ≥ 20, no dependencies). |
 | `src/cli.mjs` | `node src/cli.mjs <record.json> [trust.json] [verified-receipts.json]` — prints computed levels, verdicts with the record relied on (grouped as four evidence checks and two statement checks), and findings. |
@@ -82,10 +82,3 @@ Two design rules run through it:
   states this gap in full.
 - A claimed merchant signature that fails to verify is reported as a
   finding (a false attestation claim), not silently downgraded.
-
-## Author and licence
-
-Arjun Garg, Agorail Labs.
-
-Licensed under the Apache License, Version 2.0 — see `LICENSE` and
-`NOTICE`. To cite this work, see `CITATION.cff`.

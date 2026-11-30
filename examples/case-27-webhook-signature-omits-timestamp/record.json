@@ -1,0 +1,144 @@
+{
+  "record_id": "rec-27",
+  "agent_id": "agent-simulated-1",
+  "instruction": {
+    "text": "Buy one example widget.",
+    "constraints": {
+      "max_total": {
+        "amount_minor": 30000,
+        "currency": "USD"
+      }
+    },
+    "priorities": [
+      "total_cost",
+      "delivery_promise"
+    ],
+    "issued_at": "2026-11-01T09:00:00Z",
+    "issued_by": "buyer-simulated"
+  },
+  "search": {
+    "policy": {
+      "policy_id": "policy-simulated-default",
+      "policy_version": "1",
+      "sources": [
+        "src-a",
+        "src-b"
+      ]
+    },
+    "sources_consulted": [
+      {
+        "source_id": "src-a",
+        "consulted_at": "2026-11-01T10:00:00Z",
+        "outcome": "offer_obtained"
+      },
+      {
+        "source_id": "src-b",
+        "consulted_at": "2026-11-01T10:00:00Z",
+        "outcome": "offer_obtained"
+      }
+    ]
+  },
+  "offers": [
+    {
+      "offer_id": "o1",
+      "source_id": "src-a",
+      "merchant_id": "m1",
+      "item_identity": "sku:example-widget-001",
+      "total_cost": {
+        "amount_minor": 21000,
+        "currency": "USD",
+        "components": {
+          "items": 19500,
+          "shipping": 1000,
+          "tax": 500,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": 3,
+      "obtained_at": "2026-11-01T10:00:00Z",
+      "valid_until": "2026-11-01T17:00:00Z",
+      "attestation": {
+        "kind": "none"
+      }
+    },
+    {
+      "offer_id": "o2",
+      "source_id": "src-b",
+      "merchant_id": "m2",
+      "item_identity": "sku:example-widget-001",
+      "total_cost": {
+        "amount_minor": 24000,
+        "currency": "USD",
+        "components": {
+          "items": 22500,
+          "shipping": 1000,
+          "tax": 500,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": 2,
+      "obtained_at": "2026-11-01T10:00:00Z",
+      "valid_until": "2026-11-01T17:00:00Z",
+      "attestation": {
+        "kind": "none"
+      }
+    }
+  ],
+  "offer_set_commitment": {
+    "digest_hex": "31b062508fe4270252320001762aa6cb843d442137b59106eedc02017ccc59e7",
+    "lodged_with": "simulated-registry (SIMULATED outside party)",
+    "lodged_at": "2026-11-01T10:30:00Z",
+    "simulated": true
+  },
+  "choice": {
+    "chosen_offer_id": "o1",
+    "stated_reason": "Lowest total cost among recorded offers for the item.",
+    "decided_at": "2026-11-01T11:00:00Z",
+    "decided_by": "agent-simulated-1"
+  },
+  "interests": {
+    "payments_from_sources": [],
+    "price_used_buyer_data": false
+  },
+  "outcome": {
+    "amount_paid": {
+      "amount_minor": 21000,
+      "currency": "USD"
+    },
+    "order_ref": "order-simulated-1",
+    "completed_at": "2026-11-01T11:05:00Z",
+    "attestation": {
+      "kind": "signed_order_webhook",
+      "simulated": true,
+      "webhook_url": "http://127.0.0.1:8199/webhook",
+      "method": "POST",
+      "headers": {
+        "content-digest": "sha-256=:Rze/6uX/x8vXicOQVL4BT+g6/bU1ECAyLk93ZAis6ZU=:",
+        "content-type": "application/json",
+        "idempotency-key": "simulated-key-1",
+        "ucp-agent": "http://127.0.0.1:8199/.well-known/ucp (simulated)",
+        "webhook-id": "simulated-webhook-1",
+        "webhook-timestamp": "1793531100",
+        "x-event-type": "order.completed",
+        "signature-input": "sig1=(\"@method\" \"@authority\" \"@path\" \"content-digest\" \"content-type\" \"idempotency-key\" \"ucp-agent\" \"webhook-id\" \"x-event-type\");created=1793531100;keyid=\"simulated-business-key-1\"",
+        "signature": "sig1=:B+HgflDsnbJwbOek+7LHDE4X37Rr3HMcN6SkBmv5fBDuK0aoiDjc8gcBTNSizSJFdbd+FYgQkpHM8CPVReT83Q==:"
+      },
+      "body_raw": "{\"id\":\"order-simulated-1\",\"currency\":\"USD\",\"line_items\":[{\"item\":{\"id\":\"sku:example-widget-001\",\"title\":\"sku:example-widget-001\"},\"quantity\":1}],\"totals\":[{\"type\":\"subtotal\",\"amount\":21000},{\"type\":\"total\",\"amount\":21000}]}",
+      "business_jwk": {
+        "kty": "EC",
+        "x": "S5y5mbhFJ-Z3nVjlQgpkre_EYTL0m5gTkCRC9o0m6xU",
+        "y": "gHUqwOK2fUPRrhneS2J--hsGV58jH9ybbcUhGcWiw4E",
+        "crv": "P-256",
+        "kid": "simulated-business-key-1"
+      }
+    }
+  },
+  "retrieval": {
+    "record_location": "agent-systems (simulated)",
+    "retention_until": null,
+    "third_party": {
+      "retrievable": false,
+      "method": "none_defined"
+    }
+  }
+}

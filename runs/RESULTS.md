@@ -665,3 +665,30 @@ The four tamper copies from the independent check were re-run against
 run 2b-v3 with its verified receipts supplied: T1 and T3 behave as
 before, T2 as before, and T4's output is still byte-identical to the
 baseline.
+
+## Webhook signature coverage (.5, 2026-11-30)
+
+A further defect in the checker, found after the .4 release: in the
+webhook outcome check, the checker verified the RFC 9421 signature over
+whatever component list the `signature-input` header declared, and
+then relied on two header values — the `content-digest` (which ties
+the presented body bytes to the signature) and the `webhook-timestamp`
+(the signed time the reference time is taken from) — whether or not
+the signature actually covered them. A webhook signed over a list
+omitting either component left that header unsigned and unverified,
+yet the checker relied on it.
+
+Fix: the signature must cover **both** `content-digest` and
+`webhook-timestamp` before either value is relied on; a signature over
+a list omitting either is treated as a failed verification
+(`claimed_signature_failed_verification`, scope: outcome). Two
+regression cases pin each omission separately: case 26 (omits
+`content-digest`) and case 27 (omits `webhook-timestamp`); both fail
+under the pre-fix checker and pass under the fix.
+
+Effect of the rerun: conformance **31 cases, all passing**. Every
+release record was re-run with the fixed checker and its auditor
+inputs: **no verdict, offer level or finding changed in any run** —
+the real UCP webhooks in the release records cover both components
+(run 2b-v3's `signature-input` lists `content-digest` and
+`webhook-timestamp` among its signed components).

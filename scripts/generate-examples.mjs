@@ -413,7 +413,7 @@ for (const c of CASES) {
     const { publicKey, privateKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
     return { publicPem: publicKey.export({ type: "spki", format: "pem" }), privateKey, jwk: publicKey.export({ format: "jwk" }) };
   }
-  function webhookAttestation(biz, bodyTotal, recordJwk) {
+  function webhookAttestation(biz, bodyTotal, recordJwk, omit = []) {
     const body_raw = JSON.stringify({
       id: "order-simulated-1",
       currency: "USD",
@@ -433,7 +433,7 @@ for (const c of CASES) {
       "webhook-timestamp": String(whTs),
       "x-event-type": "order.completed",
     };
-    const comps = ["@method", "@authority", "@path", "content-digest", "content-type", "idempotency-key", "ucp-agent", "webhook-id", "webhook-timestamp", "x-event-type"];
+    const comps = ["@method", "@authority", "@path", "content-digest", "content-type", "idempotency-key", "ucp-agent", "webhook-id", "webhook-timestamp", "x-event-type"].filter((c) => !omit.includes(c));
     const compStr = `(${comps.map((c) => `"${c}"`).join(" ")})`;
     const params = `${compStr};created=${whTs};keyid="simulated-business-key-1"`;
     headers["signature-input"] = `sig1=${params}`;
@@ -502,6 +502,33 @@ for (const c of CASES) {
       "The record states amount_paid 210.00, equal to the quoted total — but the merchant-signed order itself records 225.00. The signature verifies under the trust input; what fails is the record's statement about the outcome. The finding is outcome_differs_from_signed_artifact, NOT a failed signature. The artifact does not support the stated outcome, so the committed level is unavailable and the offers stay asserted; and paid-as-quoted is contradicted on the signed evidence: 225.00 was paid against a 210.00 quote.",
       { simulated: true, merchants: { m1: { public_key_pem: biz.publicPem }, m2: { public_key_pem: KEYS.m2.publicPem } } });
   }
-  console.log("wrote cases 21-23");
+  // 26. Trust input present; the signature does NOT cover content-digest.
+  {
+    const biz = businessKey();
+    const rec = baseRecord("rec-26", [offer("o1", "src-a", "m1", 21000, 3), offer("o2", "src-b", "m2", 24000, 2)], "o1", { commit: true });
+    rec.outcome.attestation = webhookAttestation(biz, 21000, biz.jwk, ["content-digest"]);
+    writeWebhookCase("case-26-webhook-signature-omits-content-digest",
+      "Signed order webhook whose signature omits the content-digest component",
+      rec,
+      [N, N, N, E, E, N],
+      { findings_must_include: ["claimed_signature_failed_verification:outcome"], findings_must_not_include: ["signed_by_unrecognised_key"] },
+      "The webhook's RFC 9421 signature verifies under the trust input — over a component list that omits content-digest. The content-digest header is therefore unsigned: nothing ties the presented body bytes to the signature, so the signed order's fields (and the time) may not be relied on. The checker reports claimed_signature_failed_verification (scope: outcome), the committed level is unavailable and the offers stay asserted. Regression case for the coverage rule: the signature must cover both the content digest and the signed webhook timestamp before either is relied on.",
+      { simulated: true, merchants: { m1: { public_key_pem: biz.publicPem }, m2: { public_key_pem: KEYS.m2.publicPem } }, verified_timestamp_receipts: [{ digest_hex: "31b062508fe4270252320001762aa6cb843d442137b59106eedc02017ccc59e7", receipt_time: "2026-11-01T10:30:00Z", lodged_with: "simulated-registry (SIMULATED outside party)", verification: "SIMULATED fixture receipt (the examples simulate every outside party, including the timestamp authority)" }] });
+  }
+
+  // 27. Trust input present; the signature does NOT cover webhook-timestamp.
+  {
+    const biz = businessKey();
+    const rec = baseRecord("rec-27", [offer("o1", "src-a", "m1", 21000, 3), offer("o2", "src-b", "m2", 24000, 2)], "o1", { commit: true });
+    rec.outcome.attestation = webhookAttestation(biz, 21000, biz.jwk, ["webhook-timestamp"]);
+    writeWebhookCase("case-27-webhook-signature-omits-timestamp",
+      "Signed order webhook whose signature omits the webhook-timestamp component",
+      rec,
+      [N, N, N, E, E, N],
+      { findings_must_include: ["claimed_signature_failed_verification:outcome"], findings_must_not_include: ["signed_by_unrecognised_key"] },
+      "The webhook's RFC 9421 signature verifies under the trust input — over a component list that omits webhook-timestamp. The signed webhook timestamp is therefore unsigned: it cannot serve as the verified reference time, and under the coverage rule neither signed value may be relied on, so the artifact does not attest the outcome. The checker reports claimed_signature_failed_verification (scope: outcome), the committed level is unavailable and the offers stay asserted. Regression case for the coverage rule: the signature must cover both the content digest and the signed webhook timestamp before either is relied on.",
+      { simulated: true, merchants: { m1: { public_key_pem: biz.publicPem }, m2: { public_key_pem: KEYS.m2.publicPem } }, verified_timestamp_receipts: [{ digest_hex: "31b062508fe4270252320001762aa6cb843d442137b59106eedc02017ccc59e7", receipt_time: "2026-11-01T10:30:00Z", lodged_with: "simulated-registry (SIMULATED outside party)", verification: "SIMULATED fixture receipt (the examples simulate every outside party, including the timestamp authority)" }] });
+  }
+  console.log("wrote cases 21-23, 26-27");
 }
 console.log(`wrote ${CASES.length} cases`);

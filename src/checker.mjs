@@ -186,7 +186,18 @@ export function outcomeSignatureStatus(record, trust) {
     // record STATES is a separate question, answered by
     // outcomeArtifactMismatch — a disagreement there is not a failed
     // signature.
+    //
+    // COVERAGE: the checker relies on exactly two header values from
+    // this artifact — the content-digest (it is what ties the presented
+    // body bytes to the signature) and the webhook-timestamp (it is the
+    // signed time the reference time is taken from). The signature must
+    // COVER both components: a signature that verifies over a component
+    // list omitting either one leaves that header unsigned, and neither
+    // value may be relied on. Such an artifact is reported as a failed
+    // verification, exactly as if the signature did not verify.
     if (!webhookArtifactFields(att)) return "failed";
+    const covered = webhookCoveredComponents(att);
+    if (!covered || !covered.includes("content-digest") || !covered.includes("webhook-timestamp")) return "failed";
     const base = webhookSignatureBase(att);
     if (!base) return "failed";
     const sigHeader = att.headers?.["signature"] || "";
@@ -256,6 +267,20 @@ export function outcomeArtifactMismatch(record) {
   if (f.currency && o.amount_paid && f.currency !== o.amount_paid.currency) fields.push("amount_paid.currency");
   if (f.completed_at !== o.completed_at) fields.push("completed_at");
   return fields.length ? { fields, artifact: f } : null;
+}
+
+// The component identifiers the webhook's RFC 9421 signature covers,
+// parsed from the signature-input header. Null when the header does
+// not parse.
+function webhookCoveredComponents(att) {
+  try {
+    const input = (att.headers || {})["signature-input"] || "";
+    const m = input.match(/^sig1=\((.*?)\)/s);
+    if (!m) return null;
+    return [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]);
+  } catch {
+    return null;
+  }
 }
 
 // The RFC 9421 signature base for the captured webhook delivery.

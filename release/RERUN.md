@@ -10,7 +10,7 @@ Requires Node.js ≥ 20 only; the checker has zero dependencies.
 ```sh
 tar xzf execution-record-v0.1-rerun.tar.gz
 cd execution-record
-npm test            # 29 conformance cases, all passing
+npm test            # 31 conformance cases, all passing
 node src/cli.mjs examples/case-20-protocol-jwt-offers/record.json \
                  examples/case-20-protocol-jwt-offers/trust.json
 ```
