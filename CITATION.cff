@@ -25,3 +25,7 @@ references:
     year: 2026
     doi: "10.5281/zenodo.24674691"
     url: "https://doi.org/10.5281/zenodo.24674691"
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.24674690"
+        description: "All-versions DOI — resolves to the latest version of the preprint"

@@ -54,6 +54,8 @@ Buying Agent's Choice: An Execution Record, a Checker, and a Test on
 Reference Software* (Version v1). Zenodo.
 https://doi.org/10.5281/zenodo.24674691
 
+Preprint (all versions): https://doi.org/10.5281/zenodo.24674690
+
 ## Layout
 
 | Path | Contents |
