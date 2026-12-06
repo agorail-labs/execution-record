@@ -1,0 +1,12 @@
+{
+  "merchants": {},
+  "simulated": true,
+  "verified_timestamp_receipts": [
+    {
+      "receipt_time": "2026-11-01T10:30:00Z",
+      "lodged_with": "simulated-registry (SIMULATED outside party)",
+      "verification": "SIMULATED fixture receipt (the examples simulate every outside party, including the timestamp authority)",
+      "digest_hex": "31b062508fe4270252320001762aa6cb843d442137b59106eedc02017ccc59e7"
+    }
+  ]
+}

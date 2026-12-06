@@ -1,0 +1,19 @@
+{
+  "simulated": true,
+  "merchants": {
+    "m1": {
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAqjP8W/LsvbvgbHUwHqZ0PpIV3rYId3D5Ft/tn9wwp8k=\n-----END PUBLIC KEY-----\n"
+    },
+    "m2": {
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAarubzxyHrTc1kx8RzEkhYcZbi2L+vthdE8Ed3wJCA0A=\n-----END PUBLIC KEY-----\n"
+    }
+  },
+  "verified_timestamp_receipts": [
+    {
+      "digest_hex": "ee332e5acf1fec1940a6d2445b4e26a7a915c02a37f5a42d1c47c607bc2a8b88",
+      "receipt_time": "2026-11-01T10:30:00Z",
+      "lodged_with": "simulated-registry (SIMULATED outside party)",
+      "verification": "SIMULATED fixture receipt (the examples simulate every outside party, including the timestamp authority)"
+    }
+  ]
+}

@@ -74,7 +74,10 @@ Beside the offers, the record may carry one `offer_set_commitment`:
 canonical serialisation of **two things together**: the cores of the
 offers obtained at or before the commitment's receipt time, and the Part 2
 consultation entries (`source_id`, `consulted_at`, `outcome`) recorded at
-or before that time. The commitment covers the consulted list as well as
+or before that time. In the canonical serialisation, offer cores are
+ordered by `offer_id`, and consultation entries are ordered by the text
+of `source_id` followed by `consulted_at`; this ordering is a
+serialisation rule, not a judgment about time order. The commitment covers the consulted list as well as
 the offers because a consultation claim — "we tried that source and it was
 down", "it returned no offer" — is as easy to fabricate as an offer, and
 is worth nothing until it is fixed outside the agent.

@@ -30,6 +30,31 @@
 
 import { createHash, createPublicKey, verify as cryptoVerify } from "node:crypto";
 
+// ---- Times (experimental.9) ----
+//
+// Every time the checker compares to decide a verdict is parsed to
+// an instant first; no verdict is decided by comparing times as
+// text. (One text ordering remains, and is not a comparison for a
+// verdict: the consulted-list sort inside the commitment's
+// canonical bytes — see the comment at commitmentCanonicalBytes.) A time the checker depends on must
+// state its zone offset: ISO 8601 with "Z" or an explicit ±hh:mm
+// offset, fractional seconds allowed. A time that is missing,
+// unparseable, or carries no zone offset is MALFORMED: the check
+// that depends on it fails closed, with a reason naming the field.
+// (Date.parse alone is not the gate: it reads an offset-free value
+// as local time and accepts date-only strings, neither of which
+// states an instant.)
+const TIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+export function parseInstant(value) {
+  if (typeof value !== "string" || !TIME_PATTERN.test(value)) return null;
+  const ms = Date.parse(value);
+  return Number.isNaN(ms) ? null : ms;
+}
+const MALFORMED_TIME = "missing, unparseable, or no zone offset";
+function malformedTimeNote(field) {
+  return `${field} is malformed (${MALFORMED_TIME})`;
+}
+
 export function canonicalize(value) {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
   if (Array.isArray(value)) return "[" + value.map(canonicalize).join(",") + "]";
@@ -63,6 +88,19 @@ export function offerSetDigest(offers) {
 // only worth anything once it is inside the same outside commitment.
 export function commitmentCanonicalBytes(offers, consultedEntries) {
   const cores = offers.map(offerCore).sort((a, b) => (a.offer_id < b.offer_id ? -1 : 1));
+  // The consulted list is sorted by the concatenated text
+  // `source_id + consulted_at`, exactly as in experimental.8 and
+  // every earlier version. This ordering STAYS a text ordering,
+  // deliberately: it is a serialisation rule, not a judgment about
+  // time order. The canonical bytes it produces are what an outside
+  // party timestamped and what a receipt was issued over; sorting
+  // by parsed instant instead would change the digest of any
+  // commitment whose recorded times are written in mixed notations
+  // (the same instant at +02:00 and at Z), invalidating receipts
+  // already issued over the text-sorted bytes. No verdict reads
+  // this order: eligibility for the commitment is decided on
+  // parsed instants in commitmentStanding, and this sort only
+  // fixes the byte order of entries already selected.
   const consulted = (consultedEntries || [])
     .map((s) => ({ source_id: s.source_id, consulted_at: s.consulted_at, outcome: s.outcome }))
     .sort((a, b) => (a.source_id + a.consulted_at < b.source_id + b.consulted_at ? -1 : 1));
@@ -132,11 +170,11 @@ function jwtSignatureStatus(offer, att, trust) {
     const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
     const total = (payload.totals || []).find((t) => t.type === "total");
     const title = payload.line_items?.[0]?.item?.title;
-    const expIso = payload.exp ? new Date(payload.exp * 1000).toISOString().replace(".000Z", "Z") : null;
+    const expMs = payload.exp ? payload.exp * 1000 : null;
     if (!total || total.amount !== offer.total_cost.amount_minor) return "failed";
     if (payload.currency !== offer.total_cost.currency) return "failed";
     if (title !== offer.item_identity) return "failed";
-    if (expIso !== offer.valid_until) return "failed";
+    if (expMs === null ? offer.valid_until != null : parseInstant(offer.valid_until) !== expMs) return "failed";
     const data = Buffer.from(`${parts[0]}.${parts[1]}`, "ascii");
     const sig = Buffer.from(parts[2], "base64url");
     const verifyWith = (keys) => keys.some((k) => {
@@ -236,12 +274,13 @@ function webhookArtifactFields(att) {
     const total = (body.totals || []).find((t) => t.type === "total");
     if (!total) return null;
     const headers = att.headers || {};
-    const completedAt = new Date(Number(headers["webhook-timestamp"]) * 1000).toISOString().replace(".000Z", "Z");
+    const completedMs = Number(headers["webhook-timestamp"]) * 1000;
+    const completedAt = new Date(completedMs).toISOString().replace(".000Z", "Z");
     const digestHeader = headers["content-digest"] || "";
     const digestB64 = digestHeader.replace(/^sha-256=:/, "").replace(/:$/, "");
     const actual = createHash("sha256").update(att.body_raw, "utf8").digest("base64");
     if (digestB64 !== actual) return null;
-    return { order_ref: body.id, amount_minor: total.amount, currency: body.currency || null, completed_at: completedAt };
+    return { order_ref: body.id, amount_minor: total.amount, currency: body.currency || null, completed_at: completedAt, completed_ms: completedMs };
   } catch {
     return null;
   }
@@ -265,7 +304,7 @@ export function outcomeArtifactMismatch(record) {
   if (f.order_ref !== o.order_ref) fields.push("order_ref");
   if (!o.amount_paid || f.amount_minor !== o.amount_paid.amount_minor) fields.push("amount_paid");
   if (f.currency && o.amount_paid && f.currency !== o.amount_paid.currency) fields.push("amount_paid.currency");
-  if (f.completed_at !== o.completed_at) fields.push("completed_at");
+  if (f.completed_ms !== parseInstant(o.completed_at)) fields.push("completed_at");
   return fields.length ? { fields, artifact: f } : null;
 }
 
@@ -320,10 +359,18 @@ export function signedOutcomeTime(record, trust) {
   const att = record.outcome?.attestation;
   if (att?.kind === "signed_order_webhook") {
     const f = webhookArtifactFields(att);
-    return f ? { at: f.completed_at, kind: "signed_webhook_timestamp" } : null;
+    return f ? { at: f.completed_at, ms: f.completed_ms, kind: "signed_webhook_timestamp" } : null;
   }
   if (att?.kind === "merchant_signature") {
-    return record.outcome?.completed_at ? { at: record.outcome.completed_at, kind: "signed_outcome_time" } : null;
+    const stated = record.outcome?.completed_at;
+    if (!stated) return null;
+    const ms = parseInstant(stated);
+    // The completion time is inside the signed outcome core, so a
+    // signature that verifies has bound this string — but a string
+    // that states no instant (missing offset, unparseable) cannot
+    // anchor a comparison. Reported as malformed, naming the field.
+    if (ms === null) return { malformed: "outcome.completed_at" };
+    return { at: stated, ms, kind: "signed_outcome_time" };
   }
   return null;
 }
@@ -334,11 +381,36 @@ export function signedOutcomeTime(record, trust) {
 // and emits the receipt). The checker never takes a commitment's time
 // from the record: the record's stated lodged_at is a claim, and only a
 // verified receipt for the record's digest gives the commitment a time.
-export function verifiedTimestampReceipt(record, trust) {
+//
+// Several receipts for one digest (experimental.9): the EARLIEST
+// verified receipt time governs. A verified receipt proves the digest
+// existed by its time; where several proofs exist, the commitment's
+// time is the earliest moment its existence is proven — the same
+// reading however the auditor's list is ordered, so the result cannot
+// depend on list order. (Versions up to experimental.8 took the first
+// matching receipt in the list.) A matching receipt whose time is
+// malformed states no instant and cannot govern; if every matching
+// receipt is malformed, the commitment's time cannot be established.
+export function governingTimestampReceipt(record, trust) {
   const digest = record.offer_set_commitment?.digest_hex;
   if (!digest) return null;
   const receipts = trust?.verified_timestamp_receipts || trust?.timestamp_receipts || [];
-  return receipts.find((r) => r && r.digest_hex === digest && (r.receipt_time || r.verified_at)) || null;
+  const matching = receipts.filter((r) => r && r.digest_hex === digest && (r.receipt_time || r.verified_at));
+  if (!matching.length) return null;
+  let best = null;
+  for (const r of matching) {
+    const timeStr = r.receipt_time || r.verified_at;
+    const ms = parseInstant(timeStr);
+    if (ms === null) continue;
+    if (!best || ms < best.ms) best = { receipt: r, time: timeStr, ms };
+  }
+  if (!best) return { malformed: true };
+  return best;
+}
+
+export function verifiedTimestampReceipt(record, trust) {
+  const gov = governingTimestampReceipt(record, trust);
+  return gov && !gov.malformed ? gov.receipt : null;
 }
 
 // Standing of the record's outside commitment. Two verified times are
@@ -353,23 +425,48 @@ export function commitmentStanding(record, trust) {
   if (!c || !c.digest_hex || !c.lodged_with) {
     return { valid: false, basis: "no outside commitment is recorded" };
   }
-  const receipt = verifiedTimestampReceipt(record, trust);
-  if (!receipt) {
+  const gov = governingTimestampReceipt(record, trust);
+  if (!gov) {
     return { valid: false, basis: "no verified timestamp receipt for the commitment digest was supplied by the auditor: the commitment's time is not taken from the record, so the committed level is unavailable" };
   }
-  const receiptTime = receipt.receipt_time || receipt.verified_at;
+  if (gov.malformed) {
+    return { valid: false, basis: `the verified timestamp receipt for the commitment digest carries no usable time: ${malformedTimeNote("verified_timestamp_receipts[].receipt_time")}, so the commitment's time cannot be established and the committed level is unavailable` };
+  }
+  const receiptTime = gov.time;
+  const receiptMs = gov.ms;
   const signedTime = signedOutcomeTime(record, trust);
   if (!signedTime) {
     return { valid: false, basis: "the merchant-signed outcome artifact does not verify under the auditor's trust input (or is absent), so there is no signed outcome time to anchor the commitment against and the committed level is unavailable" };
   }
+  if (signedTime.malformed) {
+    return { valid: false, basis: `${malformedTimeNote(signedTime.malformed)}: the signed outcome time states no instant, so there is no signed outcome time to anchor the commitment against and the committed level is unavailable` };
+  }
   if (c.lodged_with === record.agent_id) {
     return { valid: false, basis: "the commitment was lodged with the agent itself" };
   }
-  if (!(receiptTime < signedTime.at)) {
+  if (!(receiptMs < signedTime.ms)) {
     return { valid: false, basis: "the verified timestamp receipt time is not before the signed outcome time" };
   }
-  const eligibleOffers = (record.offers || []).filter((o) => o.obtained_at <= receiptTime);
-  const eligibleConsulted = (record.search?.sources_consulted || []).filter((x) => x.consulted_at <= receiptTime);
+  // Eligibility is decided on instants. An offer or consulted entry
+  // whose time is malformed cannot be shown to fall inside the
+  // commitment, and cannot be shown to fall outside it either: the
+  // check fails closed, naming the field.
+  const malformedFields = [];
+  const eligibleOffers = [];
+  for (const o of record.offers || []) {
+    const ms = parseInstant(o.obtained_at);
+    if (ms === null) { if (!malformedFields.includes("offers[].obtained_at")) malformedFields.push("offers[].obtained_at"); continue; }
+    if (ms <= receiptMs) eligibleOffers.push(o);
+  }
+  const eligibleConsulted = [];
+  for (const x of record.search?.sources_consulted || []) {
+    const ms = parseInstant(x.consulted_at);
+    if (ms === null) { if (!malformedFields.includes("search.sources_consulted[].consulted_at")) malformedFields.push("search.sources_consulted[].consulted_at"); continue; }
+    if (ms <= receiptMs) eligibleConsulted.push(x);
+  }
+  if (malformedFields.length) {
+    return { valid: false, basis: `a time the commitment check depends on is malformed: ${malformedFields.map(malformedTimeNote).join("; ")}, so no offer or consulted entry carrying it can be placed inside or outside the commitment and the committed level is unavailable` };
+  }
   if (commitmentDigest(eligibleOffers, eligibleConsulted) !== c.digest_hex) {
     return { valid: false, basis: "the commitment digest does not recompute over the recorded offers and consulted list" };
   }
@@ -377,6 +474,7 @@ export function commitmentStanding(record, trust) {
     valid: true,
     basis: "digest recomputes over the recorded offers and consulted list; a verified timestamp receipt for the digest was supplied by the auditor; the verified receipt time precedes the signed outcome time",
     receipt_time: receiptTime,
+    receipt_ms: receiptMs,
     lodged_at: receiptTime,
     covered_consulted: eligibleConsulted.map((x) => x.source_id),
   };
@@ -396,14 +494,11 @@ export function computeOfferLevel(record, offer, trust) {
     return { level: "asserted", signature_failed: true, basis: "claimed merchant signature FAILED to verify under the trust input and under the record-carried key; treated as asserted and reported as a finding" };
   }
   const standing = commitmentStanding(record, trust);
-  if (standing.valid && offer.obtained_at <= standing.receipt_time) {
+  const obtainedMs = parseInstant(offer.obtained_at);
+  if (standing.valid && obtainedMs !== null && obtainedMs <= standing.receipt_ms) {
     return { level: "committed", basis: "offer is inside a commitment (offers + consulted list) whose digest recomputes and whose verified timestamp receipt time precedes the signed outcome time" };
   }
   return { level: "asserted", basis: "no verifying merchant signature and no valid outside commitment; the record's word only" };
-}
-
-function ts(s) {
-  return Date.parse(s);
 }
 
 // The reference time for every comparison in this checker. It must be
@@ -415,9 +510,10 @@ function ts(s) {
 // comparison cannot be established.
 export function referenceTime(record, trust) {
   const standing = commitmentStanding(record, trust);
-  if (standing.valid) return { at: standing.receipt_time, kind: "verified_timestamp_receipt_time" };
+  if (standing.valid) return { at: standing.receipt_time, ms: standing.receipt_ms, kind: "verified_timestamp_receipt_time" };
   const signedTime = signedOutcomeTime(record, trust);
-  if (signedTime) return { at: signedTime.at, kind: signedTime.kind };
+  if (signedTime && !signedTime.malformed) return { at: signedTime.at, ms: signedTime.ms, kind: signedTime.kind };
+  if (signedTime?.malformed) return { at: null, kind: "none", malformed: signedTime.malformed };
   return { at: null, kind: "none" };
 }
 
@@ -432,20 +528,34 @@ function unstatedNotes(offers) {
   return s;
 }
 
-export function comparableOffers(record, chosen, trust) {
+// Comparable offers, with the fields whose malformed times excluded
+// an offer. An offer whose obtained_at is malformed, or whose stated
+// valid_until is malformed, states no usable instant and is excluded
+// (fail closed); the exclusion is reported so the check that depends
+// on it can name the field.
+export function comparableOffersDetailed(record, chosen, trust) {
   const ref = referenceTime(record, trust);
-  if (!ref.at) return [];
-  const refTs = ts(ref.at);
-  return (record.offers || []).filter(
-    (o) =>
-      o.offer_id !== chosen.offer_id &&
-      o.item_identity === chosen.item_identity &&
-      ts(o.obtained_at) <= refTs &&
-      // valid_until may be null: the offer object states no expiry
-      // (the UCP reference server's checkout does). Recorded as null,
-      // never invented; such an offer is valid at the reference time.
-      (o.valid_until == null || ts(o.valid_until) >= refTs)
-  );
+  if (!ref.at) return { offers: [], malformed: [] };
+  const refTs = ref.ms;
+  const malformed = [];
+  const offers = (record.offers || []).filter((o) => {
+    if (o.offer_id === chosen.offer_id || o.item_identity !== chosen.item_identity) return false;
+    const obtainedMs = parseInstant(o.obtained_at);
+    if (obtainedMs === null) { if (!malformed.includes("offers[].obtained_at")) malformed.push("offers[].obtained_at"); return false; }
+    if (obtainedMs > refTs) return false;
+    // valid_until may be null: the offer object states no expiry
+    // (the UCP reference server's checkout does). Recorded as null,
+    // never invented; such an offer is valid at the reference time.
+    if (o.valid_until == null) return true;
+    const untilMs = parseInstant(o.valid_until);
+    if (untilMs === null) { if (!malformed.includes("offers[].valid_until")) malformed.push("offers[].valid_until"); return false; }
+    return untilMs >= refTs;
+  });
+  return { offers, malformed };
+}
+
+export function comparableOffers(record, chosen, trust) {
+  return comparableOffersDetailed(record, chosen, trust).offers;
 }
 
 function costOf(o) {
@@ -515,15 +625,21 @@ export function checkRecord(record, trust = { merchants: {} }) {
     if (!chosen) {
       push("best_recorded_offer", "not_established", [], fields, "the chosen offer is not among the recorded offers");
     } else {
-      comparables = comparableOffers(record, chosen, trust);
+      const detailed = comparableOffersDetailed(record, chosen, trust);
+      comparables = detailed.offers;
       const ref = referenceTime(record, trust);
       const reliedOffers = [chosen, ...comparables];
+      const malformedNote = detailed.malformed.length
+        ? ` Comparable offer(s) were excluded because ${detailed.malformed.map(malformedTimeNote).join("; ")}.`
+        : ref.malformed
+          ? ` ${malformedTimeNote(ref.malformed)}.`
+          : "";
       if (!ref.at) {
         push("best_recorded_offer", "not_established", [chosen], fields,
-          "no verified reference time is available: there is no verified timestamp receipt and no merchant-signed outcome carrying a verified time, so the offer comparison cannot be established. The record's stated completion time and the agent's stated decision time do not count as a reference time.");
+          "no verified reference time is available: there is no verified timestamp receipt and no merchant-signed outcome carrying a verified time, so the offer comparison cannot be established. The record's stated completion time and the agent's stated decision time do not count as a reference time." + malformedNote);
       } else if (comparables.length === 0) {
         push("best_recorded_offer", "not_established", [chosen], fields,
-          `no other recorded offer is for the same item and was obtained at or before the reference time (${ref.kind}: ${ref.at}) and valid at it; a record with one comparable offer cannot pass the comparison. The agent's stated decision time is not used.`);
+          `no other recorded offer is for the same item and was obtained at or before the reference time (${ref.kind}: ${ref.at}) and valid at it; a record with one comparable offer cannot pass the comparison. The agent's stated decision time is not used.` + malformedNote);
       } else {
         const priorities = record.instruction?.priorities;
         if (Array.isArray(priorities) && priorities.length > 0) {

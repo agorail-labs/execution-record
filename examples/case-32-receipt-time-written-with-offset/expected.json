@@ -1,0 +1,13 @@
+{
+  "case": "case-32-receipt-time-written-with-offset",
+  "title": "Receipt time written with a +01:00 offset, earlier than the outcome's Z time",
+  "checks": {
+    "mandate_fidelity": "established",
+    "best_recorded_offer": "established",
+    "search_completeness": "established",
+    "payments_stated": "established",
+    "price_provenance_stated": "established",
+    "paid_as_quoted": "established"
+  },
+  "finding_expected": false
+}
