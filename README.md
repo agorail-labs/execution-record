@@ -56,6 +56,8 @@ https://doi.org/10.5281/zenodo.24674691
 
 Preprint (all versions): https://doi.org/10.5281/zenodo.24674690
 
+An experimental profile building on this work: [Authorization Evidence Links](https://github.com/agorail-labs/authorization-evidence-links)
+
 ## Layout
 
 | Path | Contents |
