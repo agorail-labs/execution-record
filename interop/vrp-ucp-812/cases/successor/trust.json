@@ -1,0 +1,16 @@
+{
+  "simulated": true,
+  "merchants": {
+    "example-host.invalid": {
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAlMju1VqkqoCTA4wPf/bezhqbbgUAR848518RpZkDV3g=\n-----END PUBLIC KEY-----\n"
+    }
+  },
+  "verified_timestamp_receipts": [
+    {
+      "digest_hex": "faa6d5b6b677c1694a6a5457390b52deef1d7755b665878e81781a85614e7c56",
+      "receipt_time": "2026-06-02T12:07:00Z",
+      "lodged_with": "simulated-registry (SIMULATED outside party)",
+      "verification": "SIMULATED fixture receipt"
+    }
+  ]
+}

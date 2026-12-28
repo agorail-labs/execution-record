@@ -1,0 +1,155 @@
+{
+  "record_id": "rec-ucp812-successor",
+  "agent_id": "agent-synthetic-ucp812",
+  "instruction": {
+    "text": "Book the example stay if the booking session matches the host-signed offer; the third-party display is not an offer to accept.",
+    "constraints": {
+      "max_total": {
+        "amount_minor": 48000,
+        "currency": "EUR"
+      }
+    },
+    "priorities": [
+      "total_cost"
+    ],
+    "issued_at": "2026-06-02T11:59:00Z",
+    "issued_by": "guest-synthetic"
+  },
+  "search": {
+    "policy": {
+      "policy_id": "policy-ucp812",
+      "policy_version": "1",
+      "sources": [
+        "host-domain-direct",
+        "third-party-display"
+      ]
+    },
+    "sources_consulted": [
+      {
+        "source_id": "host-domain-direct",
+        "consulted_at": "2026-06-02T12:01:00Z",
+        "outcome": "offer_obtained"
+      },
+      {
+        "source_id": "third-party-display",
+        "consulted_at": "2026-06-02T12:01:00Z",
+        "outcome": "offer_obtained"
+      }
+    ]
+  },
+  "offers": [
+    {
+      "offer_id": "signed-480-original",
+      "source_id": "host-domain-direct",
+      "merchant_id": "example-host.invalid",
+      "item_identity": "stay:example-property 2026-09-12/2026-09-15 guests=2",
+      "total_cost": {
+        "amount_minor": 48000,
+        "currency": "EUR",
+        "components": {
+          "items": 48000,
+          "shipping": 0,
+          "tax": 0,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": 0,
+      "obtained_at": "2026-06-02T12:00:00Z",
+      "valid_until": "2026-06-02T12:10:00Z",
+      "attestation": {
+        "kind": "merchant_signature",
+        "algorithm": "Ed25519",
+        "simulated": true,
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAlMju1VqkqoCTA4wPf/bezhqbbgUAR848518RpZkDV3g=\n-----END PUBLIC KEY-----\n",
+        "signature_b64": "9etq67U+V8uts8cCV4byAScvw1aid4rVRXd35O6nj03qbVXZVLzqLtoW0feE10226CIi2PoV43ENBacpB50nCA=="
+      }
+    },
+    {
+      "offer_id": "signed-500-successor",
+      "source_id": "host-domain-direct",
+      "merchant_id": "example-host.invalid",
+      "item_identity": "stay:example-property 2026-09-12/2026-09-15 guests=2",
+      "total_cost": {
+        "amount_minor": 50000,
+        "currency": "EUR",
+        "components": {
+          "items": 50000,
+          "shipping": 0,
+          "tax": 0,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": 0,
+      "obtained_at": "2026-06-02T12:06:00Z",
+      "valid_until": "2026-06-02T12:16:00Z",
+      "attestation": {
+        "kind": "merchant_signature",
+        "algorithm": "Ed25519",
+        "simulated": true,
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAlMju1VqkqoCTA4wPf/bezhqbbgUAR848518RpZkDV3g=\n-----END PUBLIC KEY-----\n",
+        "signature_b64": "diQLk2sgOeZukS/P8S32QY5YYiCb/VWYX8rV4NyzOBrDcA0nenK2ZTRt65eOn/MyTEEK4M7SfIkwrneI0IabAw=="
+      }
+    },
+    {
+      "offer_id": "display-400-third-party",
+      "source_id": "third-party-display",
+      "merchant_id": "example-host.invalid",
+      "item_identity": "stay:example-property 2026-09-12/2026-09-15 guests=2",
+      "total_cost": {
+        "amount_minor": 40000,
+        "currency": "EUR",
+        "components": {
+          "items": 40000,
+          "shipping": 0,
+          "tax": 0,
+          "fees": 0
+        }
+      },
+      "delivery_promise_days": 0,
+      "obtained_at": "2026-06-02T12:01:00Z",
+      "valid_until": null,
+      "attestation": {
+        "kind": "none"
+      }
+    }
+  ],
+  "offer_set_commitment": {
+    "digest_hex": "faa6d5b6b677c1694a6a5457390b52deef1d7755b665878e81781a85614e7c56",
+    "lodged_with": "simulated-registry (SIMULATED outside party)",
+    "lodged_at": "2026-06-02T12:07:00Z",
+    "simulated": true
+  },
+  "choice": {
+    "chosen_offer_id": "signed-500-successor",
+    "stated_reason": "The host-signed offer is the only Business-issued offer; the session total equals it.",
+    "decided_at": "2026-06-02T12:07:30Z",
+    "decided_by": "agent-synthetic-ucp812"
+  },
+  "interests": {
+    "payments_from_sources": [],
+    "price_used_buyer_data": false
+  },
+  "outcome": {
+    "amount_paid": {
+      "amount_minor": 50000,
+      "currency": "EUR"
+    },
+    "order_ref": "session-rec-ucp812-successor",
+    "completed_at": "2026-06-02T12:08:00Z",
+    "attestation": {
+      "kind": "merchant_signature",
+      "algorithm": "Ed25519",
+      "simulated": true,
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAlMju1VqkqoCTA4wPf/bezhqbbgUAR848518RpZkDV3g=\n-----END PUBLIC KEY-----\n",
+      "signature_b64": "uVMUC1XTzdcdP9+DnHb5YBI9tlWABKmXE/chnW/LvY+UCrmr75FoyqvvVC6OdJGlTnlGO//rP1we5reN2PZOBg=="
+    }
+  },
+  "retrieval": {
+    "record_location": "agent-systems (simulated)",
+    "retention_until": null,
+    "third_party": {
+      "retrievable": false,
+      "method": "none_defined"
+    }
+  }
+}

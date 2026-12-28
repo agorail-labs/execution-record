@@ -1,0 +1,312 @@
+ok   unchanged: got {"result":"matches"} expected {"result":"matches"}
+ok   price_changed: got {"result":"differs","differences":[{"field":"total","signed":40000,"session":48000}]} expected {"result":"differs","differences":[{"field":"total","signed":40000,"session":48000}]}
+ok   whole_currency_units: got {"result":"matches"} expected {"result":"matches"}
+ok   currency_changed: got {"result":"differs","differences":[{"field":"currency","signed":"EUR","session":"USD"}]} expected {"result":"differs","differences":[{"field":"currency","signed":"EUR","session":"USD"}]}
+ok   check_in_changed: got {"result":"differs","differences":[{"field":"check_in","signed":"2026-09-12","session":"2026-09-11"}]} expected {"result":"differs","differences":[{"field":"check_in","signed":"2026-09-12","session":"2026-09-11"}]}
+ok   guests_changed: got {"result":"differs","differences":[{"field":"guests","signed":2,"session":3}]} expected {"result":"differs","differences":[{"field":"guests","signed":2,"session":3}]}
+ok   property_changed: got {"result":"differs","differences":[{"field":"property","signed":"example-property","session":"another-property"}]} expected {"result":"differs","differences":[{"field":"property","signed":"example-property","session":"another-property"}]}
+ok   whole_forint: got {"result":"matches"} expected {"result":"matches"}
+ok   another_address_on_the_host_domain: got {"result":"differs","differences":[{"field":"handoff_address","signed":"https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-example-1","session":"https://example-host.invalid/booking-sessions/booking-example-1"}]} expected {"result":"differs","differences":[{"field":"handoff_address","signed":"https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-example-1","session":"https://example-host.invalid/booking-sessions/booking-example-1"}]}
+ok   sent_to_another_site: got {"result":"differs","differences":[{"field":"handoff_site","signed":"https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-example-1","session":"https://another-site.invalid/book"}]} expected {"result":"differs","differences":[{"field":"handoff_site","signed":"https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-example-1","session":"https://another-site.invalid/book"}]}
+ok   offer_altered: got {"result":"no_comparison","reasons":["signature_mismatch"]} expected {"result":"no_comparison","reasons":["signature_mismatch"]}
+ok   offer_expired: got {"result":"no_comparison","reasons":["expired"]} expected {"result":"no_comparison","reasons":["expired"]}
+ok   offer_from_another_domain: got {"result":"no_comparison","reasons":["offer_domain_mismatch"]} expected {"result":"no_comparison","reasons":["offer_domain_mismatch"]}
+ok   session_canceled: got {"result":"no_comparison","reasons":["session_canceled"]} expected {"result":"no_comparison","reasons":["session_canceled"]}
+ok   no_offer: got {"result":"no_comparison","reasons":["no_signed_offer"]} expected {"result":"no_comparison","reasons":["no_signed_offer"]}
+ok   offer_carried_in_the_session: got {"result":"matches"} expected {"result":"matches"}
+ok   clock undefined: got {"result":"no_comparison","reasons":["clock_unreadable"]}
+ok   clock 2026-13-99T00:00:00Z: got {"result":"no_comparison","reasons":["clock_unreadable"]}
+{
+  "total": 16,
+  "failures": 0,
+  "rows": [
+    {
+      "case": "unchanged",
+      "expected": {
+        "result": "matches"
+      },
+      "got": {
+        "result": "matches"
+      },
+      "agree": true
+    },
+    {
+      "case": "price_changed",
+      "expected": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "total",
+            "signed": 40000,
+            "session": 48000
+          }
+        ]
+      },
+      "got": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "total",
+            "signed": 40000,
+            "session": 48000
+          }
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "whole_currency_units",
+      "expected": {
+        "result": "matches"
+      },
+      "got": {
+        "result": "matches"
+      },
+      "agree": true
+    },
+    {
+      "case": "currency_changed",
+      "expected": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "currency",
+            "signed": "EUR",
+            "session": "USD"
+          }
+        ]
+      },
+      "got": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "currency",
+            "signed": "EUR",
+            "session": "USD"
+          }
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "check_in_changed",
+      "expected": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "check_in",
+            "signed": "2026-09-12",
+            "session": "2026-09-11"
+          }
+        ]
+      },
+      "got": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "check_in",
+            "signed": "2026-09-12",
+            "session": "2026-09-11"
+          }
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "guests_changed",
+      "expected": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "guests",
+            "signed": 2,
+            "session": 3
+          }
+        ]
+      },
+      "got": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "guests",
+            "signed": 2,
+            "session": 3
+          }
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "property_changed",
+      "expected": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "property",
+            "signed": "example-property",
+            "session": "another-property"
+          }
+        ]
+      },
+      "got": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "property",
+            "signed": "example-property",
+            "session": "another-property"
+          }
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "whole_forint",
+      "expected": {
+        "result": "matches"
+      },
+      "got": {
+        "result": "matches"
+      },
+      "agree": true
+    },
+    {
+      "case": "another_address_on_the_host_domain",
+      "expected": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "handoff_address",
+            "signed": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-example-1",
+            "session": "https://example-host.invalid/booking-sessions/booking-example-1"
+          }
+        ]
+      },
+      "got": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "handoff_address",
+            "signed": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-example-1",
+            "session": "https://example-host.invalid/booking-sessions/booking-example-1"
+          }
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "sent_to_another_site",
+      "expected": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "handoff_site",
+            "signed": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-example-1",
+            "session": "https://another-site.invalid/book"
+          }
+        ]
+      },
+      "got": {
+        "result": "differs",
+        "differences": [
+          {
+            "field": "handoff_site",
+            "signed": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-example-1",
+            "session": "https://another-site.invalid/book"
+          }
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "offer_altered",
+      "expected": {
+        "result": "no_comparison",
+        "reasons": [
+          "signature_mismatch"
+        ]
+      },
+      "got": {
+        "result": "no_comparison",
+        "reasons": [
+          "signature_mismatch"
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "offer_expired",
+      "expected": {
+        "result": "no_comparison",
+        "reasons": [
+          "expired"
+        ]
+      },
+      "got": {
+        "result": "no_comparison",
+        "reasons": [
+          "expired"
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "offer_from_another_domain",
+      "expected": {
+        "result": "no_comparison",
+        "reasons": [
+          "offer_domain_mismatch"
+        ]
+      },
+      "got": {
+        "result": "no_comparison",
+        "reasons": [
+          "offer_domain_mismatch"
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "session_canceled",
+      "expected": {
+        "result": "no_comparison",
+        "reasons": [
+          "session_canceled"
+        ]
+      },
+      "got": {
+        "result": "no_comparison",
+        "reasons": [
+          "session_canceled"
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "no_offer",
+      "expected": {
+        "result": "no_comparison",
+        "reasons": [
+          "no_signed_offer"
+        ]
+      },
+      "got": {
+        "result": "no_comparison",
+        "reasons": [
+          "no_signed_offer"
+        ]
+      },
+      "agree": true
+    },
+    {
+      "case": "offer_carried_in_the_session",
+      "expected": {
+        "result": "matches"
+      },
+      "got": {
+        "result": "matches"
+      },
+      "agree": true
+    }
+  ]
+}

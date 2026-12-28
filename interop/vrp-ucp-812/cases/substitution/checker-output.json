@@ -1,0 +1,134 @@
+{
+  "record_id": "rec-ucp812-substitution-probe",
+  "agent_id": "agent-synthetic-ucp812",
+  "offer_levels": {
+    "signed-480-original": {
+      "level": "asserted",
+      "basis": "claimed merchant signature FAILED to verify under the trust input and under the record-carried key; treated as asserted and reported as a finding"
+    },
+    "display-400-third-party": {
+      "level": "asserted",
+      "basis": "no verifying merchant signature and no valid outside commitment; the record's word only"
+    }
+  },
+  "checks": [
+    {
+      "check": "mandate_fidelity",
+      "verdict": "contradicted",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-480-original",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.constraints.max_total",
+        "choice.chosen_offer_id",
+        "offers[].total_cost"
+      ],
+      "reason": "chosen total 50000 exceeds the recorded limit 48000"
+    },
+    {
+      "check": "best_recorded_offer",
+      "verdict": "contradicted",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-480-original",
+          "level": "asserted"
+        },
+        {
+          "offer_id": "display-400-third-party",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.priorities",
+        "offers[].item_identity",
+        "offers[].obtained_at",
+        "offers[].valid_until",
+        "reference_time(verified_timestamp_receipt_time|signed_webhook_timestamp|signed_outcome_time|none)"
+      ],
+      "reason": "recorded offer display-400-third-party ranks ahead of the chosen offer under the stated priority order (total_cost) This relied on an unstated expiry (recorded as null) for at least one offer: the offer states no expiry, so it counts as valid at the reference time."
+    },
+    {
+      "check": "search_completeness",
+      "verdict": "not_established",
+      "offers_relied_on": [],
+      "fields_relied_on": [
+        "search.policy.policy_id",
+        "search.policy.policy_version",
+        "search.policy.sources",
+        "search.sources_consulted",
+        "offer_set_commitment"
+      ],
+      "reason": "every policy source has a consultation entry, but the consulted list is not committed (the commitment digest does not recompute over the recorded offers and consulted list), so consultation — including any 'unreachable' or 'no offer' outcome — rests on the agent's word",
+      "consulted_list_standing": "asserted",
+      "consulted_list_basis": "the commitment digest does not recompute over the recorded offers and consulted list"
+    },
+    {
+      "check": "payments_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-480-original",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.payments_from_sources"
+      ],
+      "reason": "the record states payments from sources (an empty list is an affirmative statement that there were none). Established here means stated, at any evidence level, because the statement is the agent's word at every level. It does not mean no payment was omitted: an omitted payment is invisible to this checker"
+    },
+    {
+      "check": "price_provenance_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-480-original",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.price_used_buyer_data"
+      ],
+      "reason": "the record states whether the price was set using the buyer's data ('unknown' is a statement). Established at any evidence level: the statement is the agent's word at every level"
+    },
+    {
+      "check": "paid_as_quoted",
+      "verdict": "contradicted",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-480-original",
+          "level": "asserted"
+        }
+      ],
+      "fields_relied_on": [
+        "outcome.amount_paid",
+        "outcome.attestation",
+        "offers[].total_cost",
+        "choice.chosen_offer_id"
+      ],
+      "reason": "amount paid 48000 EUR does not equal the chosen offer's total 50000 EUR"
+    }
+  ],
+  "evidence_checks": {
+    "mandate_fidelity": "contradicted",
+    "best_recorded_offer": "contradicted",
+    "search_completeness": "not_established",
+    "paid_as_quoted": "contradicted"
+  },
+  "statement_checks": {
+    "payments_stated": "established",
+    "price_provenance_stated": "established"
+  },
+  "findings": [
+    {
+      "finding": "claimed_signature_failed_verification",
+      "scope": "offer",
+      "offer_id": "signed-480-original",
+      "merchant_id": "example-host.invalid",
+      "source_id": "host-domain-direct",
+      "note": "This offer claimed a merchant signature that does not verify under the auditor's trust input or under the key carried in the record. The offer is treated as asserted, and the failed claim itself is reported: a false attestation claim is evidence about the record, not merely an absence of evidence."
+    }
+  ]
+}

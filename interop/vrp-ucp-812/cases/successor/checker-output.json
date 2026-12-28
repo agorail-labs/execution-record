@@ -1,0 +1,133 @@
+{
+  "record_id": "rec-ucp812-successor",
+  "agent_id": "agent-synthetic-ucp812",
+  "offer_levels": {
+    "signed-480-original": {
+      "level": "attested",
+      "basis": "merchant signature verifies over the offer core under a key from the auditor's trust input"
+    },
+    "signed-500-successor": {
+      "level": "attested",
+      "basis": "merchant signature verifies over the offer core under a key from the auditor's trust input"
+    },
+    "display-400-third-party": {
+      "level": "committed",
+      "basis": "offer is inside a commitment (offers + consulted list) whose digest recomputes and whose verified timestamp receipt time precedes the signed outcome time"
+    }
+  },
+  "checks": [
+    {
+      "check": "mandate_fidelity",
+      "verdict": "contradicted",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-500-successor",
+          "level": "attested"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.constraints.max_total",
+        "choice.chosen_offer_id",
+        "offers[].total_cost"
+      ],
+      "reason": "chosen total 50000 exceeds the recorded limit 48000"
+    },
+    {
+      "check": "best_recorded_offer",
+      "verdict": "contradicted",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-500-successor",
+          "level": "attested"
+        },
+        {
+          "offer_id": "signed-480-original",
+          "level": "attested"
+        },
+        {
+          "offer_id": "display-400-third-party",
+          "level": "committed"
+        }
+      ],
+      "fields_relied_on": [
+        "instruction.priorities",
+        "offers[].item_identity",
+        "offers[].obtained_at",
+        "offers[].valid_until",
+        "reference_time(verified_timestamp_receipt_time|signed_webhook_timestamp|signed_outcome_time|none)"
+      ],
+      "reason": "recorded offer signed-480-original ranks ahead of the chosen offer under the stated priority order (total_cost) This relied on an unstated expiry (recorded as null) for at least one offer: the offer states no expiry, so it counts as valid at the reference time."
+    },
+    {
+      "check": "search_completeness",
+      "verdict": "established",
+      "offers_relied_on": [],
+      "fields_relied_on": [
+        "search.policy.policy_id",
+        "search.policy.policy_version",
+        "search.policy.sources",
+        "search.sources_consulted",
+        "offer_set_commitment"
+      ],
+      "reason": "every policy source has a consultation entry, and the consulted list is inside the valid outside commitment (an entry recorded as unreachable counts as consulted and recorded)",
+      "consulted_list_standing": "committed",
+      "consulted_list_basis": "digest recomputes over the recorded offers and consulted list; a verified timestamp receipt for the digest was supplied by the auditor; the verified receipt time precedes the signed outcome time"
+    },
+    {
+      "check": "payments_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-500-successor",
+          "level": "attested"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.payments_from_sources"
+      ],
+      "reason": "the record states payments from sources (an empty list is an affirmative statement that there were none). Established here means stated, at any evidence level, because the statement is the agent's word at every level. It does not mean no payment was omitted: an omitted payment is invisible to this checker"
+    },
+    {
+      "check": "price_provenance_stated",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-500-successor",
+          "level": "attested"
+        }
+      ],
+      "fields_relied_on": [
+        "interests.price_used_buyer_data"
+      ],
+      "reason": "the record states whether the price was set using the buyer's data ('unknown' is a statement). Established at any evidence level: the statement is the agent's word at every level"
+    },
+    {
+      "check": "paid_as_quoted",
+      "verdict": "established",
+      "offers_relied_on": [
+        {
+          "offer_id": "signed-500-successor",
+          "level": "attested"
+        }
+      ],
+      "fields_relied_on": [
+        "outcome.amount_paid",
+        "outcome.attestation",
+        "offers[].total_cost",
+        "choice.chosen_offer_id"
+      ],
+      "reason": "the amount paid equals the chosen offer's total, and the merchant-signed outcome artifact covering the order reference, amount paid and signed outcome time verifies"
+    }
+  ],
+  "evidence_checks": {
+    "mandate_fidelity": "contradicted",
+    "best_recorded_offer": "contradicted",
+    "search_completeness": "established",
+    "paid_as_quoted": "established"
+  },
+  "statement_checks": {
+    "payments_stated": "established",
+    "price_provenance_stated": "established"
+  },
+  "findings": []
+}
