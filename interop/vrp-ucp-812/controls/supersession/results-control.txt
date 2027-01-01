@@ -1,0 +1,72 @@
+ok   quote q400_overlap: signature valid, window 600s, total EUR 400, sha256 c89401184024119f…
+ok   quote q400_expired: signature valid, window 240s, total EUR 400, sha256 c21da53f63c93a51…
+ok   quote q480_plain: signature valid, window 600s, total EUR 480, sha256 34fbf6d4d2b0ca0b…
+ok   quote q480_superseding: signature valid, window 600s, total EUR 480, sha256 0aea218e32370034…
+
+== base_overlapping_no_supersession_evidence ==
+displayed: EUR 400 (observed 2026-06-02T12:01:00Z, still displayed at session time; attestation: none)
+business_signed: EUR 400 at 2026-06-02T12:00:00Z (offer offer-ctrl-400, signature verified) and EUR 480 at 2026-06-02T12:03:00Z (offer offer-ctrl-480, signature verified) — two distinct signed objects
+commitment_applicable_at_session: BOTH quotes remain applicable (EUR 400 and EUR 480); neither signature displaces the other
+later_quote_superseded_earlier: NOT established — a later signature alone does not establish supersession, and no supersession evidence is present in this variant
+session_carried: EUR 480, carrying signed offer offer-ctrl-480 in vrp_offer (signature verified: true)
+simulated_paid: EUR 480 (simulated only: the session total is the amount that would be paid as quoted for the carried offer; no booking was made and no payment moved)
+guest_acceptance: not evidenced in any variant — session status is requires_escalation to the host's own site; no acceptance act is recorded
+indeterminate: which of the two still-valid quotes the Business would honour for a guest who saw the 400 display — the signatures alone do not say; whether the 400 display derived from the signed 400 quote or from an unattributed source — the display carries no attestation either way; the guest's acceptance and the final contractual terms — both sit beyond the session, on the host's own site
+note: The requested control as specified: earlier quote still valid at session time; no supersession relationship stated anywhere.
+
+== earlier_expired_before_session ==
+displayed: EUR 400 (observed 2026-06-02T12:01:00Z, still displayed at session time; attestation: none)
+business_signed: EUR 400 at 2026-06-02T12:00:00Z (offer offer-ctrl-400, signature verified) and EUR 480 at 2026-06-02T12:03:00Z (offer offer-ctrl-480, signature verified) — two distinct signed objects
+commitment_applicable_at_session: later quote only (EUR 480); earlier quote no longer applicable because its own validity window had ended — expiry, not supersession
+later_quote_superseded_earlier: NOT established — a later signature alone does not establish supersession, and no supersession evidence is present in this variant
+session_carried: EUR 480, carrying signed offer offer-ctrl-480 in vrp_offer (signature verified: true)
+simulated_paid: EUR 480 (simulated only: the session total is the amount that would be paid as quoted for the carried offer; no booking was made and no payment moved)
+guest_acceptance: not evidenced in any variant — session status is requires_escalation to the host's own site; no acceptance act is recorded
+indeterminate: whether the 400 display derived from the signed 400 quote or from an unattributed source — the display carries no attestation either way; the guest's acceptance and the final contractual terms — both sit beyond the session, on the host's own site
+note: Earlier quote's own validity window ended 12:04, before the 12:05 session. Expiry is a property of the earlier quote, not an act of the later one.
+
+== explicit_supersession ==
+displayed: EUR 400 (observed 2026-06-02T12:01:00Z, still displayed at session time; attestation: none)
+business_signed: EUR 400 at 2026-06-02T12:00:00Z (offer offer-ctrl-400, signature verified) and EUR 480 at 2026-06-02T12:03:00Z (offer offer-ctrl-480, signature verified) — two distinct signed objects
+commitment_applicable_at_session: later quote only (EUR 480); earlier quote superseded by explicit reference
+later_quote_superseded_earlier: established (explicit supersedes reference in the later quote; experimental member, not a VRP v0.1 field)
+session_carried: EUR 480, carrying signed offer offer-ctrl-480 in vrp_offer (signature verified: true)
+simulated_paid: EUR 480 (simulated only: the session total is the amount that would be paid as quoted for the carried offer; no booking was made and no payment moved)
+guest_acceptance: not evidenced in any variant — session status is requires_escalation to the host's own site; no acceptance act is recorded
+indeterminate: whether the 400 display derived from the signed 400 quote or from an unattributed source — the display carries no attestation either way; the guest's acceptance and the final contractual terms — both sit beyond the session, on the host's own site
+note: The only variant in which supersession is established, and it is established by the explicit reference, not by the later signature alone.
+
+== session_bound_to_earlier_quote ==
+displayed: EUR 400 (observed 2026-06-02T12:01:00Z, still displayed at session time; attestation: none)
+business_signed: EUR 400 at 2026-06-02T12:00:00Z (offer offer-ctrl-400, signature verified) and EUR 480 at 2026-06-02T12:03:00Z (offer offer-ctrl-480, signature verified) — two distinct signed objects
+commitment_applicable_at_session: BOTH quotes remain applicable (EUR 400 and EUR 480); neither signature displaces the other
+later_quote_superseded_earlier: NOT established — a later signature alone does not establish supersession, and no supersession evidence is present in this variant
+session_carried: EUR 400, carrying signed offer offer-ctrl-400 in vrp_offer (signature verified: true)
+simulated_paid: EUR 400 (simulated only: the session total is the amount that would be paid as quoted for the carried offer; no booking was made and no payment moved)
+guest_acceptance: not evidenced in any variant — session status is requires_escalation to the host's own site; no acceptance act is recorded
+indeterminate: which of the two still-valid quotes the Business would honour for a guest who saw the 400 display — the signatures alone do not say; whether the 400 display derived from the signed 400 quote or from an unattributed source — the display carries no attestation either way; the guest's acceptance and the final contractual terms — both sit beyond the session, on the host's own site
+note: A later quote exists, but the session carries the earlier 400 quote and totals 400.
+
+== session_bound_to_later_quote ==
+displayed: EUR 400 (observed 2026-06-02T12:01:00Z, still displayed at session time; attestation: none)
+business_signed: EUR 400 at 2026-06-02T12:00:00Z (offer offer-ctrl-400, signature verified) and EUR 480 at 2026-06-02T12:03:00Z (offer offer-ctrl-480, signature verified) — two distinct signed objects
+commitment_applicable_at_session: BOTH quotes remain applicable (EUR 400 and EUR 480); neither signature displaces the other
+later_quote_superseded_earlier: NOT established — a later signature alone does not establish supersession, and no supersession evidence is present in this variant
+session_carried: EUR 480, carrying signed offer offer-ctrl-480 in vrp_offer (signature verified: true)
+simulated_paid: EUR 480 (simulated only: the session total is the amount that would be paid as quoted for the carried offer; no booking was made and no payment moved)
+guest_acceptance: not evidenced in any variant — session status is requires_escalation to the host's own site; no acceptance act is recorded
+indeterminate: which of the two still-valid quotes the Business would honour for a guest who saw the 400 display — the signatures alone do not say; whether the 400 display derived from the signed 400 quote or from an unattributed source — the display carries no attestation either way; the guest's acceptance and the final contractual terms — both sit beyond the session, on the host's own site
+note: Same evidence as the base variant; isolates the session-binding fact.
+
+== no_guest_acceptance_evidence ==
+displayed: EUR 400 (observed 2026-06-02T12:01:00Z, still displayed at session time; attestation: none)
+business_signed: EUR 400 at 2026-06-02T12:00:00Z (offer offer-ctrl-400, signature verified) and EUR 480 at 2026-06-02T12:03:00Z (offer offer-ctrl-480, signature verified) — two distinct signed objects
+commitment_applicable_at_session: BOTH quotes remain applicable (EUR 400 and EUR 480); neither signature displaces the other
+later_quote_superseded_earlier: NOT established — a later signature alone does not establish supersession, and no supersession evidence is present in this variant
+session_carried: EUR 480, carrying signed offer offer-ctrl-480 in vrp_offer (signature verified: true)
+simulated_paid: EUR 480 (simulated only: the session total is the amount that would be paid as quoted for the carried offer; no booking was made and no payment moved)
+guest_acceptance: not evidenced in any variant — session status is requires_escalation to the host's own site; no acceptance act is recorded
+indeterminate: which of the two still-valid quotes the Business would honour for a guest who saw the 400 display — the signatures alone do not say; whether the 400 display derived from the signed 400 quote or from an unattributed source — the display carries no attestation either way; the guest's acceptance and the final contractual terms — both sit beyond the session, on the host's own site
+note: Base evidence, read for acceptance only: the session is requires_escalation; no acceptance act by the guest is recorded in any variant.
+
+control evaluation: 6 variants, quote/fixture failures=0

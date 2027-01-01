@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 const here = dirname(fileURLToPath(import.meta.url));
 const cli = join(here, '..', '..', 'src', 'cli.mjs');
 let fail = 0;
-for (const name of ['main', 'successor', 'substitution']) {
+for (const name of ['main', 'successor', 'substitution', 'supersession']) {
   const dir = join(here, 'cases', name);
   const out = execFileSync(process.execPath, [cli, join(dir, 'record.json'), join(dir, 'trust.json')], { encoding: 'utf8' });
   const got = JSON.parse(out);

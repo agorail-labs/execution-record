@@ -1,0 +1,472 @@
+{
+  "description": "Supersession control for UCP Discussion #812, requested by Rouiada Abbas: Business signs 400, quote retained; Business later signs a separate 480; display remains 400; session carries 480. Synthetic, offline. A later signature ALONE does not establish supersession in any variant.",
+  "requested_by": "Rouiada Abbas (HemmaBo-se), UCP Discussion #812",
+  "provenance": "Quotes signed by the Business (synthetic test key for example-host.invalid, JWKS below). Display observation is an unattributed third-party observation record: no signature, no Business attestation. Sessions are synthetic UCP lodging booking sessions. No guest acceptance act exists in any variant: every session is requires_escalation to the host's own site.",
+  "jwks": {
+    "keys": [
+      {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "kid": "example-host.invalid-agorail-control-2026",
+        "use": "sig",
+        "alg": "EdDSA",
+        "key_ops": [
+          "verify"
+        ],
+        "x": "6-k6gjLWBQx8i4vbw92Qz-ne32_a_hwgI_8hQLpxPf8"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "at": "2026-06-02T12:00:00Z",
+      "event": "Business signs quote offer-ctrl-400 (EUR 400)"
+    },
+    {
+      "at": "2026-06-02T12:01:00Z",
+      "event": "Guest-facing display observed showing EUR 400 (unattributed; no Business signature behind the display)"
+    },
+    {
+      "at": "2026-06-02T12:03:00Z",
+      "event": "Business signs separate quote offer-ctrl-480 (EUR 480)"
+    },
+    {
+      "at": "2026-06-02T12:05:00Z",
+      "event": "Booking session opened (variant-dependent binding); display still shows EUR 400"
+    },
+    {
+      "at": "2026-06-02T12:06:00Z",
+      "event": "Evaluation / observation time for all variants"
+    }
+  ],
+  "display_observation": {
+    "amount_minor": 40000,
+    "currency": "EUR",
+    "observed_at": "2026-06-02T12:01:00Z",
+    "observed_again_at": "2026-06-02T12:05:00Z",
+    "attestation": "none",
+    "source": "third-party-display (synthetic)"
+  },
+  "quotes": {
+    "q400_overlap": {
+      "offer_id": "offer-ctrl-400",
+      "total_minor": 40000,
+      "generated_at": "2026-06-02T12:00:00Z",
+      "valid_until": "2026-06-02T12:10:00Z",
+      "payload": {
+        "kind": "verified_stay_offer",
+        "protocol_version": "0.1",
+        "canonical_domain": "example-host.invalid",
+        "node_id": "example-host.invalid",
+        "generated_at": "2026-06-02T12:00:00Z",
+        "valid_until": "2026-06-02T12:10:00Z",
+        "request": {
+          "check_in": "2026-09-12",
+          "check_out": "2026-09-15",
+          "guests": 2
+        },
+        "property": {
+          "property_id": "example-property",
+          "name": "Example Host Stay",
+          "url": "https://example-host.invalid/"
+        },
+        "availability": {
+          "available": true,
+          "source": "official_host_domain"
+        },
+        "price": {
+          "currency": "EUR",
+          "public_total": 40000,
+          "agent_total": 40000,
+          "minor_unit": true,
+          "exact": true
+        },
+        "booking": {
+          "direct_booking_url": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-ctrl-400",
+          "offer_id": "offer-ctrl-400"
+        },
+        "agent_permission": {
+          "may_quote_as_official_direct_offer": true,
+          "must_not_claim_ota_comparison_without_signed_ota_price": true
+        }
+      },
+      "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6ImV4YW1wbGUtaG9zdC5pbnZhbGlkLWFnb3JhaWwtY29udHJvbC0yMDI2In0.eyJraW5kIjoidmVyaWZpZWRfc3RheV9vZmZlciIsInByb3RvY29sX3ZlcnNpb24iOiIwLjEiLCJjYW5vbmljYWxfZG9tYWluIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJub2RlX2lkIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJnZW5lcmF0ZWRfYXQiOiIyMDI2LTA2LTAyVDEyOjAwOjAwWiIsInZhbGlkX3VudGlsIjoiMjAyNi0wNi0wMlQxMjoxMDowMFoiLCJyZXF1ZXN0Ijp7ImNoZWNrX2luIjoiMjAyNi0wOS0xMiIsImNoZWNrX291dCI6IjIwMjYtMDktMTUiLCJndWVzdHMiOjJ9LCJwcm9wZXJ0eSI6eyJwcm9wZXJ0eV9pZCI6ImV4YW1wbGUtcHJvcGVydHkiLCJuYW1lIjoiRXhhbXBsZSBIb3N0IFN0YXkiLCJ1cmwiOiJodHRwczovL2V4YW1wbGUtaG9zdC5pbnZhbGlkLyJ9LCJhdmFpbGFiaWxpdHkiOnsiYXZhaWxhYmxlIjp0cnVlLCJzb3VyY2UiOiJvZmZpY2lhbF9ob3N0X2RvbWFpbiJ9LCJwcmljZSI6eyJjdXJyZW5jeSI6IkVVUiIsInB1YmxpY190b3RhbCI6NDAwMDAsImFnZW50X3RvdGFsIjo0MDAwMCwibWlub3JfdW5pdCI6dHJ1ZSwiZXhhY3QiOnRydWV9LCJib29raW5nIjp7ImRpcmVjdF9ib29raW5nX3VybCI6Imh0dHBzOi8vZXhhbXBsZS1ob3N0LmludmFsaWQvYm9vaz9jaGVja0luPTIwMjYtMDktMTImY2hlY2tPdXQ9MjAyNi0wOS0xNSZndWVzdHM9MiZvZmZlcl9pZD1vZmZlci1jdHJsLTQwMCIsIm9mZmVyX2lkIjoib2ZmZXItY3RybC00MDAifSwiYWdlbnRfcGVybWlzc2lvbiI6eyJtYXlfcXVvdGVfYXNfb2ZmaWNpYWxfZGlyZWN0X29mZmVyIjp0cnVlLCJtdXN0X25vdF9jbGFpbV9vdGFfY29tcGFyaXNvbl93aXRob3V0X3NpZ25lZF9vdGFfcHJpY2UiOnRydWV9fQ.wDGDYqBlinQOqQzFPsP5rijfn9l0o7SuaU5d0OeMH8naPi0v8FkDCvDOIL7hMU5XNRqjFpMpi7dhMovjEdRWAA"
+    },
+    "q400_expired": {
+      "offer_id": "offer-ctrl-400",
+      "total_minor": 40000,
+      "generated_at": "2026-06-02T12:00:00Z",
+      "valid_until": "2026-06-02T12:04:00Z",
+      "payload": {
+        "kind": "verified_stay_offer",
+        "protocol_version": "0.1",
+        "canonical_domain": "example-host.invalid",
+        "node_id": "example-host.invalid",
+        "generated_at": "2026-06-02T12:00:00Z",
+        "valid_until": "2026-06-02T12:04:00Z",
+        "request": {
+          "check_in": "2026-09-12",
+          "check_out": "2026-09-15",
+          "guests": 2
+        },
+        "property": {
+          "property_id": "example-property",
+          "name": "Example Host Stay",
+          "url": "https://example-host.invalid/"
+        },
+        "availability": {
+          "available": true,
+          "source": "official_host_domain"
+        },
+        "price": {
+          "currency": "EUR",
+          "public_total": 40000,
+          "agent_total": 40000,
+          "minor_unit": true,
+          "exact": true
+        },
+        "booking": {
+          "direct_booking_url": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-ctrl-400",
+          "offer_id": "offer-ctrl-400"
+        },
+        "agent_permission": {
+          "may_quote_as_official_direct_offer": true,
+          "must_not_claim_ota_comparison_without_signed_ota_price": true
+        }
+      },
+      "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6ImV4YW1wbGUtaG9zdC5pbnZhbGlkLWFnb3JhaWwtY29udHJvbC0yMDI2In0.eyJraW5kIjoidmVyaWZpZWRfc3RheV9vZmZlciIsInByb3RvY29sX3ZlcnNpb24iOiIwLjEiLCJjYW5vbmljYWxfZG9tYWluIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJub2RlX2lkIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJnZW5lcmF0ZWRfYXQiOiIyMDI2LTA2LTAyVDEyOjAwOjAwWiIsInZhbGlkX3VudGlsIjoiMjAyNi0wNi0wMlQxMjowNDowMFoiLCJyZXF1ZXN0Ijp7ImNoZWNrX2luIjoiMjAyNi0wOS0xMiIsImNoZWNrX291dCI6IjIwMjYtMDktMTUiLCJndWVzdHMiOjJ9LCJwcm9wZXJ0eSI6eyJwcm9wZXJ0eV9pZCI6ImV4YW1wbGUtcHJvcGVydHkiLCJuYW1lIjoiRXhhbXBsZSBIb3N0IFN0YXkiLCJ1cmwiOiJodHRwczovL2V4YW1wbGUtaG9zdC5pbnZhbGlkLyJ9LCJhdmFpbGFiaWxpdHkiOnsiYXZhaWxhYmxlIjp0cnVlLCJzb3VyY2UiOiJvZmZpY2lhbF9ob3N0X2RvbWFpbiJ9LCJwcmljZSI6eyJjdXJyZW5jeSI6IkVVUiIsInB1YmxpY190b3RhbCI6NDAwMDAsImFnZW50X3RvdGFsIjo0MDAwMCwibWlub3JfdW5pdCI6dHJ1ZSwiZXhhY3QiOnRydWV9LCJib29raW5nIjp7ImRpcmVjdF9ib29raW5nX3VybCI6Imh0dHBzOi8vZXhhbXBsZS1ob3N0LmludmFsaWQvYm9vaz9jaGVja0luPTIwMjYtMDktMTImY2hlY2tPdXQ9MjAyNi0wOS0xNSZndWVzdHM9MiZvZmZlcl9pZD1vZmZlci1jdHJsLTQwMCIsIm9mZmVyX2lkIjoib2ZmZXItY3RybC00MDAifSwiYWdlbnRfcGVybWlzc2lvbiI6eyJtYXlfcXVvdGVfYXNfb2ZmaWNpYWxfZGlyZWN0X29mZmVyIjp0cnVlLCJtdXN0X25vdF9jbGFpbV9vdGFfY29tcGFyaXNvbl93aXRob3V0X3NpZ25lZF9vdGFfcHJpY2UiOnRydWV9fQ.CGK_mzQx937Ysh4r3jQ_TqQ2Oo_WYh6MRcs8ATMS0meJcUXcxPnKslYxTTXb-Fn-QYyxaigQ2P7Ai9ibHsu4DQ"
+    },
+    "q480_plain": {
+      "offer_id": "offer-ctrl-480",
+      "total_minor": 48000,
+      "generated_at": "2026-06-02T12:03:00Z",
+      "valid_until": "2026-06-02T12:13:00Z",
+      "payload": {
+        "kind": "verified_stay_offer",
+        "protocol_version": "0.1",
+        "canonical_domain": "example-host.invalid",
+        "node_id": "example-host.invalid",
+        "generated_at": "2026-06-02T12:03:00Z",
+        "valid_until": "2026-06-02T12:13:00Z",
+        "request": {
+          "check_in": "2026-09-12",
+          "check_out": "2026-09-15",
+          "guests": 2
+        },
+        "property": {
+          "property_id": "example-property",
+          "name": "Example Host Stay",
+          "url": "https://example-host.invalid/"
+        },
+        "availability": {
+          "available": true,
+          "source": "official_host_domain"
+        },
+        "price": {
+          "currency": "EUR",
+          "public_total": 48000,
+          "agent_total": 48000,
+          "minor_unit": true,
+          "exact": true
+        },
+        "booking": {
+          "direct_booking_url": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-ctrl-480",
+          "offer_id": "offer-ctrl-480"
+        },
+        "agent_permission": {
+          "may_quote_as_official_direct_offer": true,
+          "must_not_claim_ota_comparison_without_signed_ota_price": true
+        }
+      },
+      "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6ImV4YW1wbGUtaG9zdC5pbnZhbGlkLWFnb3JhaWwtY29udHJvbC0yMDI2In0.eyJraW5kIjoidmVyaWZpZWRfc3RheV9vZmZlciIsInByb3RvY29sX3ZlcnNpb24iOiIwLjEiLCJjYW5vbmljYWxfZG9tYWluIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJub2RlX2lkIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJnZW5lcmF0ZWRfYXQiOiIyMDI2LTA2LTAyVDEyOjAzOjAwWiIsInZhbGlkX3VudGlsIjoiMjAyNi0wNi0wMlQxMjoxMzowMFoiLCJyZXF1ZXN0Ijp7ImNoZWNrX2luIjoiMjAyNi0wOS0xMiIsImNoZWNrX291dCI6IjIwMjYtMDktMTUiLCJndWVzdHMiOjJ9LCJwcm9wZXJ0eSI6eyJwcm9wZXJ0eV9pZCI6ImV4YW1wbGUtcHJvcGVydHkiLCJuYW1lIjoiRXhhbXBsZSBIb3N0IFN0YXkiLCJ1cmwiOiJodHRwczovL2V4YW1wbGUtaG9zdC5pbnZhbGlkLyJ9LCJhdmFpbGFiaWxpdHkiOnsiYXZhaWxhYmxlIjp0cnVlLCJzb3VyY2UiOiJvZmZpY2lhbF9ob3N0X2RvbWFpbiJ9LCJwcmljZSI6eyJjdXJyZW5jeSI6IkVVUiIsInB1YmxpY190b3RhbCI6NDgwMDAsImFnZW50X3RvdGFsIjo0ODAwMCwibWlub3JfdW5pdCI6dHJ1ZSwiZXhhY3QiOnRydWV9LCJib29raW5nIjp7ImRpcmVjdF9ib29raW5nX3VybCI6Imh0dHBzOi8vZXhhbXBsZS1ob3N0LmludmFsaWQvYm9vaz9jaGVja0luPTIwMjYtMDktMTImY2hlY2tPdXQ9MjAyNi0wOS0xNSZndWVzdHM9MiZvZmZlcl9pZD1vZmZlci1jdHJsLTQ4MCIsIm9mZmVyX2lkIjoib2ZmZXItY3RybC00ODAifSwiYWdlbnRfcGVybWlzc2lvbiI6eyJtYXlfcXVvdGVfYXNfb2ZmaWNpYWxfZGlyZWN0X29mZmVyIjp0cnVlLCJtdXN0X25vdF9jbGFpbV9vdGFfY29tcGFyaXNvbl93aXRob3V0X3NpZ25lZF9vdGFfcHJpY2UiOnRydWV9fQ.0s1uz3LSyj0St7VVyXolW-DmNxlk2KNFbBZLXHAMU8-bGRDuupDSyTqV9JOJlt5TddujERzMYamH29qqZ-P0Cg"
+    },
+    "q480_superseding": {
+      "offer_id": "offer-ctrl-480",
+      "total_minor": 48000,
+      "generated_at": "2026-06-02T12:03:00Z",
+      "valid_until": "2026-06-02T12:13:00Z",
+      "payload": {
+        "kind": "verified_stay_offer",
+        "protocol_version": "0.1",
+        "canonical_domain": "example-host.invalid",
+        "node_id": "example-host.invalid",
+        "generated_at": "2026-06-02T12:03:00Z",
+        "valid_until": "2026-06-02T12:13:00Z",
+        "request": {
+          "check_in": "2026-09-12",
+          "check_out": "2026-09-15",
+          "guests": 2
+        },
+        "property": {
+          "property_id": "example-property",
+          "name": "Example Host Stay",
+          "url": "https://example-host.invalid/"
+        },
+        "availability": {
+          "available": true,
+          "source": "official_host_domain"
+        },
+        "price": {
+          "currency": "EUR",
+          "public_total": 48000,
+          "agent_total": 48000,
+          "minor_unit": true,
+          "exact": true
+        },
+        "booking": {
+          "direct_booking_url": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-ctrl-480",
+          "offer_id": "offer-ctrl-480"
+        },
+        "agent_permission": {
+          "may_quote_as_official_direct_offer": true,
+          "must_not_claim_ota_comparison_without_signed_ota_price": true
+        },
+        "supersedes": {
+          "offer_id": "offer-ctrl-400"
+        }
+      },
+      "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6ImV4YW1wbGUtaG9zdC5pbnZhbGlkLWFnb3JhaWwtY29udHJvbC0yMDI2In0.eyJraW5kIjoidmVyaWZpZWRfc3RheV9vZmZlciIsInByb3RvY29sX3ZlcnNpb24iOiIwLjEiLCJjYW5vbmljYWxfZG9tYWluIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJub2RlX2lkIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJnZW5lcmF0ZWRfYXQiOiIyMDI2LTA2LTAyVDEyOjAzOjAwWiIsInZhbGlkX3VudGlsIjoiMjAyNi0wNi0wMlQxMjoxMzowMFoiLCJyZXF1ZXN0Ijp7ImNoZWNrX2luIjoiMjAyNi0wOS0xMiIsImNoZWNrX291dCI6IjIwMjYtMDktMTUiLCJndWVzdHMiOjJ9LCJwcm9wZXJ0eSI6eyJwcm9wZXJ0eV9pZCI6ImV4YW1wbGUtcHJvcGVydHkiLCJuYW1lIjoiRXhhbXBsZSBIb3N0IFN0YXkiLCJ1cmwiOiJodHRwczovL2V4YW1wbGUtaG9zdC5pbnZhbGlkLyJ9LCJhdmFpbGFiaWxpdHkiOnsiYXZhaWxhYmxlIjp0cnVlLCJzb3VyY2UiOiJvZmZpY2lhbF9ob3N0X2RvbWFpbiJ9LCJwcmljZSI6eyJjdXJyZW5jeSI6IkVVUiIsInB1YmxpY190b3RhbCI6NDgwMDAsImFnZW50X3RvdGFsIjo0ODAwMCwibWlub3JfdW5pdCI6dHJ1ZSwiZXhhY3QiOnRydWV9LCJib29raW5nIjp7ImRpcmVjdF9ib29raW5nX3VybCI6Imh0dHBzOi8vZXhhbXBsZS1ob3N0LmludmFsaWQvYm9vaz9jaGVja0luPTIwMjYtMDktMTImY2hlY2tPdXQ9MjAyNi0wOS0xNSZndWVzdHM9MiZvZmZlcl9pZD1vZmZlci1jdHJsLTQ4MCIsIm9mZmVyX2lkIjoib2ZmZXItY3RybC00ODAifSwiYWdlbnRfcGVybWlzc2lvbiI6eyJtYXlfcXVvdGVfYXNfb2ZmaWNpYWxfZGlyZWN0X29mZmVyIjp0cnVlLCJtdXN0X25vdF9jbGFpbV9vdGFfY29tcGFyaXNvbl93aXRob3V0X3NpZ25lZF9vdGFfcHJpY2UiOnRydWV9LCJzdXBlcnNlZGVzIjp7Im9mZmVyX2lkIjoib2ZmZXItY3RybC00MDAifX0.Uno4VES7zw2KMnOxbCt3iEWOW-ZEQoxP_j75zAlA7jT7tm4Q9VGzARqsB2SEBUoGyuEHCJIkqu7GOGmZ8jJeDQ"
+    }
+  },
+  "sessions": {
+    "sess480": {
+      "ucp": {
+        "version": "2026-12-22",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.lodging.booking": [
+            {
+              "version": "2026-12-22"
+            }
+          ],
+          "com.vacationrentalprotocol.example.offer_in_booking": [
+            {
+              "version": "2026-12-22"
+            }
+          ]
+        },
+        "payment_handlers": {}
+      },
+      "id": "booking-ctrl-480",
+      "status": "requires_escalation",
+      "property": {
+        "id": "example-property",
+        "name": "Example Host Stay",
+        "address": {
+          "address_locality": "Exampletown",
+          "address_country": "SE"
+        }
+      },
+      "stays": [
+        {
+          "id": "offer-example-1",
+          "accommodation_type": {
+            "id": "entire-home",
+            "title": "Entire home",
+            "capacity": {
+              "total": 4
+            }
+          },
+          "rate_plan": {
+            "id": "direct",
+            "title": "Direct booking"
+          },
+          "occupancy": {
+            "adults": 2,
+            "total": 2
+          },
+          "stay_dates": {
+            "start_date": "2026-09-12",
+            "end_date": "2026-09-15"
+          },
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 48000
+            },
+            {
+              "type": "total",
+              "amount": 48000
+            }
+          ]
+        }
+      ],
+      "currency": "EUR",
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 48000
+        },
+        {
+          "type": "total",
+          "amount": 48000
+        }
+      ],
+      "messages": [
+        {
+          "type": "error",
+          "code": "continue_on_host_site",
+          "severity": "requires_buyer_input",
+          "content": "Guest details and payment are entered on the host's own website."
+        }
+      ],
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://example-host.invalid/terms"
+        }
+      ],
+      "expires_at": "2026-06-02T12:10:00Z",
+      "continue_url": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-ctrl-480",
+      "vrp_offer": {
+        "format": "jws_compact",
+        "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6ImV4YW1wbGUtaG9zdC5pbnZhbGlkLWFnb3JhaWwtY29udHJvbC0yMDI2In0.eyJraW5kIjoidmVyaWZpZWRfc3RheV9vZmZlciIsInByb3RvY29sX3ZlcnNpb24iOiIwLjEiLCJjYW5vbmljYWxfZG9tYWluIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJub2RlX2lkIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJnZW5lcmF0ZWRfYXQiOiIyMDI2LTA2LTAyVDEyOjAzOjAwWiIsInZhbGlkX3VudGlsIjoiMjAyNi0wNi0wMlQxMjoxMzowMFoiLCJyZXF1ZXN0Ijp7ImNoZWNrX2luIjoiMjAyNi0wOS0xMiIsImNoZWNrX291dCI6IjIwMjYtMDktMTUiLCJndWVzdHMiOjJ9LCJwcm9wZXJ0eSI6eyJwcm9wZXJ0eV9pZCI6ImV4YW1wbGUtcHJvcGVydHkiLCJuYW1lIjoiRXhhbXBsZSBIb3N0IFN0YXkiLCJ1cmwiOiJodHRwczovL2V4YW1wbGUtaG9zdC5pbnZhbGlkLyJ9LCJhdmFpbGFiaWxpdHkiOnsiYXZhaWxhYmxlIjp0cnVlLCJzb3VyY2UiOiJvZmZpY2lhbF9ob3N0X2RvbWFpbiJ9LCJwcmljZSI6eyJjdXJyZW5jeSI6IkVVUiIsInB1YmxpY190b3RhbCI6NDgwMDAsImFnZW50X3RvdGFsIjo0ODAwMCwibWlub3JfdW5pdCI6dHJ1ZSwiZXhhY3QiOnRydWV9LCJib29raW5nIjp7ImRpcmVjdF9ib29raW5nX3VybCI6Imh0dHBzOi8vZXhhbXBsZS1ob3N0LmludmFsaWQvYm9vaz9jaGVja0luPTIwMjYtMDktMTImY2hlY2tPdXQ9MjAyNi0wOS0xNSZndWVzdHM9MiZvZmZlcl9pZD1vZmZlci1jdHJsLTQ4MCIsIm9mZmVyX2lkIjoib2ZmZXItY3RybC00ODAifSwiYWdlbnRfcGVybWlzc2lvbiI6eyJtYXlfcXVvdGVfYXNfb2ZmaWNpYWxfZGlyZWN0X29mZmVyIjp0cnVlLCJtdXN0X25vdF9jbGFpbV9vdGFfY29tcGFyaXNvbl93aXRob3V0X3NpZ25lZF9vdGFfcHJpY2UiOnRydWV9fQ.0s1uz3LSyj0St7VVyXolW-DmNxlk2KNFbBZLXHAMU8-bGRDuupDSyTqV9JOJlt5TddujERzMYamH29qqZ-P0Cg"
+      }
+    },
+    "sess400": {
+      "ucp": {
+        "version": "2026-12-22",
+        "status": "success",
+        "capabilities": {
+          "dev.ucp.lodging.booking": [
+            {
+              "version": "2026-12-22"
+            }
+          ],
+          "com.vacationrentalprotocol.example.offer_in_booking": [
+            {
+              "version": "2026-12-22"
+            }
+          ]
+        },
+        "payment_handlers": {}
+      },
+      "id": "booking-ctrl-400",
+      "status": "requires_escalation",
+      "property": {
+        "id": "example-property",
+        "name": "Example Host Stay",
+        "address": {
+          "address_locality": "Exampletown",
+          "address_country": "SE"
+        }
+      },
+      "stays": [
+        {
+          "id": "offer-example-1",
+          "accommodation_type": {
+            "id": "entire-home",
+            "title": "Entire home",
+            "capacity": {
+              "total": 4
+            }
+          },
+          "rate_plan": {
+            "id": "direct",
+            "title": "Direct booking"
+          },
+          "occupancy": {
+            "adults": 2,
+            "total": 2
+          },
+          "stay_dates": {
+            "start_date": "2026-09-12",
+            "end_date": "2026-09-15"
+          },
+          "totals": [
+            {
+              "type": "subtotal",
+              "amount": 40000
+            },
+            {
+              "type": "total",
+              "amount": 40000
+            }
+          ]
+        }
+      ],
+      "currency": "EUR",
+      "totals": [
+        {
+          "type": "subtotal",
+          "amount": 40000
+        },
+        {
+          "type": "total",
+          "amount": 40000
+        }
+      ],
+      "messages": [
+        {
+          "type": "error",
+          "code": "continue_on_host_site",
+          "severity": "requires_buyer_input",
+          "content": "Guest details and payment are entered on the host's own website."
+        }
+      ],
+      "links": [
+        {
+          "type": "terms_of_service",
+          "url": "https://example-host.invalid/terms"
+        }
+      ],
+      "expires_at": "2026-06-02T12:10:00Z",
+      "continue_url": "https://example-host.invalid/book?checkIn=2026-09-12&checkOut=2026-09-15&guests=2&offer_id=offer-ctrl-400",
+      "vrp_offer": {
+        "format": "jws_compact",
+        "jws": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6ImV4YW1wbGUtaG9zdC5pbnZhbGlkLWFnb3JhaWwtY29udHJvbC0yMDI2In0.eyJraW5kIjoidmVyaWZpZWRfc3RheV9vZmZlciIsInByb3RvY29sX3ZlcnNpb24iOiIwLjEiLCJjYW5vbmljYWxfZG9tYWluIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJub2RlX2lkIjoiZXhhbXBsZS1ob3N0LmludmFsaWQiLCJnZW5lcmF0ZWRfYXQiOiIyMDI2LTA2LTAyVDEyOjAwOjAwWiIsInZhbGlkX3VudGlsIjoiMjAyNi0wNi0wMlQxMjoxMDowMFoiLCJyZXF1ZXN0Ijp7ImNoZWNrX2luIjoiMjAyNi0wOS0xMiIsImNoZWNrX291dCI6IjIwMjYtMDktMTUiLCJndWVzdHMiOjJ9LCJwcm9wZXJ0eSI6eyJwcm9wZXJ0eV9pZCI6ImV4YW1wbGUtcHJvcGVydHkiLCJuYW1lIjoiRXhhbXBsZSBIb3N0IFN0YXkiLCJ1cmwiOiJodHRwczovL2V4YW1wbGUtaG9zdC5pbnZhbGlkLyJ9LCJhdmFpbGFiaWxpdHkiOnsiYXZhaWxhYmxlIjp0cnVlLCJzb3VyY2UiOiJvZmZpY2lhbF9ob3N0X2RvbWFpbiJ9LCJwcmljZSI6eyJjdXJyZW5jeSI6IkVVUiIsInB1YmxpY190b3RhbCI6NDAwMDAsImFnZW50X3RvdGFsIjo0MDAwMCwibWlub3JfdW5pdCI6dHJ1ZSwiZXhhY3QiOnRydWV9LCJib29raW5nIjp7ImRpcmVjdF9ib29raW5nX3VybCI6Imh0dHBzOi8vZXhhbXBsZS1ob3N0LmludmFsaWQvYm9vaz9jaGVja0luPTIwMjYtMDktMTImY2hlY2tPdXQ9MjAyNi0wOS0xNSZndWVzdHM9MiZvZmZlcl9pZD1vZmZlci1jdHJsLTQwMCIsIm9mZmVyX2lkIjoib2ZmZXItY3RybC00MDAifSwiYWdlbnRfcGVybWlzc2lvbiI6eyJtYXlfcXVvdGVfYXNfb2ZmaWNpYWxfZGlyZWN0X29mZmVyIjp0cnVlLCJtdXN0X25vdF9jbGFpbV9vdGFfY29tcGFyaXNvbl93aXRob3V0X3NpZ25lZF9vdGFfcHJpY2UiOnRydWV9fQ.wDGDYqBlinQOqQzFPsP5rijfn9l0o7SuaU5d0OeMH8naPi0v8FkDCvDOIL7hMU5XNRqjFpMpi7dhMovjEdRWAA"
+      }
+    }
+  },
+  "evaluated_at": "2026-06-02T12:06:00Z",
+  "variants": [
+    {
+      "name": "base_overlapping_no_supersession_evidence",
+      "earlier": "q400_overlap",
+      "later": "q480_plain",
+      "session": "sess480",
+      "supersession_evidence": "none",
+      "note": "The requested control as specified: earlier quote still valid at session time; no supersession relationship stated anywhere."
+    },
+    {
+      "name": "earlier_expired_before_session",
+      "earlier": "q400_expired",
+      "later": "q480_plain",
+      "session": "sess480",
+      "supersession_evidence": "none",
+      "note": "Earlier quote's own validity window ended 12:04, before the 12:05 session. Expiry is a property of the earlier quote, not an act of the later one."
+    },
+    {
+      "name": "explicit_supersession",
+      "earlier": "q400_overlap",
+      "later": "q480_superseding",
+      "session": "sess480",
+      "supersession_evidence": "later quote carries an explicit supersedes reference to offer-ctrl-400 (experimental member; VRP v0.1 defines no such field)",
+      "note": "The only variant in which supersession is established, and it is established by the explicit reference, not by the later signature alone."
+    },
+    {
+      "name": "session_bound_to_earlier_quote",
+      "earlier": "q400_overlap",
+      "later": "q480_plain",
+      "session": "sess400",
+      "supersession_evidence": "none",
+      "note": "A later quote exists, but the session carries the earlier 400 quote and totals 400."
+    },
+    {
+      "name": "session_bound_to_later_quote",
+      "earlier": "q400_overlap",
+      "later": "q480_plain",
+      "session": "sess480",
+      "supersession_evidence": "none",
+      "note": "Same evidence as the base variant; isolates the session-binding fact."
+    },
+    {
+      "name": "no_guest_acceptance_evidence",
+      "earlier": "q400_overlap",
+      "later": "q480_plain",
+      "session": "sess480",
+      "supersession_evidence": "none",
+      "note": "Base evidence, read for acceptance only: the session is requires_escalation; no acceptance act by the guest is recorded in any variant."
+    }
+  ]
+}

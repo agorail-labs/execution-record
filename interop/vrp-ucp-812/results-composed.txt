@@ -1,0 +1,39 @@
+== BASE: pinned UCP base booking schema ==
+ok   unchanged
+ok   price_changed
+ok   whole_currency_units
+ok   currency_changed
+ok   check_in_changed
+ok   guests_changed
+ok   property_changed
+ok   whole_forint
+ok   another_address_on_the_host_domain
+ok   sent_to_another_site
+ok   offer_altered
+ok   offer_expired
+ok   offer_from_another_domain
+ok   session_canceled
+ok   no_offer
+ok   offer_carried_in_the_session
+ok   negative-control: session without totals refused (base)
+== COMPOSED: base booking schema + example vrp_offer extension ==
+ok   unchanged
+ok   price_changed
+ok   whole_currency_units
+ok   currency_changed
+ok   check_in_changed
+ok   guests_changed
+ok   property_changed
+ok   whole_forint
+ok   another_address_on_the_host_domain
+ok   sent_to_another_site
+ok   offer_altered
+ok   offer_expired
+ok   offer_from_another_domain
+ok   session_canceled
+ok   no_offer
+ok   offer_carried_in_the_session
+ok   negative-control: session without totals refused (composed)
+ok   negative-control: malformed vrp_offer.jws refused (composed)
+note: the same malformed vrp_offer is ACCEPTED under the base schema alone (additionalProperties: true) — the composed check is strictly stronger for the carried-offer case
+schema validation: failures=0
